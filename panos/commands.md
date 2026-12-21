@@ -1,0 +1,85 @@
+# Panos commands and command files
+
+What a build or a game needs at the Panos 1.40 prompt, and what goes wrong when a
+program is run from a command file.
+
+## Starting Panos
+
+The BBC Micro starts at the MOS's `*` prompt. `*Panos` starts Panos, whose prompt
+is `->`. After a plain Break, `*Panos` may answer `No!`, because ADFS has kept
+Panos's current directory: type `*DIR` first, or press CTRL-Break for a full
+reset.
+
+## The commands
+
+| Command | |
+|---|---|
+| `cc name` | compile `name-c` to `name-aof` |
+| `link a,b,c c,pas` | link the objects with the C and Pascal libraries into `a-rif` |
+| `name` or `dfs::0.name` | run `name-rif`, or the command file `name-cmd` |
+| `copy from -to to [-force]` | copy files; wildcards such as `dfs::0.*-c` work |
+| `copy name-txt` | with no destination, print the file: Panos has no `type` command (CambZ) |
+| `create -dir name -force` | make a directory |
+| `set dir adfs::0.$.chess` | change the current directory |
+| `set date 20-dec-86 12:00` | set the clock ([files.md](files.md) says why 1986) |
+| `delete dfs::0.*-c -noconfirm` | delete files; without `-noconfirm` it asks Y or N for each, which stalls a script |
+| `show var` | list Panos's global variables, among them the DFS type letters |
+| `show var cli$resultcode` | the last command's result: `16_0` is success |
+| `set var name "value"` | set a global variable |
+
+**The prompt comes back after a failure as after a success.** A script must look at
+`cli$resultcode` after each command. A failed compile leaves `16_8FFFFE00` and a
+failed link `16_8FFFFFC0`.
+
+## Command files
+
+A command file has the type `-cmd` and runs when its name is typed, like a
+program. Cambridge Chess's `install-cmd`:
+
+```
+$ .key Dir[adfs::0.$.chess]
+$ . Copy the source of CHESS from the floppy in drive 0 to a hard disc.
+$ .    install                         copies it to adfs::0.$.chess
+$ .    install -dir adfs::0.$.games    or to another directory
+$ create -dir <Dir> -force
+$ copy dfs::0.*-c,dfs::0.*-h,dfs::0.*-dat -to <Dir> -force
+$ copy dfs::0.build-cmd,dfs::0.readme-txt -to <Dir> -force
+$ set dir <Dir>
+$ .echo CHESS source is in <Dir>, now the current directory. Type: build
+```
+
+- Every line starts with `$ `. `$ .` starts a comment or a built-in: `.echo`,
+  `.key`.
+- `.key Dir[default]` declares an argument `-dir`, with a default, used as `<Dir>`.
+- A command file stops at the first command that fails.
+
+## What goes wrong in a command file
+
+### `fopen` of a disc file fails
+
+A program typed at the Panos prompt opens its files. The same program run from a
+command file does not. Panos's tidying up after the failed open frees a field of its
+own that it never set (*Beebium*, traced in the coprocessor debugger). Depending on
+what that memory holds, `fopen` either returns `NULL` quietly, or Panos prints
+"Panic: Store.SystemDeallocate fails" and the machine drops to the BBC Micro's `*`
+prompt.
+
+A program that may be started from a command file must do without streams for its
+files. Read a file whole with `GetFileInformation` and `LoadFile`, and write one
+with `SaveFile`, which replaces any file of that name
+([calling-panos-from-c.md](calling-panos-from-c.md)). CambZ reads its story and
+saves and restores games that way, so it never has a file open. (CambZ.)
+
+### Standard input is the command file
+
+A program run from a command file has the command file as its standard input. A
+game that read its commands with `getchar` met the end of the file and stopped.
+Read the keyboard directly, with OSBYTE 129 or `rawkb:`
+([keyboard.md](keyboard.md)), whenever the program has the screen. (CambZ.)
+
+### A command file with the name of a file the program loads
+
+After a game run from a command file named like its data file (`dejavu-cmd`,
+DFS `e.dejavu`, playing `dejavu-dat`, DFS `d.dejavu`), every later command file
+failed with "Channel" from the host's DFS. With another name all was well. Don't
+give a command file the leaf name of a file its program loads. (CambZ.)

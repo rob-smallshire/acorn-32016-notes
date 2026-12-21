@@ -1,0 +1,67 @@
+# Acorn C's language and library, as they are
+
+What cc 1.6 and its library do where a program written for another C might
+expect otherwise. The outright faults are in [compiler-faults.md](compiler-faults.md),
+and Panos's own procedures, which a C program can call, are in
+[../panos/calling-panos-from-c.md](../panos/calling-panos-from-c.md).
+
+## The language
+
+- **Kernighan and Ritchie's first edition, and nothing later**: no prototypes, no
+  `enum`, no `void *`, no `const`, nor any other ANSI syntax. Functions are
+  defined in the old way:
+
+  ```c
+  int f(a,b)
+  short a,b;
+  { ... }
+  ```
+
+- **Plain `char` is unsigned**: after `c = 255`, `c < 0` is false. A `char`
+  cannot hold a -1 sentinel such as `EOF`.
+- **`>>` on a negative `int` is a logical shift**: `-8 >> 1` is 2147483644. C
+  allows that, but programs often assume otherwise. Divide instead, or shift the
+  complement and complement the result, as ITF's `arithmetic_shift` does.
+- `int`, `long` and pointers are 32 bits, and `short` is 16.
+- Division truncates towards zero.
+- Structures can be assigned, passed by value and returned by a function.
+- A function may be called with fewer arguments than it declares without upsetting
+  the stack, so `printw(fmt,a,b,c,d)` can stand in for a function with a variable
+  number of them.
+- An initialiser over 32767 in an array of `unsigned short` gives `Warning:
+  Trunction at line N`. The values seemed to be right: a table of pictures stored
+  so drew correctly. Use `unsigned int` for such tables, and the warning goes.
+- `sizeof` is not allowed in an array's dimension, and `+ =` with a space is an
+  error, as the manual says.
+
+## The library
+
+- **It is thin.** There is no `time`, `memset`, `memcpy`, `bzero`, `index` or
+  `signal`, and no `string.h` or `stdlib.h` (*Beebium*). Write the few that are
+  needed. Functions that return `int` need no declaration; declare
+  `char *malloc();` and the like yourself.
+- `assert-h` and `setjmp-h` were cut to seven characters by DFS when the compiler
+  was shipped: include them as `<asser.h>` and `<setjm.h>`. There is no
+  `errno-h`.
+- `tan` and `pow` are there, though the manual does not list them.
+- `rand()` gave only values below 32768 in a few calls.
+- **`printf`'s `%lX` is wrong**: it prints the number in decimal followed by a
+  letter X, so `%06lX` of `0xC5F` gives `003167X`. `%lx` is right, but prints
+  capitals (`C5F`), as does `%x`. `%ld` and `%04X` are right. (CambZ.)
+- `scanf` accepts `%hd`.
+- `getenv` reads Panos's global variables.
+- `argv[0]` is the program's path as typed, without `-rif`: `chess` in the current
+  directory, `dfs::0.chess` from a floppy. So a program can find a data file
+  beside itself.
+- **`getchar()` waits for a whole line**, which Panos echoes and lets the user
+  edit, COPY included. Single keys are in [../panos/keyboard.md](../panos/keyboard.md).
+  Run from a command file, a program's standard input is the command file
+  ([../panos/commands.md](../panos/commands.md)).
+- **Standard output shows control characters** instead of sending them:
+  `putchar(22)` prints `[16]`. To send VDU codes, write to the device `rawvdu:`
+  ([../panos/screen.md](../panos/screen.md)).
+- **stdio is slow for files.** `fread` and `getc` take about 0.9 ms a byte
+  however the read is split up, where Panos's `LoadFile` takes a fifth of that
+  ([../panos/speed.md](../panos/speed.md)).
+- **`fopen` of a disc file fails in a program run from a command file**
+  ([../panos/commands.md](../panos/commands.md)).

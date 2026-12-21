@@ -1,22 +1,100 @@
 # Notes on the Acorn 32016 Second Processor
 
-Notes on the software of Acorn's 32016 Second Processor for the BBC Micro, and
-of the Acorn Cambridge Workstation: the Panos operating system, the Acorn C
-compiler, and in time the other compilers and programs. They record the faults,
-shortcomings and quirks found while porting programs to Panos, with a way round
-each, so that the next porter need not find them again.
+Notes on the software of Acorn's 32016 Second Processor for the BBC Micro: the
+Panos operating system, the Acorn C compiler, and in time the other compilers and
+programs. They record the faults, shortcomings and quirks found while porting
+programs to Panos, each with a way round it, and the methods and tools that made
+the ports, so that the next porter need not find them again.
 
-Each finding says what it was measured on. Most were measured on Panos 1.40
-and Acorn C 1.6 in the Beebium emulator, and a finding seen on real hardware
-says so.
+## What was measured, and on what
 
-## Sources
+Unless an entry says otherwise, it was measured on **Panos 1.40** and Acorn's C
+compiler, which calls itself **"cc version 1.6"**, running on the emulation of the
+32016 Second Processor in [Beebium](https://pypi.org/project/beebium/) 0.27
+(preset `model-b-plus-32016-copro`). Nothing has yet been tried on a real machine,
+though one timing was compared with a real Master and a 32016 and agreed within 2%.
 
-The notes began with two ports:
+Each finding says where it came from:
 
-- [Cambridge Chess](https://github.com/rob-smallshire/cambridge-chess), John
-  Stanback's 1987 chess program;
-- CambZ, a Z-machine for Panos.
+- unmarked: measured by the [Cambridge Chess](https://github.com/rob-smallshire/cambridge-chess)
+  port, with the programs in [`probes/`](probes/);
+- **(CambZ)**: measured by the CambZ project, a port of the InfoTaskForce Z-machine
+  interpreter to Panos;
+- ***Beebium***: found by Beebium's developers, usually by reading the generated code
+  or tracing in the emulator's coprocessor debugger;
+- ***Manual***: taken from Acorn's manuals and not tested.
+
+## The faults most likely to bite
+
+In the order a port is likely to meet them:
+
+1. **An `unsigned short` of `0x8000` or more is taken as negative** when passed as an
+   argument, switched on, compared in a condition or returned as an `int`. Wrong
+   answers, no warning. [c/compiler-faults.md](c/compiler-faults.md)
+2. **A narrowing cast does nothing**: `(unsigned char)256` is 256.
+   [c/compiler-faults.md](c/compiler-faults.md)
+3. **The compiler hangs on a cast in an array dimension or a case label**, and its
+   second pass fails on a handful of ordinary constructs.
+   [c/compiler-faults.md](c/compiler-faults.md)
+4. **The linker ignores case**, and Panos's library has many names: `expand`, `stop`
+   and `name` clash with Panos's own. [c/compiling-and-linking.md](c/compiling-and-linking.md)
+5. **Large source files exhaust the compiler's memory**: keep modules to about 20 KB.
+   [c/compiler-faults.md](c/compiler-faults.md)
+6. **Run from a command file, `fopen` of a disc file fails** or Panos panics.
+   [panos/commands.md](panos/commands.md)
+7. **Floppies are DFS**: seven-character names, one letter for each file type, 31
+   files. [panos/files.md](panos/files.md)
+8. **Every byte of file and screen I/O crosses the Tube**, and Acorn's stdio reads a
+   file a byte at a time. [panos/speed.md](panos/speed.md)
+
+## Contents
+
+### Acorn C
+
+- [c/compiler-faults.md](c/compiler-faults.md): faults of cc 1.6 that give wrong
+  code, and constructs that stop it, with the rewrites that avoid them.
+- [c/language-and-library.md](c/language-and-library.md): the dialect and the
+  library as they are, quirks included.
+- [c/compiling-and-linking.md](c/compiling-and-linking.md): `cc` and `link`, name
+  clashes, modules, where headers are looked for.
+- [c/manual-errata.md](c/manual-errata.md): where the *32000 C Reference Manual*
+  and the compiler disagree.
+
+### Panos
+
+- [panos/commands.md](panos/commands.md): the commands a build needs, command
+  files, result codes, and what goes wrong in a command file.
+- [panos/files.md](panos/files.md): file names on DFS, ADFS and Econet, DFS
+  floppies, dates, and how Panos reaches a filing system.
+- [panos/calling-panos-from-c.md](panos/calling-panos-from-c.md): Panos's own
+  procedures from C: the clock, OSBYTE, loading and saving whole files.
+- [panos/keyboard.md](panos/keyboard.md): single keys, cursor and function keys,
+  ESCAPE.
+- [panos/screen.md](panos/screen.md): VDU codes from C, MODE 0, drawing with
+  redefined characters.
+- [panos/speed.md](panos/speed.md): what the Tube costs, and how to time a program.
+
+### Guides
+
+- [guides/porting-a-c-program.md](guides/porting-a-c-program.md): the method, step by
+  step, as used for Cambridge Chess. Start here.
+- [guides/driving-panos-with-beebium.md](guides/driving-panos-with-beebium.md): how
+  an agent or a script compiles, runs and photographs programs on an emulated
+  machine.
+- [guides/discs-and-archives.md](guides/discs-and-archives.md): making DFS floppies
+  and an Econet archive on a modern machine with oaknut.
+
+### Probes
+
+- [probes/](probes/): small programs that each test one thing about the compiler
+  or the machine.
+
+## Adding to the notes
+
+Give each finding its symptom (with the exact message, which is what a reader will
+search for), a small example, the cause if known, the way round it, and where it was
+measured. Write a probe for it if you can. [CHANGELOG.md](CHANGELOG.md) records what
+has been added.
 
 ## Licence
 
