@@ -6,7 +6,8 @@ compiled both on Panos and on a modern machine (`cc -std=gnu89 -funsigned-char`)
 and the two outputs compared. How to compile and run one on Beebium is in
 [../guides/driving-panos-with-beebium.md](../guides/driving-panos-with-beebium.md).
 
-These came from the Cambridge Chess port.
+Those at the top level came from the Cambridge Chess port, those in `cambz/` from
+the CambZ project.
 
 | Probe | What it tests | Notes |
 |---|---|---|
@@ -17,6 +18,8 @@ These came from the Cambridge Chess port.
 | `probe5.c` | `rawvdu:`, calls with fewer arguments than declared, and the cost of `BinaryTime` | [../c/language-and-library.md](../c/language-and-library.md) |
 | `probe6.c` | VDU 23 and PLOT in MODE 0, and their speed | [../panos/screen.md](../panos/screen.md) |
 | `probe7.c` | redefining all of characters 128 to 255 without harm to 32 to 126 | [../panos/screen.md](../panos/screen.md) |
+| `cambz/keys.c` | single keys: OSBYTE 128 and 129, cursor and function keys, `rawkb:`, ESCAPE as a key, and `getchar` after them. Each test prints `Tn ready>` and waits for a driver to press keys, as [`../tools/press.py`](../tools/press.py) can | [../panos/keyboard.md](../panos/keyboard.md) |
+| `cambz/narrow.c` | narrowing casts as conditions, as values, assigned and in arithmetic; it prints what each should give, then what it gives | [../c/compiler-faults.md](../c/compiler-faults.md) |
 | `manual/` | one program for each statement of the *32000 C Reference Manual* checked | [../c/manual-errata.md](../c/manual-errata.md) |
 
 The programs in `manual/` are one or two lines each, named for what they test:

@@ -68,7 +68,8 @@ if ((unsigned char)g == 0)   /* false */
 (short)us / 2                /* 32767, not 0 */
 ```
 
-Only storing the value into a `char` or `short` variable narrows it.
+Only storing the value into a `char` or `short` variable narrows it. A probe:
+[`probes/cambz/narrow.c`](../probes/cambz/narrow.c).
 
 Mask instead: `(unsigned char)(e & 0xFF)` and `(unsigned short)(e & 0xFFFF)`,
 and for a signed 16-bit value `(((int)e & 0xFFFF) ^ 0x8000) - 0x8000`. Or assign
@@ -78,8 +79,8 @@ its 16-bit arithmetic as `(word)(...)`, so CambZ needed every one masked.
 
 ## Finding these in a program
 
-The CambZ project wrote two tools that read clang's syntax tree of the host
-build, compiled with `-std=gnu89 -funsigned-char`:
+The CambZ project wrote two tools, now in [`../tools/`](../tools/), that read
+clang's syntax tree of the host build, compiled with `-std=gnu89 -funsigned-char`:
 
 - `audit-acorn-c.py` lists every place cc 1.6 may compile differently: the
   `unsigned short` faults, narrowing casts, the pass 2 faults below, and right

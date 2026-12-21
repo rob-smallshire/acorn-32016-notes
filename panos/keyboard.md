@@ -1,7 +1,8 @@
 # The keyboard from C under Panos
 
 What a C program can do with the keyboard under Panos 1.40, beyond the line input
-of `getchar()`. Measured by the CambZ project with its probe `keys.c`, on Beebium
+of `getchar()`. Measured by the CambZ project with its probe
+[`keys.c`](../probes/cambz/keys.c), on Beebium
 at speed 10, and used by CambZ for the Z-machine's input.
 
 ## Lines

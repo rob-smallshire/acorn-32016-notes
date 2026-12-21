@@ -93,7 +93,7 @@ The usual changes:
   condition or returned as an `int`. Cast to `(int)` at every such place. **A
   narrowing cast does nothing**: `(unsigned char)(x >> 8)` keeps all of `x >> 8`, so
   mask instead. These faults give wrong answers, not crashes; only the comparison
-  with the host finds them, and CambZ's `fix-acorn-c.py` finds most of them.
+  with the host finds them, and [`fix-acorn-c.py`](../tools/) finds most of them.
 - **No casts in array sizes or case labels**, no value of `n--` on an `unsigned
   short`, no `#define TRUE (!FALSE)`.
 - **`char` is unsigned** and **`>>` of a negative number is a logical shift.**

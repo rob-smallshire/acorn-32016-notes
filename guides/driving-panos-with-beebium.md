@@ -125,7 +125,7 @@ describes it fully.
   output with a newline: Panos's `->` is not recognised after other text on its line.
 - **Single keys**, cursor and function keys included, cannot be typed with `run`,
   which types lines. Press them with the Python client by keyboard matrix position,
-  as CambZ's `tools/press.py` does. Hold a key for about 0.01 real seconds at speed
+  as [`tools/press.py`](../tools/) does. Hold a key for about 0.01 real seconds at speed
   10: 0.1 s is a whole emulated second, long enough for the MOS to auto-repeat it.
 - **Stop what you start.** A server left running goes on emulating. Leave servers you
   did not start alone: they may be another session's.

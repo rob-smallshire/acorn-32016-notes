@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-21, tools
+
+- CambZ's tools, under the MIT License: `audit-acorn-c.py` and `fix-acorn-c.py`,
+  which find and fix cc 1.6's silent faults, and `press.py` and `snap.py` for
+  Beebium; and its probes `keys.c` and `narrow.c`.
+
 ## 2026-12-21, later
 
 - The console's `get` may fail just after Panos writes to the floppy: retry it

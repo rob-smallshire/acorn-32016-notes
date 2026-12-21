@@ -84,8 +84,10 @@ In the order a port is likely to meet them:
 - [guides/discs-and-archives.md](guides/discs-and-archives.md): making DFS floppies
   and an Econet archive on a modern machine with oaknut.
 
-### Probes
+### Tools and probes
 
+- [tools/](tools/): CambZ's tools that find and fix cc 1.6's silent faults in a
+  program's source, and press keys and take pictures on Beebium.
 - [probes/](probes/): small programs that each test one thing about the compiler
   or the machine.
 
