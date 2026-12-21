@@ -68,7 +68,7 @@ describes it fully.
 | `launch --preset model-b-plus-32016-copro -- --speed 10 --floppy 0:/abs/path.ssd` | Starts the machine and prints its screen. Arguments after `--` go to the server. Give the floppy's path in full. |
 | `run LINE [--prompt STR] [--timeout SECS]` | Types the line and RETURN, and prints what comes back up to the next prompt. Exit status 0 at the prompt, 2 if the time ran out, 1 on an error. |
 | `read` | Prints what has arrived since, without typing. |
-| `screen` | Prints the text on the screen now. |
+| `screen` | Prints the text on the screen now. More reliable than reading a downscaled picture by eye, which can mistake black text on a white bar for white on black (CambZ). |
 | `escape`, `break` | Presses ESCAPE or Break; `break --ctrl` is a full reset. |
 | `put HOSTFILE [--as NAME]` | Writes a file to the floppy in drive 0. `--as hello-c` (Panos form) or `--as c.hello` (DFS form). |
 | `get GUESTNAME --to DIR` | Copies a file off the floppy. |
@@ -119,6 +119,8 @@ describes it fully.
   it first". Launch with the
   console's own floppy, as Cambridge Chess's scripts do, or use 0.27.1 or later,
   whose console accepts any floppy in drive 0. (CambZ.)
+- **Floppies can be changed mid-session** from a Python client script:
+  `b.disc.drive(1).eject()` then `b.disc.drive(1).insert(path)`. (CambZ.)
 - **Interactive programs** can be driven by `run` with `--prompt` set to the
   program's own prompt, but a full-screen program never prints a clean prompt. Give
   such a program a batch mode and drive its screen through the Python client.

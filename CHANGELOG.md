@@ -1,5 +1,17 @@
 # Changes
 
+## 2026-12-22
+
+- `copy` joins files, across devices (CambZ).
+- A command file's `.key` can declare several arguments (CambZ).
+- `delete` without `-noconfirm` asks about each file and takes later typed lines
+  as answers (CambZ).
+- MODE 3's gaps between rows stripe inverse text; MODE 0 has none (CambZ).
+- How to write the last cell of a text window without scrolling it, and trying
+  VDU sequences with `copy FILE -to rawvdu:` (CambZ).
+- The console's `screen` over pictures, and changing floppies from a Python client
+  (CambZ).
+
 ## 2026-12-21, create
 
 - `create -dir -force` deletes an existing directory first, and fails if it holds

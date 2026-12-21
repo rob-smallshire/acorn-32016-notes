@@ -20,6 +20,9 @@ The device `rawvdu:` passes every byte on, 0, 10 and 13 included. `stdout` and
 `vdu:` print control codes as `[16]` and the like instead. Flush before reading
 input or timing anything.
 
+**A VDU sequence can be tried without compiling.** Write its bytes to a file on the
+host, put it on the floppy, and `copy FILE -to rawvdu:` replays them (CambZ).
+
 The codes used so far:
 
 | Code | Bytes after | What it does |
@@ -41,7 +44,11 @@ Panos echoed as well as what it wrote itself (CambZ).
 
 ## The modes
 
-- **MODE 3**: 80 columns by 25 lines of text, used by CambZ. **MODE 0**: 640 by 256
+- **MODE 3**: 80 columns by 25 lines of text. It leaves two blank scan lines
+  between text rows, so inverse text (VDU 17,0 and 17,129) over several rows comes
+  out in stripes. **MODE 0** has the same 8 by 8 characters in 32 rows with no
+  gaps, so inverse blocks are solid; CambZ moved its Z-machine upper windows
+  (status lines, quote boxes) from MODE 3 to MODE 0 for this. **MODE 0**: 640 by 256
   pixels, two colours, 80 columns by 32 rows, used by Cambridge Chess.
 - A character is 8 by 8 pixels.
 - In MODE 0 a pixel is twice as tall as it is wide on the screen. Design on a grid
@@ -51,8 +58,12 @@ Panos echoed as well as what it wrote itself (CambZ).
   is 2 units wide and 4 high. Text row `r`, column `c` has its top left at
   `(16c, 1023 - 32r)`.
 - **A character in the last column of a text window's last line scrolls it at
-  once.** Don't write in column 80 of the screen's last row; CambZ uses 79 columns
-  of text for the same reason.
+  once,** because the cursor moves on straight away. Don't write in column 80 of
+  the screen's last row; CambZ used 79 columns of text for this reason. Within a
+  window that has a screen line below it, the cell can be written: make the window
+  one line deeper (VDU 28 with bottom + 1), VDU 31 to the cell, print, then set the
+  window back with VDU 28 and VDU 31 to the cell again. (CambZ, checked by
+  replaying the bytes to `rawvdu:`.)
 
 ## Text windows
 

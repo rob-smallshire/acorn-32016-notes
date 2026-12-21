@@ -18,11 +18,12 @@ reset.
 | `link a,b,c c,pas` | link the objects with the C and Pascal libraries into `a-rif` |
 | `name` or `dfs::0.name` | run `name-rif`, or the command file `name-cmd` |
 | `copy from -to to [-force]` | copy files; wildcards such as `dfs::0.*-c` work |
+| `copy a,b -to c` | join files: copies `a` and appends `b`, across devices too (below) |
 | `copy name-txt` | with no destination, print the file: Panos has no `type` command (CambZ) |
 | `create -dir name` | make a directory; not with `-force` (below) |
 | `set dir adfs::0.$.chess` | change the current directory |
 | `set date 20-dec-86 12:00` | set the clock ([files.md](files.md) says why 1986) |
-| `delete dfs::0.*-c -noconfirm` | delete files; without `-noconfirm` it asks Y or N for each, which stalls a script |
+| `delete dfs::0.*-c -noconfirm` | delete files without asking (below) |
 | `show var` | list Panos's global variables, among them the DFS type letters |
 | `show var cli$resultcode` | the last command's result: `16_0` is success |
 | `set var name "value"` | set a global variable |
@@ -51,6 +52,8 @@ $ .echo CHESS source is in <Dir>, now the current directory. Type: build
 - Every line starts with `$ `. `$ .` starts a comment or a built-in: `.echo`,
   `.key`.
 - `.key Dir[default]` declares an argument `-dir`, with a default, used as `<Dir>`.
+  Several can be declared: `.key Dir[adfs::0.$.games],Other[dfs::3]` gives `-dir`
+  and `-other`, used as `<Dir>` and `<Other>` (CambZ).
 - A command file stops at the first command that fails.
 
 ### `create -dir` with `-force` deletes the directory first
@@ -75,6 +78,36 @@ but leaves `cli$resultcode` at `16_0`, so the command file goes on. So an
 installer should use `create -dir <Dir>` without `-force`, which works whether or
 not the directory is there: run a second time, as for an upgrade, or into a
 directory that other programs share. (CambZ, on ADFS in Beebium 0.27.1.)
+
+### `delete` asks about each file unless told not to
+
+`delete dfs::1.*-dat -noconfirm` deletes every match without a question, printing
+"dfs::1.ee-dat deleted" and so on, in reverse catalogue order. Without the switch
+it asks `Delete 'dfs::1.bb-dat'? (Y/N) :` for each file and waits for a whole line:
+the line's first character decides, so `yn` and Return deletes. In a script the
+lines typed after a bare wildcard `delete` are taken as its answers. `help delete`
+lists only `-FILEs`, `-AFTER` and `-BEFORE`; its example shows `-confirm`, and
+`-noconfirm` is that switch's usual `-no` form. (CambZ, on DFS.)
+
+### `copy` joins files
+
+Given several sources and one destination, `copy` copies the first and appends the
+rest, saying so for each:
+
+```
+-> copy p1-dat,p2-dat -to j-dat
+p2-dat appended to j-dat
+```
+
+The sources may be on different devices. CambZ installs a story too big for one
+side of a DFS floppy from the two sides of a double-sided image:
+
+```
+copy part1-dat,dfs::3.part2-dat -to adfs::0.$.games.curses-dat -force
+```
+
+which made one file of 259,072 bytes from 202,752 and 56,320. (`help copy` gives
+the example `Copy kb:first,kb:second -to printer:`.) (CambZ.)
 
 ## What goes wrong in a command file
 
