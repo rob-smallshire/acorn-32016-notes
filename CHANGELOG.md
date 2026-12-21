@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-21, later
+
+- The console's `get` may fail just after Panos writes to the floppy: retry it
+  (CambZ).
+
 ## 2026-12-21
 
 - First edition. Gathered from the notes of the Cambridge Chess and CambZ ports:
