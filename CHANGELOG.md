@@ -8,8 +8,9 @@
 
 ## 2026-12-21, later
 
-- The console's `get` may fail just after Panos writes to the floppy: retry it
-  (CambZ).
+- The console's `put` and `get` before Beebium 0.27.1 work only on its own floppy
+  (CambZ). This replaces an earlier note that `get` needed retrying, which was
+  wrong.
 
 ## 2026-12-21
 
