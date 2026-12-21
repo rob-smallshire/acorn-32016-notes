@@ -59,8 +59,9 @@ What they expect of a program other than CambZ:
   ```
 
   Run the tools both ways.
-- The narrowing rewrite knows the casts to `unsigned short`, `unsigned char` and
-  `char`, and CambZ's typedefs `word` and `byte` for the first two.
+- The narrowing rewrite covers casts to `unsigned short`, `unsigned char` and
+  `char`, written directly or through a typedef such as CambZ's `word` and `byte`.
+  A cast to plain `short` is the sign rewrite's.
 
 ## Pressing keys and taking pictures on Beebium
 
