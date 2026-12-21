@@ -113,9 +113,10 @@ describes it fully.
 - **The console's floppy is the way in and out.** `put` source files, compile them,
   and `get` the result. A DFS floppy holds 31 files of names up to seven characters,
   and 200 KB at 80 tracks.
-- **Before Beebium 0.27.1, `put` and `get` work only on the console's own floppy**,
-  `build/console/default.ssd` for the default machine. With any other image in
-  drive 0 they refuse: "drive 0 holds default.dsd; eject it first". Launch with the
+- **Before Beebium 0.27.1, `put`, `get` and `rm` work only on the console's own
+  floppy**, `default.ssd` in its state directory for the default machine. With an
+  image of any other name in drive 0 they refuse: "drive 0 holds default.dsd; eject
+  it first". Launch with the
   console's own floppy, as Cambridge Chess's scripts do, or use 0.27.1 or later,
   whose console accepts any floppy in drive 0. (CambZ.)
 - **Interactive programs** can be driven by `run` with `--prompt` set to the
