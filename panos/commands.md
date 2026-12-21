@@ -19,7 +19,7 @@ reset.
 | `name` or `dfs::0.name` | run `name-rif`, or the command file `name-cmd` |
 | `copy from -to to [-force]` | copy files; wildcards such as `dfs::0.*-c` work |
 | `copy name-txt` | with no destination, print the file: Panos has no `type` command (CambZ) |
-| `create -dir name -force` | make a directory |
+| `create -dir name` | make a directory; not with `-force` (below) |
 | `set dir adfs::0.$.chess` | change the current directory |
 | `set date 20-dec-86 12:00` | set the clock ([files.md](files.md) says why 1986) |
 | `delete dfs::0.*-c -noconfirm` | delete files; without `-noconfirm` it asks Y or N for each, which stalls a script |
@@ -41,7 +41,7 @@ $ .key Dir[adfs::0.$.chess]
 $ . Copy the source of CHESS from the floppy in drive 0 to a hard disc.
 $ .    install                         copies it to adfs::0.$.chess
 $ .    install -dir adfs::0.$.games    or to another directory
-$ create -dir <Dir> -force
+$ create -dir <Dir>
 $ copy dfs::0.*-c,dfs::0.*-h,dfs::0.*-dat -to <Dir> -force
 $ copy dfs::0.build-cmd,dfs::0.readme-txt -to <Dir> -force
 $ set dir <Dir>
@@ -52,6 +52,29 @@ $ .echo CHESS source is in <Dir>, now the current directory. Type: build
   `.key`.
 - `.key Dir[default]` declares an argument `-dir`, with a default, used as `<Dir>`.
 - A command file stops at the first command that fails.
+
+### `create -dir` with `-force` deletes the directory first
+
+`create -dir X -force` on a directory that exists tries to delete it and make it
+again. An empty directory is replaced without a word. One with files in it is not,
+and the command fails, stopping the command file:
+
+```
+Error in create : trying to delete existing 'adfs::0.$.games'
+Dir not empty, detected by 'BBC'
+```
+
+Plain `create -dir X` on a directory that exists says
+
+```
+Error in create : trying to create 'adfs::0.$.games'
+Already exists
+```
+
+but leaves `cli$resultcode` at `16_0`, so the command file goes on. So an
+installer should use `create -dir <Dir>` without `-force`, which works whether or
+not the directory is there: run a second time, as for an upgrade, or into a
+directory that other programs share. (CambZ, on ADFS in Beebium 0.27.1.)
 
 ## What goes wrong in a command file
 

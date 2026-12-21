@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-21, create
+
+- `create -dir -force` deletes an existing directory first, and fails if it holds
+  files; installers should leave out `-force` (CambZ).
+
 ## 2026-12-21, tools
 
 - CambZ's tools, under the MIT License: `audit-acorn-c.py` and `fix-acorn-c.py`,
