@@ -2,6 +2,7 @@
 
 ## 2026-12-22, later
 
+- Page mode does not work under Panos (CambZ).
 - Beebium 0.28.0's `eject()` waits for the drive to stop; wait for it before
   `insert()` (CambZ).
 

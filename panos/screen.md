@@ -65,6 +65,18 @@ Panos echoed as well as what it wrote itself (CambZ).
   window back with VDU 28 and VDU 31 to the cell again. (CambZ, checked by
   replaying the bytes to `rawvdu:`.)
 
+## No page mode
+
+Page mode (VDU 14, CTRL-N) does not work under Panos. A 40-line text file starting
+with character 14, printed with `copy paged-txt`, sends the 14 on to the BBC
+Micro's VDU drivers, but all 40 lines scroll past without stopping. The same file
+`*TYPE`d at the MOS's `*` prompt, before `*Panos`, stops at a full screen and waits
+for SHIFT, so the machine's page mode itself works. Why Panos defeats it is not
+known; one guess is that Panos reads the keyboard as it prints, and reading input
+resets the MOS's count of lines. So a readme longer than a screen, about 21 lines
+in MODE 3 with the prompt, loses its first lines off the top under
+`copy readme-txt`. (CambZ, in Beebium 0.28.0.)
+
 ## Text windows
 
 VDU 28 sets a text window, and the VDU drivers then scroll and clear it by
