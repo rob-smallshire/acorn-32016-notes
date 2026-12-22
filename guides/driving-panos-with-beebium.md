@@ -119,8 +119,23 @@ describes it fully.
   it first". Launch with the
   console's own floppy, as Cambridge Chess's scripts do, or use 0.27.1 or later,
   whose console accepts any floppy in drive 0. (CambZ.)
-- **Floppies can be changed mid-session** from a Python client script:
-  `b.disc.drive(1).eject()` then `b.disc.drive(1).insert(path)`. (CambZ.)
+- **Floppies can be changed mid-session** from a Python client script. From
+  Beebium 0.28.0 `eject()` waits until the drive's motor has been off for
+  `quiescence_ms` (500 by default) before the disc comes out, so an `insert()`
+  straight after it fails with "Drive 1 already holds a disc; eject it first".
+  Wait in between:
+
+  ```python
+  d = b.disc.drive(1)
+  if not d.is_empty:              # a property, not a method
+      d.eject()
+      if not d.wait_for_eject(timeout=30):
+          sys.exit("not ejected")
+  d.insert(path)
+  ```
+
+  `eject(immediate=True)` skips the wait, and `cancel_eject()` abandons an eject
+  that hasn't happened yet. (CambZ.)
 - **Interactive programs** can be driven by `run` with `--prompt` set to the
   program's own prompt, but a full-screen program never prints a clean prompt. Give
   such a program a batch mode and drive its screen through the Python client.

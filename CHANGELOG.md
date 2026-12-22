@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-22, later
+
+- Beebium 0.28.0's `eject()` waits for the drive to stop; wait for it before
+  `insert()` (CambZ).
+
 ## 2026-12-22
 
 - `copy` joins files, across devices (CambZ).
