@@ -1,6 +1,6 @@
 # Tools
 
-Tools for porting C to Panos, written by the CambZ project and run on a modern
+Tools for porting C to Panos, written by the [CambZ](https://github.com/rob-smallshire/cambz) project and run on a modern
 machine. They are under the MIT License ([../LICENSE](../LICENSE)).
 
 ## Finding and fixing cc 1.6's silent faults

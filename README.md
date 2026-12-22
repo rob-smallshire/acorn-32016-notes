@@ -18,7 +18,7 @@ Each finding says where it came from:
 
 - unmarked: measured by the [Cambridge Chess](https://github.com/rob-smallshire/cambridge-chess)
   port, with the programs in [`probes/`](probes/);
-- **(CambZ)**: measured by the CambZ project, a port of the InfoTaskForce Z-machine
+- **(CambZ)**: measured by the [CambZ](https://github.com/rob-smallshire/cambz) project, a port of the InfoTaskForce Z-machine
   interpreter to Panos;
 - ***Beebium***: found by Beebium's developers, usually by reading the generated code
   or tracing in the emulator's coprocessor debugger;

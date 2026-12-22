@@ -4,7 +4,7 @@ How a Claude session, or any script, compiled, ran, tested and photographed
 programs on an emulated BBC Micro with a 32016 Second Processor, with no person at
 the keyboard. The scripts named are in the
 [Cambridge Chess](https://github.com/rob-smallshire/cambridge-chess) repository,
-under `tools/`, unless they are marked as CambZ's.
+under `tools/`, unless they are marked as [CambZ](https://github.com/rob-smallshire/cambz)'s.
 
 ## The machine
 

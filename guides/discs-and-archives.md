@@ -1,6 +1,6 @@
 # Making Panos discs and Econet archives on a modern machine
 
-How Cambridge Chess and CambZ make their DFS floppies and the zip archive for an
+How [Cambridge Chess](https://github.com/rob-smallshire/cambridge-chess) and [CambZ](https://github.com/rob-smallshire/cambz) make their DFS floppies and the zip archive for an
 Econet file server, with oaknut, and what to watch for. The script that does it
 for chess is
 [`tools/make-discs.sh`](https://github.com/rob-smallshire/cambridge-chess/blob/master/tools/make-discs.sh).
