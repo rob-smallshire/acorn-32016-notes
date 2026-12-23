@@ -368,6 +368,36 @@ ignored, a command file's result never set, and an alias that runs part of itsel
 are in [commands.md](commands.md#faults-in-the-command-interpreter).
 ([issue 18](https://github.com/rob-smallshire/acorn-32016-notes/issues/18))
 
+## Two X procedures never get their last argument
+
+Programs reach Panos's procedures through a piece of code that passes their
+arguments on, taking the number of words from a table. Two entries are one too
+small, so the last argument is never passed on and the procedure uses whatever is on
+the stack in its place. The versions without the X are right.
+
+| Procedure | Words of arguments | In the table |
+|---|---|---|
+| `GlobalString.XGetGlobalStringName` | 4 | 3 |
+| `File.XInitDirRead` | 7 | 6 |
+
+- **`XGetGlobalStringName` can't be used.** Its last argument is the number of the
+  string. Asked for the first two strings, it signalled "Global string '<unknown>' not
+  found" each time; `GetGlobalStringName` finds them.
+- **`XInitDirRead` gets the wrong length for the extension**, which may not show if
+  the extension is empty.
+- **4 bytes are left on the caller's stack** after `XInitDirRead`, as the same number
+  is used to put SP right. A procedure that ends with `EXIT` doesn't notice.
+
+**Way round:** call `GetGlobalStringName` and `InitDirRead`, and look at the result.
+
+The table has a byte for each procedure, at `18F74` in the 1.40 program image; these
+are entries 240 and 169, and the procedures end in `RXP 16` and `RXP 28`. The code
+that reads the table is in module 29, just before `0B87E`. **Checked differently from
+the rest of this page:** with small programs in 32016 code on Panos 1.40, in Beebium.
+The one for `XInitDirRead` ended with the change in SP as its result, which was -4.
+Not yet tried on a real machine.
+([issue 21](https://github.com/rob-smallshire/acorn-32016-notes/issues/21))
+
 ## Convert
 
 - A number can have two bases: `10_16_FF` is accepted as 255. There is a check for a
