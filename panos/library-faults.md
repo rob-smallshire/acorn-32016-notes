@@ -64,6 +64,45 @@ checked.
 
 ([issue 7](https://github.com/rob-smallshire/acorn-32016-notes/issues/7))
 
+## Global strings
+
+### A `SetGlobalString` that fails loses the old value
+
+`SetGlobalString` deletes the old value first (`0AA19`), and only then looks for
+room for the new one (`0AA5E`, from `0ACD1`). If that fails it returns `F0909E03`,
+"Global string table is full", and the name no longer exists:
+
+| Call | Result |
+|---|---|
+| Set `keep` to `old value` | 0 |
+| Set `keep` to a string of 256 characters | `F0909E03` |
+| Get `keep` | "Global string 'keep' not found" |
+
+It fails when the table has too little room left, and also when the name or the
+value has more than 255 characters, with the same error although the table isn't
+full.
+
+**Way round:** keep a copy of the old value, and set it again if the call fails.
+Keep names and values to 255 characters.
+
+### Names beginning with characters 128 to 255
+
+Panos stores some common beginnings of names as one character: 128 for `Context$`,
+then `File$dfs:-`, `File$`, `Program$`, `Alias$`, `CLI$`, and 134 for `Link$Lib`.
+Nothing stops a program from setting a name that begins with such a character
+itself:
+
+- with 128 to 134, the name is the same as one with that beginning: `<128>x` is
+  `Context$x`;
+- with 135 or more, `GetGlobalStringName` looks past the end of its table
+  (`0A8AD`). For a name beginning with character 144 it returned `F0910E01`, "User
+  string result buffer is too small", with plenty of room, so a program that lists
+  the strings until it gets an error stops there. What comes back depends on what
+  follows the table in memory.
+
+**Way round:** begin names with an ordinary character.
+([issue 8](https://github.com/rob-smallshire/acorn-32016-notes/issues/8))
+
 ## IO's streams
 
 ### When memory runs out, `FindInput`, `FindOutput` and `FindUpdate` open the null stream
