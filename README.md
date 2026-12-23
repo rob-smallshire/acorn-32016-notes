@@ -22,6 +22,8 @@ Each finding says where it came from:
   interpreter to Panos;
 - ***Beebium***: found by Beebium's developers, usually by reading the generated code
   or tracing in the emulator's coprocessor debugger;
+- **(ns32k-probe)**: found by the [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) project with its
+  programs, on Beebium 0.28.1 unless the entry says otherwise;
 - **(drdpj)**: found by [drdpj](https://github.com/drdpj) by decompiling Panos 1.40
   and calling its code in Beebium's emulated 32016, not yet tried from C or on a
   real machine;
@@ -49,6 +51,8 @@ In the order a port is likely to meet them:
    files. [panos/files.md](panos/files.md)
 8. **Every byte of file and screen I/O crosses the Tube**, and Acorn's stdio reads a
    file a byte at a time. [panos/speed.md](panos/speed.md)
+9. **An ordinary ADFS loses the end of a file** loaded into the 32016, and can hang saving to a
+   hard disc: use ADFS 1.40. [panos/adfs.md](panos/adfs.md)
 
 ## Contents
 
@@ -78,6 +82,9 @@ In the order a port is likely to meet them:
 - [panos/screen.md](panos/screen.md): VDU codes from C, MODE 0, drawing with
   redefined characters.
 - [panos/speed.md](panos/speed.md): what the Tube costs, and how to time a program.
+- [panos/adfs.md](panos/adfs.md): why ADFS 1.40, what other versions lose, and how to
+  run 1.40 on a Master.
+- [panos/adfs-findings.md](panos/adfs-findings.md): the experiments behind it, in full.
 
 ### Guides
 
@@ -92,7 +99,8 @@ In the order a port is likely to meet them:
 ### Tools and probes
 
 - [tools/](tools/): CambZ's tools that find and fix cc 1.6's silent faults in a
-  program's source, and press keys and take pictures on Beebium.
+  program's source, and press keys and take pictures on Beebium; and ns32k-probe's
+  `adfs-tube.py`, which tests ADFS over the Tube on Beebium.
 - [probes/](probes/): small programs that each test one thing about the compiler
   or the machine.
 

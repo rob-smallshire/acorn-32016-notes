@@ -1,7 +1,7 @@
 # Tools
 
-Tools for porting C to Panos, written by the [CambZ](https://github.com/rob-smallshire/cambz) project and run on a modern
-machine. They are under the MIT License ([../LICENSE](../LICENSE)).
+Tools for porting C to Panos, written by the [CambZ](https://github.com/rob-smallshire/cambz) project, and one from the
+ns32k-probe project, all run on a modern machine. They are under the MIT License ([../LICENSE](../LICENSE)).
 
 ## Finding and fixing cc 1.6's silent faults
 
@@ -82,3 +82,20 @@ own `tools/`.
 To time a program, start the machine with the server rather than the console and
 give its address as `BEEBIUM_TARGET`, so that no serial copy slows it
 ([../panos/speed.md](../panos/speed.md)).
+
+## ADFS over the Tube
+
+**`adfs-tube.py`** (ns32k-probe) runs the experiments of
+[../panos/adfs-findings.md](../panos/adfs-findings.md) on Beebium: it starts a machine with a given host and ADFS, a
+new SCSI disc or ADFS floppy and the 32016, then either saves and loads a file at Pandora's prompt and counts the wrong
+bytes, or runs ns32k-probe's ADFSTST and prints its log. If a save hangs it prints both processors' registers.
+
+```sh
+python tools/adfs-tube.py saveload m350 fd --load-only
+python tools/adfs-tube.py adfstst m320u140 hd path/to/ADFSTST
+```
+
+Run it with a Python that has the `beebium` and `oaknut` packages, such as the environment of Beebium's Python
+client. `BEEBIUM_SERVER` names the server (by default `~/Code/beebium/build/src/server/beebium-server`) and
+`BEEBIUM_ROMS` the ROM folder (by default `~/Code/beebium/roms`). `adfstst` also needs panasm, which it runs with
+uv from `~/Code/panasm`. `python tools/adfs-tube.py --help` lists the hosts.

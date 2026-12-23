@@ -10,6 +10,13 @@
   faults in Convert, Store, Debug and Strings. Pointers to it from the pages on
   calling Panos from C, the keyboard, the screen and files.
 
+## 2026-12-22, ADFS
+
+- Every ADFS but 1.40 corrupts the end of a file loaded into the 32016, from a floppy as from a hard disc, and
+  hangs saving whole sectors to a hard disc; how to run ADFS 1.40 on a Master (ns32k-probe, on Beebium).
+- The findings in full, with every result, the hang traced to a deadlock between registers 3 and 4, and what is
+  still open; and the tool that ran them, `adfs-tube.py` (ns32k-probe).
+
 ## 2026-12-22, later
 
 - Page mode does not work under Panos (CambZ).
