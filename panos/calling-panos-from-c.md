@@ -92,7 +92,9 @@ fault of `fopen` in a command file ([commands.md](commands.md)). (CambZ.)
 ## Not yet tried
 
 - `BlockRead` and `SBlockRead` (Programmer's Reference Manual 6.17 and 6.22) read
-  a block from a stream in one call.
+  a block from a stream in one call. On a file, `SBlockRead` can copy memory without
+  end after a write to an update stream, or after moving past the end of a small
+  file ([file-faults.md](file-faults.md), drdpj).
 - `DeclareEventHandler`, in module Handler (chapter 12), installs a handler for
   an event such as ESCAPE (*Beebium*).
 - Whether `OS_RDCH` (SVC 5, *Panos Technical Reference* 2.1.6) has a name C can call.

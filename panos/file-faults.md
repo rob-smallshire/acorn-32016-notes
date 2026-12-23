@@ -80,3 +80,30 @@ Smaller faults in module 21.
   (`06D21`).
 
 ([issue 12](https://github.com/rob-smallshire/acorn-32016-notes/issues/12))
+
+## Streams on files
+
+The stream procedures for files, in module 31.
+
+### `SBlockRead` can copy memory without end
+
+`SBlockRead` first copies what is left in the stream's buffer, which it works out as
+the number of bytes read from the file less the position in the buffer (`0C451` to
+`0C457`). **If the position is the larger, the result is negative, and is then used
+as a count of bytes to copy.** Two ways there were found, and in both the call never
+came back and the test had to stop it:
+
+| Stream | Steps |
+|---|---|
+| `FindUpdate`, on an empty file | write 3 bytes, then read 10 with `SBlockRead` |
+| `FindInput`, on a file of 300 bytes | `SetFileOffset` to 900, then read 10 with `SBlockRead` |
+
+- **Writing at the end of an update stream** is the likelier. The bytes written are
+  in the buffer, but aren't counted as read from the file. `SetFileOffset` or
+  `SFlushOutput` before the read avoids it.
+- **Moving past the end** matters only for a file of 1 to 2,048 bytes open for
+  input, which is held in memory whole.
+
+`SReadByte` isn't affected: it compares properly, and gives the error for the end
+of the file. **A fix:** use 0 when the position is past the bytes read.
+([issue 13](https://github.com/rob-smallshire/acorn-32016-notes/issues/13))
