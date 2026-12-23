@@ -55,3 +55,28 @@ The code at `16899` looks at the record before the right one:
 **Way round:** avoid copying or renaming with a pattern whose last `*` may stand for
 nothing, or with a `?` after a `*`.
 ([issue 11](https://github.com/rob-smallshire/acorn-32016-notes/issues/11))
+
+## The `File` module: directories and names
+
+Smaller faults in module 21.
+
+- **A directory read that is interrupted loses memory.** If an event is waiting,
+  `PhysicalDirRead` and the others stop at once and return its error. The rest of
+  the driver's list of files, 48 bytes for each, is never given back (`04E30`,
+  `04ECA`).
+- **Reading a directory doesn't check that the heap had room.** `Storage.Allocate`
+  gives the address `80000000` when there is none, and a record is written there.
+  This affects `InitDirRead`, `Expand` and `ExpandWithInfo` (`05617`, `05E51`).
+  From reading the code, not tried.
+- **Capitals matter in one place.** Names are compared without regard to capitals
+  everywhere else, but on a device that doesn't keep extensions in directories of
+  their own, the extension is compared exactly (`05D82`). So `*-txt` doesn't find
+  `README-TXT` there. ADFS isn't affected.
+- **`InitDirRead` accepts a directory name ending with `-`, and then gets it wrong
+  on ADFS.** For a directory `Src`, reading `$.Src-` gives an error if there are any
+  files with extensions in it, and asking for one extension says there are no files.
+- **`IsWild` with a count of 0 doesn't stop.** It takes the last character as the
+  count less 1, so it goes on until it finds a zero byte or a wild character
+  (`06D21`).
+
+([issue 12](https://github.com/rob-smallshire/acorn-32016-notes/issues/12))
