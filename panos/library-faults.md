@@ -280,6 +280,46 @@ Faults in module 37.
 
 ([issue 17](https://github.com/rob-smallshire/acorn-32016-notes/issues/17))
 
+## The Loader: loading and linking `-rif` files
+
+Faults in module 19. Acorn's code did each of these in the emulator.
+
+- **A program can be run although it is only partly linked.** Besides its link
+  tables, a `-rif` file lists places in its constants and variables to relocate. The
+  procedure that does them (`03F26`) returns an error if one needs a name that isn't
+  found, or is wrong in another way, but its caller overwrites the result without
+  looking at it (`04437`, then `04447`). The rest of the list isn't done, and the
+  program starts. In a test the first place needed a procedure that doesn't exist:
+  the program ran, and the next place still had its value from the file. The same
+  missing name in a link table gives the proper error, `0402`. The 1984 source (0.12)
+  does check here.
+- **A procedure used as data gets the wrong address.** A name that should be data
+  but is a procedure's should have the address where the procedure's code begins.
+  The instruction at `039AD` is `ADDD 8(R0), R0`, but the module is in R6, so it
+  should be `ADDD 8(R6), R0`: it adds a word from the start of memory instead of the
+  start of the module's code. In a test the address came out as `11`, not `61011`.
+  None of the 36 programs tried uses this.
+- **`DeclareData` and `DeclareProc` overwrite the stack if the module's name has
+  more than 255 characters.** It is copied to a buffer of 256 bytes without a check
+  (`03674`). With 300 characters the call never came back.
+- **A procedure whose own name begins with X can't be found by that name.** An X is
+  always taken to mean the version that signals its errors (`0381B`). After
+  `DeclareProc` for `Xylo`, a program that wants `Xylo` gets error `0402`, and
+  `XXylo` finds the signalling one.
+
+Also useful to know:
+
+- A word in the header, at offset 64, says what an image is for: 0 a program, 1 a
+  program that ESCAPE doesn't end, 2 a device driver, 3 a system image. The last two
+  can't be run. In 0.12 the word was reserved.
+- A program in `store:` is run where it is: its code stays in the file, and only its
+  constants and variables are copied.
+- A program can put a procedure of its own in place of one of Panos's, for the
+  programs it runs: `DeclareProc` with the same module and name, as those are looked
+  in first.
+
+([issue 20](https://github.com/rob-smallshire/acorn-32016-notes/issues/20))
+
 ## Convert
 
 - A number can have two bases: `10_16_FF` is accepted as 255. There is a check for a
