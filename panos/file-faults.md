@@ -107,3 +107,22 @@ came back and the test had to stop it:
 `SReadByte` isn't affected: it compares properly, and gives the error for the end
 of the file. **A fix:** use 0 when the position is past the bytes read.
 ([issue 13](https://github.com/rob-smallshire/acorn-32016-notes/issues/13))
+
+### Smaller faults
+
+- **`SFlushOutput` moves an update stream on.** It writes back everything in the
+  buffer, what was only read included, and carries on from the end of that. Open a
+  file of 3,000 bytes with `FindUpdate` and read one byte: the offset is 1. After
+  `SFlushOutput` it is 512 (`0C371` to `0C39C`).
+- **Moving an update stream to the end of its file gives an error, though it has
+  moved.** `SetFileOffset` fills the buffer after it moves, and there is nothing to
+  fill it with, so it returns `F0303E09`, the end of the file, unless the end was
+  already in the buffer (`0C74B`). This is the usual way to add to a file: ignore
+  that error there.
+- **After an error, `SBlockRead` can say it read everything.** On a stream that is
+  only for output it returns `F0303E05`, but leaves the count of bytes done at the
+  number asked for.
+- **`BytesOutstanding` can be negative.** For a file of 300 bytes open for input,
+  moving to 900 and then asking gives `FFFFFDA8` (`0C771`).
+
+([issue 14](https://github.com/rob-smallshire/acorn-32016-notes/issues/14))
