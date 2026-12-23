@@ -139,3 +139,33 @@ After a game run from a command file named like its data file (`dejavu-cmd`,
 DFS `e.dejavu`, playing `dejavu-dat`, DFS `d.dejavu`), every later command file
 failed with "Channel" from the host's DFS. With another name all was well. Don't
 give a command file the leaf name of a file its program loads. (CambZ.)
+
+## Faults in the command interpreter
+
+Found by [drdpj](https://github.com/drdpj) by decompiling Panos 1.40's module
+`Command` (39) and calling Acorn's code in Beebium's emulated 32016, with stand-ins
+for the rest of the machine; not yet tried at a real prompt. The addresses are
+offsets in the 1.40 program image.
+
+- **A file name that is too long, typed to `.obey` or `.run`, hangs Panos.** These
+  get the name with `DecodeArg`'s X procedures (`127AD`), into an array with room
+  for 124 characters. With a longer name an error is signalled, but at Panos's own
+  prompt no program is running that it could be signalled to. Called like that with
+  a name of 130 characters, it had not come back after 8 seconds.
+- **An error in `<name>` is usually ignored.** The error from substituting a line's
+  `<nosuch>` is looked at only for a line of a command file that is being shown
+  (`12E3F`). Otherwise the line is obeyed as it is: `.echo <nosuch>` prints
+  `<nosuch>`. So whether a mistake stops a command file can depend on `CLI$Echo`.
+- **What a command file ended with is never set.** `Command` returns its result but
+  doesn't store it where `Program.ObeyFile` and `Program.Execute` were told to, and
+  `.obey` and the prompt then check that word (`1284F`, `12F39`), which is whatever
+  was on the stack. With the stack filled with `16_80001234`, a command file that ran
+  perfectly gave that as its result. After ordinary calls it was usually 0.
+- **An alias whose new line is empty runs part of itself.** While looking for
+  `.Key`, the rest of the alias is put in the array for the command's name (`12BF8`).
+  With `Alias$short` set to `.key X ~`, the command `short a` reports that a program
+  wasn't found, the name by then being `X ~`.
+
+Not a fault, but unexpected: `.nonPanosFS` can't be undone except by starting Panos
+again, and it also turns off `File`'s check of file names (`049B8`).
+([issue 18](https://github.com/rob-smallshire/acorn-32016-notes/issues/18))

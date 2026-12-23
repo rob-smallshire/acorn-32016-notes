@@ -361,6 +361,13 @@ that decodes arguments many times.
 
 ([issue 16](https://github.com/rob-smallshire/acorn-32016-notes/issues/16))
 
+## Command: the command interpreter
+
+Faults in module 39 (a long name to `.obey` hanging Panos, errors in `<name>`
+ignored, a command file's result never set, and an alias that runs part of itself)
+are in [commands.md](commands.md#faults-in-the-command-interpreter).
+([issue 18](https://github.com/rob-smallshire/acorn-32016-notes/issues/18))
+
 ## Convert
 
 - A number can have two bases: `10_16_FF` is accepted as 255. There is a check for a
