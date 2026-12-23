@@ -126,3 +126,42 @@ of the file. **A fix:** use 0 when the position is past the bytes read.
   moving to 900 and then asking gives `FFFFFDA8` (`0C771`).
 
 ([issue 14](https://github.com/rob-smallshire/acorn-32016-notes/issues/14))
+
+## The device `store:`
+
+`store:` keeps files in memory (module 48). Acorn's code did each of these in the
+emulator.
+
+- **A file that is open can be deleted, or replaced by opening its name for
+  output.** Nothing checks whether it is open (`152AF`, and `1571B` for output);
+  opening for update does check (`1556F`). The stream keeps the address of the old
+  record and data, which are back in the heap. In a test a file was opened for
+  input and deleted, and another saved: the stream then read the other file's
+  contents. Closing a stream that writes would change the freed record too.
+- **`SBlockRead` never comes back from reading at the end of a file that has spare
+  room.** A file being written gets its store in pieces of up to 16,384 bytes. In
+  the loop at `16364`, if the stream is at the end of the file but the piece goes
+  on, no bytes are copied and the loop starts again. To see it, open a file for
+  update, write 5 bytes, go back to offset 2, and read 10. A file closed after it
+  was written has its last piece end where the file does, so is safe.
+- **Loading a file that is still being written can overwrite memory.** The check
+  for room (`15A32`) uses the length the file had when last closed, 0 for a new
+  one, but the copying (`15AEA`) uses the whole size of each piece. With pieces of
+  384 bytes, for the test, loading a file of 5 bytes into a buffer of 8 changed
+  384. In Panos itself the pieces are up to 16,384 bytes.
+- **A directory can be renamed to a name inside itself**, such as `Dir` to
+  `Dir.In`, with no error. Then neither name can be found, and the store isn't given
+  back. The messages have one for this, `0f21`, but it isn't used here.
+- **A new directory is locked.** `CreateDirectory` sets its attributes to 0
+  (`1536C`), and for this device the lock bit is kept the other way round. So it
+  can't be deleted or renamed until its attributes are changed.
+- **`^` isn't understood in a path that begins with `$` or `&`.** `Dir.^.a` finds
+  `a`, but `$.Dir.^.a` gives an error, as such paths skip the call that takes out
+  each `^` (`15834`).
+- **Renaming to a name of more than 16 characters is a range error**, which stops
+  the program. Creating a file with such a name gives the proper error (`0f13`),
+  but the store allocated for it is never given back.
+
+Not a fault, but unexpected: a block read that ends exactly at the end of the file
+gives the end-of-file error, though all of it was read.
+([issue 19](https://github.com/rob-smallshire/acorn-32016-notes/issues/19))
