@@ -258,6 +258,28 @@ Faults in module 32.
 
 ([issue 15](https://github.com/rob-smallshire/acorn-32016-notes/issues/15))
 
+## Program: running other programs
+
+Faults in module 37.
+
+- **`XRun` never returns after a program that ends well.** If `Run` gives an
+  error, `XRun` signals it as it should. If not, it goes on to `10E8B`, the
+  compiler's check for a function that ends without a `RETURN`, which stops the
+  caller. The Modula-2 source of 0.12 has the same procedure, its `RETURN` missing
+  too. Called directly, `XRun` stopped each time the program had ended well. `Run`
+  and the other X procedures are fine: **use `Run`**.
+- **`Execute`, `CallRunOrObey` and `Invoke` can fail without running the program.**
+  For a name with no extension, the procedure that looks for `name-cmd` and
+  `name-rif` (`10F3E`) takes a result from its caller, treats a negative one as an
+  error and returns it (`11036`), but the caller (`11083`) never sets it. With the
+  stack filled with `16_80000000`, `Invoke` returned `16_80A00000` and ran nothing.
+  After several ordinary calls it was 0 or positive and all was well, so this may be
+  rare. Clearing that word at the start of `Execute` would fix it.
+- **`CallProcedure` and `Call` aren't written.** They always give "Dynamic Call
+  mechanism is not implemented" (`10DAD`).
+
+([issue 17](https://github.com/rob-smallshire/acorn-32016-notes/issues/17))
+
 ## Convert
 
 - A number can have two bases: `10_16_FF` is accepted as 255. There is a check for a
