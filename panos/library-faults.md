@@ -320,6 +320,47 @@ Also useful to know:
 
 ([issue 20](https://github.com/rob-smallshire/acorn-32016-notes/issues/20))
 
+## DecodeArg: reading a command's arguments
+
+Faults in module 35, which commands use to read their arguments against a key
+string. The examples give a key string, then what the user types.
+
+Ones a user could meet:
+
+- **A `/L` argument can be cut short.** Its text should go on up to the next name of
+  a keyword, but a `-` inside a word counts too (`0F499`). With `Opt/L LISt/S`,
+  `make a-list of it` stops at `make a`, `-list` is taken as the switch, and then
+  there is an error, as `of` can't be attached to a keyword.
+- **An option can become impossible to give by its whole name.** The search stops
+  with "ambiguous" at the second name a word is short for, even if a later one is
+  exactly that word (`0E729`). With `FOrce/S FOrmat/S FO/S`, `-fo` is ambiguous; with
+  `FO/S` first, it works.
+- **An unknown argument's name is lost from the message.** When a value is asked
+  for, any error has its information replaced by the text of the value (`0E829`, and
+  for example `10423`). For "Keyword '-nosuch' not known" there is no value, and the
+  pointer to its text was never set: the name was lost, and other errors were given a
+  few stray bytes, or the value from the call before, as their information.
+- **A comma at the end gives the wrong message.** `1,` with `a/?` gives "Cannot
+  attach '' to a keyword" (24), not "Missing argument after comma" (38), which is
+  there and is used for `1,-b` (`0F85C`). The word for the message is NIL, so its text
+  comes from address 0. `- b` with `a b/S` does the same with error 30.
+
+Checks that don't work:
+
+- **`/R/3` is accepted.** "/R can only have one argument" (39) can never happen: the
+  check looks at the keyword's type before it has been set (`0ED64`).
+- **`no` works for every keyword,** not only those with `/N`. The option is stored
+  (`0EE70`) but nothing reads it: with just `Name`, `-noname` is accepted.
+
+Store that isn't given back, each time the same arguments are decoded and ended: the
+extension of a `/E` keyword, such as the `-mod` in `Source/E-mod` (`0FAD0`); a copy of
+the word for each `-noname` (`0F5D9`); the string of a quantity, such as the `3` in
+`a/3` (`0ED2A`); and each default value the user replaces (`0F0C4`). After an error
+in the key string, the keyword being read is lost too. This matters only to a program
+that decodes arguments many times.
+
+([issue 16](https://github.com/rob-smallshire/acorn-32016-notes/issues/16))
+
 ## Convert
 
 - A number can have two bases: `10_16_FF` is accepted as 255. There is a check for a
