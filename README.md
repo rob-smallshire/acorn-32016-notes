@@ -77,6 +77,8 @@ In the order a port is likely to meet them:
   procedures from C: the clock, OSBYTE, loading and saving whole files.
 - [panos/library-faults.md](panos/library-faults.md): faults in Panos's own
   procedures: the heap, IO's streams, the console driver, Convert (drdpj).
+- [panos/file-faults.md](panos/file-faults.md): faults in Panos's wildcards,
+  directories, streams on files and `store:` (drdpj).
 - [panos/keyboard.md](panos/keyboard.md): single keys, cursor and function keys,
   ESCAPE.
 - [panos/screen.md](panos/screen.md): VDU codes from C, MODE 0, drawing with

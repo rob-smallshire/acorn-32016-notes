@@ -3,7 +3,8 @@
 Faults and quirks in the procedures of Panos 1.40 itself: the store (heap), IO's
 streams, the console driver, Convert, and two internal modules. A C program meets
 them when it calls Panos directly ([calling-panos-from-c.md](calling-panos-from-c.md)),
-and may meet some through the C library, which is built on them.
+and may meet some through the C library, which is built on them. Faults in files,
+wildcards and streams on files are in [file-faults.md](file-faults.md).
 
 All of them were found by [drdpj](https://github.com/drdpj) by decompiling Panos
 1.40 to C. Acorn's own code was then called directly in Beebium's emulated 32016,
