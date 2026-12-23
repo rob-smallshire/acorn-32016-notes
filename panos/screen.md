@@ -17,8 +17,11 @@ fflush(vdu);
 ```
 
 The device `rawvdu:` passes every byte on, 0, 10 and 13 included. `stdout` and
-`vdu:` print control codes as `[16]` and the like instead. Flush before reading
-input or timing anything.
+`vdu:` print control codes as `[16]` and the like instead, so CTRL-L (12) on them
+writes `[0C]` and clears nothing. The size of the screen is best read with
+`StreamType` (the window's last column and row, from 0) rather than `DeviceType`,
+which always says 80 by 24 ([library-faults.md](library-faults.md), drdpj). Flush
+before reading input or timing anything.
 
 **A VDU sequence can be tried without compiling.** Write its bytes to a file on the
 host, put it on the floppy, and `copy FILE -to rawvdu:` replays them (CambZ).

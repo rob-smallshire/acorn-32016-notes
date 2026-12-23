@@ -5,6 +5,9 @@ described in the *Panos Programmer's Reference Manual*. A C program can call the
 directly. They are often better than the C library's equivalents: faster, and free
 of its faults.
 
+Panos's procedures have faults of their own, among them in the heap and in IO's
+streams: see [library-faults.md](library-faults.md) before relying on them.
+
 ## Declaring them
 
 Declare each one `asm`. Nothing more is needed in the `link` command than the usual

@@ -22,6 +22,9 @@ Each finding says where it came from:
   interpreter to Panos;
 - ***Beebium***: found by Beebium's developers, usually by reading the generated code
   or tracing in the emulator's coprocessor debugger;
+- **(drdpj)**: found by [drdpj](https://github.com/drdpj) by decompiling Panos 1.40
+  and calling its code in Beebium's emulated 32016, not yet tried from C or on a
+  real machine;
 - ***Manual***: taken from Acorn's manuals and not tested.
 
 ## The faults most likely to bite
@@ -68,6 +71,8 @@ In the order a port is likely to meet them:
   floppies, dates, and how Panos reaches a filing system.
 - [panos/calling-panos-from-c.md](panos/calling-panos-from-c.md): Panos's own
   procedures from C: the clock, OSBYTE, loading and saving whole files.
+- [panos/library-faults.md](panos/library-faults.md): faults in Panos's own
+  procedures: the heap, IO's streams, the console driver, Convert (drdpj).
 - [panos/keyboard.md](panos/keyboard.md): single keys, cursor and function keys,
   ESCAPE.
 - [panos/screen.md](panos/screen.md): VDU codes from C, MODE 0, drawing with

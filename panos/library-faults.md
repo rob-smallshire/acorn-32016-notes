@@ -1,0 +1,158 @@
+# Faults in Panos's own procedures
+
+Faults and quirks in the procedures of Panos 1.40 itself: the store (heap), IO's
+streams, the console driver, Convert, and two internal modules. A C program meets
+them when it calls Panos directly ([calling-panos-from-c.md](calling-panos-from-c.md)),
+and may meet some through the C library, which is built on them.
+
+All of them were found by [drdpj](https://github.com/drdpj) by decompiling Panos
+1.40 to C. Acorn's own code was then called directly in Beebium's emulated 32016,
+with the machine and some other modules replaced by scripted stand-ins. **None has
+been tried from a C program or on a real machine.** The hexadecimal addresses in
+brackets are offsets in the 1.40 program image. Each entry links to the issue that
+reported it, which has the details.
+
+## The store
+
+### `DeallocateTop` can damage the heap, and memory is then allocated twice
+
+`DeallocateTop` gives back the end of a block. In one case it changes the wrong word
+in the heap's chain: blocks still in use drop out of the heap, and their memory can
+be allocated again. It happens when all of these are true:
+
+- the part given back is small, 20 bytes or less;
+- the block after it is free;
+- there is also a free block somewhere before it, with used blocks between.
+
+For example: allocate A, B and C of 40 bytes each, with the heap free after C, and
+deallocate A. `DeallocateTop` the last 8 bytes of C. Deallocating B or C now gives
+error `F0202E07`, "not allocated", and allocating 80 bytes returns a block that
+overlaps B and C, which are still in use.
+
+The free block after the split moves down, so the free block before it should have
+its link to the next *free* block changed. The code at `02697` changes its link to
+the next block instead.
+
+**Way round:** don't use `DeallocateTop` for small pieces. Keep the whole block until
+it can be given back with `Deallocate`.
+([issue 1](https://github.com/rob-smallshire/acorn-32016-notes/issues/1))
+
+### With the heap full, strings are written over the start of memory
+
+Panos's internal string module (module 9) allocates a string and doesn't check that
+the allocation worked (`0174C`). With the heap full the address is `NIL`,
+`80000000`, and the string is written there, clearing it from its end to its start.
+The upper bits of an address are ignored, so in Beebium this is address 0. With the
+heap full, the procedure that copies a string into a new one (`0180C`) returned
+`80000000`, and the 16 bytes at address 0 then held the copied text.
+
+Panos uses these procedures itself. `FindInput` copies the stream's name (`0E138`),
+so opening `test:hello` with the heap full left `test:hello` at address 0. What
+address 0 holds on a running system, and what a real 32016 does, haven't been
+checked.
+
+**Way round:** leave some of the heap free before calling Panos.
+([issue 3](https://github.com/rob-smallshire/acorn-32016-notes/issues/3))
+
+### Smaller faults
+
+- The procedure that gives back every block with a tag (`024F2`) compares one of
+  Panos's own tags with the program's highest tag, which is the wrong limit.
+- When the heap is found to be damaged, the message prints as `Store failure!!N`,
+  with no new line after it. The text has a `!` where the `*` of `*N` should be
+  (`01CF0`).
+
+([issue 7](https://github.com/rob-smallshire/acorn-32016-notes/issues/7))
+
+## IO's streams
+
+### When memory runs out, `FindInput`, `FindOutput` and `FindUpdate` open the null stream
+
+IO's null stream stands for "nothing is selected", and using it should give an
+error: with nothing selected, `CurrentByte` gives `F0303E02`. If there is no room in
+the heap for another stream, `FindInput` and the others return the null stream as if
+it were a new one, with no error, and open the device on it. In the test, 168
+streams with short names filled the heap. After the last `FindInput`, `CurrentByte`
+with nothing selected returned a byte from that device.
+
+So a program running out of room sees no error, and any later use of an unselected
+stream goes to the wrong device. The procedure that finds a free stream (`0DDF5`)
+returns the null stream when there is none. Its caller (`0E0EE`) checks for `NIL`,
+which never comes, so error 6, "no streams", can't be reached.
+
+**Way round:** close streams when they are finished with, and leave some of the
+heap free.
+([issue 2](https://github.com/rob-smallshire/acorn-32016-notes/issues/2))
+
+### `CloseStream` leaves a closed stream selected as the control or error stream
+
+`CloseStream` deselects a stream that is the selected input or output, but not one
+that is the control or error stream (`0E1BB`). After `SetErrorStream(s)` and
+`CloseStream(s)`, `ErrorStream` still returns `s`, with no error, and using it gives
+`F0303E02`, a bad stream.
+
+It can do harm later too. A handle is the address of the stream's record, and a
+closed stream's record is used again. The next stream opened can get the same
+handle, and so become the error stream without being selected.
+
+**Way round:** before closing such a stream, call `SetControlStream` or
+`SetErrorStream` with another.
+([issue 4](https://github.com/rob-smallshire/acorn-32016-notes/issues/4))
+
+### Quirks of the console streams and device types
+
+These aren't all faults, but a port may meet them.
+
+- **After an error in reading, a console stream can't be read again.** ESCAPE counts
+  as an error (`F0303E17`), and so does CTRL-D, the end of the file (`F0303E09`).
+  Every later read of that stream gives `F0303E05`: close it and open another. The
+  one exception is an end of file found by `CurrentByte`, which can be found again.
+- **A block write to an input stream such as `kb:`, or a block read from an output
+  stream, gives `F0303E05`** and a count of 0.
+- **`StreamType` and `DeviceType` disagree about the screen.** `DeviceType` gives
+  fixed numbers for `tt:`, `vdu:`, `rawvdu:` and `bbc:`: 80 columns and 24 rows,
+  in any mode. `StreamType` asks the host with OSBYTE 160 and gives the *last*
+  column and row of the text window, counted from 0, so add 1 to each.
+- **`FullDeviceType` fills ten words, but for the console and null devices six of
+  them are never set**, and hold whatever was on the stack. For the names `input:`,
+  `output:`, `control:` and `error:` it changes only the first three words.
+- **A tab with no tab stops set writes spaces up to column 256.** Every column from
+  256 on counts as a stop, and there may be no others.
+- **CTRL-L (12) doesn't clear the screen on `tt:` or `vdu:`.** It starts a new line
+  and writes `[0C]`. Use `rawvdu:` ([screen.md](screen.md)).
+- **An alias for a device is a global string.** `Context$fred` with the value
+  `adfs:$.fred.` makes `fred:report` mean `adfs:$.fred.report`. An alias can lead to
+  another, up to ten deep, and a circle gives an error.
+
+([issue 5](https://github.com/rob-smallshire/acorn-32016-notes/issues/5))
+
+## The console driver: ESCAPE while typing a line leaves the printer off
+
+While the console driver reads a line, it turns off output to the printer with
+OSBYTE 3 and the value 4. At the end of the line it puts back the old value, except
+when ESCAPE ends the line (`14B6F`). The host is then left with 4 as its OSBYTE 3
+setting, and VDU 2 has no effect. This was seen in the OSBYTE calls the driver made,
+not with a printer.
+
+**Way round:** after ESCAPE, call OSBYTE 3 with the value wanted, usually 0
+([calling-panos-from-c.md](calling-panos-from-c.md)).
+([issue 6](https://github.com/rob-smallshire/acorn-32016-notes/issues/6))
+
+## Convert
+
+- A number can have two bases: `10_16_FF` is accepted as 255. There is a check for a
+  second base, but it never works (`106FF`).
+- If the string is too short for the number, `CardinalToString` returns an error,
+  but `IntegerToString` stops the program with a range error.
+
+([issue 7](https://github.com/rob-smallshire/acorn-32016-notes/issues/7))
+
+## Internal modules
+
+- **Debug:** in its strings, `*"` prints `'` and `*'` prints `"`, the wrong way
+  round.
+- **Strings:** the procedure that takes out part of a string (`01C26`) checks both
+  its arrays one place too late. One element past the end of either can be read or
+  written before the program is stopped.
+
+([issue 7](https://github.com/rob-smallshire/acorn-32016-notes/issues/7))

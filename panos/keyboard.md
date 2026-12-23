@@ -63,6 +63,11 @@ Handler (*Panos Programmer's Reference Manual*, chapter 12), found by Beebium's
 developers but not tried. CambZ makes ESCAPE an ordinary key with `229, 1` while it
 runs, and restores it at exit.
 
+Two more effects of ESCAPE, found by decompiling Panos and not yet tried from C
+([library-faults.md](library-faults.md), drdpj): it leaves a console stream that
+can't be read again, as CTRL-D does, so close it and open another; and ESCAPE while
+Panos's console driver reads a line leaves the host's OSBYTE 3 at 4, printer off.
+
 **A program that changes OSBYTE 4, 225 or 229 must restore them before it ends**,
 or Panos's own line editor and ESCAPE will behave differently after it.
 

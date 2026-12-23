@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-12-23
+
+- A new page, [panos/library-faults.md](panos/library-faults.md): faults in Panos
+  1.40's own procedures, found by decompiling it (drdpj, issues 1 to 7):
+  `DeallocateTop` damaging the heap; strings written at `NIL` and the null stream
+  opened when the heap is full; `CloseStream` and the control and error streams;
+  the console streams and device types; ESCAPE leaving the printer off; and small
+  faults in Convert, Store, Debug and Strings. Pointers to it from the pages on
+  calling Panos from C, the keyboard, the screen and files.
+
 ## 2026-12-22, later
 
 - Page mode does not work under Panos (CambZ).

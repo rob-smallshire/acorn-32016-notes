@@ -79,6 +79,13 @@ shows a date in 1986 properly, but one in 2026 as raw hexadecimal. So set the
 clock to the 1980s (`set date 20-dec-86 12:00`) before making files, and date the
 files of an archive in the 1980s.
 
+## Aliases for devices
+
+A device name can be an alias, held in a global string: `Context$fred` with the
+value `adfs:$.fred.` makes `fred:report` mean `adfs:$.fred.report`. An alias can
+lead to another, up to ten deep, and a circle gives an error
+([library-faults.md](library-faults.md), drdpj).
+
 ## How Panos reaches a filing system
 
 The 32016 has no disc of its own. Every file operation is an ordinary MOS call made
