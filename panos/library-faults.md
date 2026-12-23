@@ -146,6 +146,12 @@ whole name.
 
 ([issue 9](https://github.com/rob-smallshire/acorn-32016-notes/issues/9))
 
+## Time and date: no year after 1999
+
+Panos 1.40 accepts only the years 1910 to 1999, and Econet dates stop in 1996: see
+[files.md](files.md#dates), which has the details.
+([issue 10](https://github.com/rob-smallshire/acorn-32016-notes/issues/10))
+
 ## IO's streams
 
 ### When memory runs out, `FindInput`, `FindOutput` and `FindUpdate` open the null stream

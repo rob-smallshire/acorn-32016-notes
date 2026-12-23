@@ -22,7 +22,7 @@ reset.
 | `copy name-txt` | with no destination, print the file: Panos has no `type` command (CambZ) |
 | `create -dir name` | make a directory; not with `-force` (below) |
 | `set dir adfs::0.$.chess` | change the current directory |
-| `set date 20-dec-86 12:00` | set the clock ([files.md](files.md) says why 1986) |
+| `set date 20-dec-86 12:00` | set the clock: Panos accepts only 1910 to 1999 ([files.md](files.md)) |
 | `delete dfs::0.*-c -noconfirm` | delete files without asking (below) |
 | `show var` | list Panos's global variables, among them the DFS type letters |
 | `show var cli$resultcode` | the last command's result: `16_0` is success |
