@@ -1,17 +1,32 @@
 # Faults in Panos's own procedures
 
-Faults and quirks in the procedures of Panos 1.40 itself: the store (heap), IO's
-streams, the console driver, Convert, and two internal modules. A C program meets
+Faults and quirks in the procedures of Panos 1.40 itself. A C program meets
 them when it calls Panos directly ([calling-panos-from-c.md](calling-panos-from-c.md)),
 and may meet some through the C library, which is built on them. Faults in files,
 wildcards and streams on files are in [file-faults.md](file-faults.md).
 
-All of them were found by [drdpj](https://github.com/drdpj) by decompiling Panos
-1.40 to C. Acorn's own code was then called directly in Beebium's emulated 32016,
-with the machine and some other modules replaced by scripted stand-ins. **None has
-been tried from a C program or on a real machine.** The hexadecimal addresses in
-brackets are offsets in the 1.40 program image. Each entry links to the issue that
-reported it, which has the details.
+All of them were found by [drdpj](https://github.com/drdpj), nearly all by
+decompiling Panos 1.40 to C. Acorn's own code was then called directly in Beebium's
+emulated 32016, with the machine and some other modules replaced by scripted
+stand-ins; an entry checked another way says so. **None has been tried from a C
+program or on a real machine.** The hexadecimal addresses in brackets are offsets in
+the 1.40 program image. Each entry links to the issue that reported it, which has the
+details.
+
+- [The store](#the-store)
+- [Global strings](#global-strings)
+- [Errors and their messages](#errors-and-their-messages)
+- [Time and date: no year after 1999](#time-and-date-no-year-after-1999)
+- [IO's streams](#ios-streams)
+- [The console driver: ESCAPE while typing a line leaves the printer off](#the-console-driver-escape-while-typing-a-line-leaves-the-printer-off)
+- [Handler: events and errors](#handler-events-and-errors)
+- [Program: running other programs](#program-running-other-programs)
+- [The Loader: loading and linking `-rif` files](#the-loader-loading-and-linking--rif-files)
+- [DecodeArg: reading a command's arguments](#decodearg-reading-a-commands-arguments)
+- [Command: the command interpreter](#command-the-command-interpreter)
+- [Two X procedures never get their last argument](#two-x-procedures-never-get-their-last-argument)
+- [Convert](#convert)
+- [Internal modules](#internal-modules)
 
 ## The store
 

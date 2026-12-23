@@ -1,5 +1,23 @@
 # Changes
 
+## 2026-12-24
+
+From drdpj's issues 8 to 22, most found by decompiling Panos 1.40:
+
+- [panos/library-faults.md](panos/library-faults.md), now with a contents list: a
+  failed `SetGlobalString` losing the old value; misnumbered Loader messages and a
+  `%` in a name; Handler always resuming a program; `XRun` never returning and
+  `Invoke` failing; the Loader running partly linked programs; faults in
+  `DecodeArg`; `XGetGlobalStringName` and `XInitDirRead` losing their last argument.
+- A new page, [panos/file-faults.md](panos/file-faults.md): `Wild.Replace`
+  overwriting memory, the `File` module's directory reading, `SBlockRead` copying
+  without end and other faults of streams on files, and the device `store:`.
+- [panos/files.md](panos/files.md#dates): why Panos takes no year after 1999, a
+  Master starting it in 1926, and Econet dates stopping in 1996.
+- [panos/commands.md](panos/commands.md): faults in the command interpreter.
+- A first page on Modula-2, [modula-2/faults.md](modula-2/faults.md): `m2l` crashing
+  after it has linked.
+
 ## 2026-12-23
 
 - A new page, [panos/library-faults.md](panos/library-faults.md): faults in Panos

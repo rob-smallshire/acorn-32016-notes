@@ -24,9 +24,9 @@ Each finding says where it came from:
   or tracing in the emulator's coprocessor debugger;
 - **(ns32k-probe)**: found by the [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) project with its
   programs, on Beebium 0.28.1 unless the entry says otherwise;
-- **(drdpj)**: found by [drdpj](https://github.com/drdpj) by decompiling Panos 1.40
-  and calling its code in Beebium's emulated 32016, not yet tried from C or on a
-  real machine;
+- **(drdpj)**: found by [drdpj](https://github.com/drdpj), mostly by decompiling
+  Panos 1.40 and calling its code in Beebium's emulated 32016, not yet tried from C
+  or on a real machine;
 - ***Manual***: taken from Acorn's manuals and not tested.
 
 ## The faults most likely to bite
@@ -53,6 +53,8 @@ In the order a port is likely to meet them:
    file a byte at a time. [panos/speed.md](panos/speed.md)
 9. **An ordinary ADFS loses the end of a file** loaded into the 32016, and can hang saving to a
    hard disc: use ADFS 1.40. [panos/adfs.md](panos/adfs.md)
+10. **Panos 1.40 accepts no year after 1999**, and a Master starts it in 1926: set
+    the date to the 1980s or 1990s before making files. [panos/files.md](panos/files.md#dates)
 
 ## Contents
 
@@ -76,7 +78,8 @@ In the order a port is likely to meet them:
 - [panos/calling-panos-from-c.md](panos/calling-panos-from-c.md): Panos's own
   procedures from C: the clock, OSBYTE, loading and saving whole files.
 - [panos/library-faults.md](panos/library-faults.md): faults in Panos's own
-  procedures: the heap, IO's streams, the console driver, Convert (drdpj).
+  procedures: the heap, global strings, error messages, streams, events, running
+  and loading programs, reading arguments (drdpj).
 - [panos/file-faults.md](panos/file-faults.md): faults in Panos's wildcards,
   directories, streams on files and `store:` (drdpj).
 - [panos/keyboard.md](panos/keyboard.md): single keys, cursor and function keys,
