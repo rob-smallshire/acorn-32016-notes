@@ -103,6 +103,49 @@ itself:
 **Way round:** begin names with an ordinary character.
 ([issue 8](https://github.com/rob-smallshire/acorn-32016-notes/issues/8))
 
+## Errors and their messages
+
+The texts of Panos's error messages come from the file `!PError` (version 1.40/01,
+3 July 1986), which Panos reads once, when it starts, from the current directory
+or else from `$`.
+
+### Loader errors 5 to 7 are one message out
+
+`!PError` has two lines numbered `0404`, so the second is never used and every later
+Loader line has a number one too low:
+
+| Error | Message given | Message meant |
+|---|---|---|
+| `F0404E05` | Cannot run system image | Inappropriate file type for Run |
+| `F0404E06` | Cannot run device driver image | Cannot run system image |
+| `F0404E07` | Error 16_7 | Cannot run device driver image |
+
+The messages given were seen by calling `GetErrorMessage`. Those meant are worked
+out from the order of the lines, and agree with the code for error 5, which `03B1B`
+returns when what it was asked to load isn't an ordinary file. The Loader does make
+an error 7 (`04573`), though the file has no line for it.
+
+**Way round:** renumber the last three Loader lines of `!PError` to `0405`, `0406`
+and `0407`. Not yet tried on a running system.
+
+### A `%` in a name cuts the message short
+
+A `%` in a message's text stands for the information kept with the error, usually
+a name. But `%` in that information also divides it into pieces, for texts with
+more than one `%`, and no text in 1.40's file has two. So for a file called
+`50%off` the message is `File '50' not found`. `GetErrorInformation` gives the
+whole name.
+
+### Also useful to know
+
+- The information is kept for only the last five errors. Bits 28 to 30 of the error
+  number say which, 1 to 5, or 7 for none, so the same error can have different
+  numbers, such as `90303E03` and `A0303E03`. Compare errors without those bits.
+- If the information has since been replaced, `GetErrorInformation` returns 0 and an
+  empty string, and the message has `<unknown>` in its place.
+
+([issue 9](https://github.com/rob-smallshire/acorn-32016-notes/issues/9))
+
 ## IO's streams
 
 ### When memory runs out, `FindInput`, `FindOutput` and `FindUpdate` open the null stream
