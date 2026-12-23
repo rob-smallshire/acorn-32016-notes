@@ -60,7 +60,8 @@ and returns to its prompt **without tidying up**: a text window, and OSBYTE 4 an
 225, stay as the program set them. The message is the default handler of Panos's
 event 6. A program can install its own with `DeclareEventHandler` in module
 Handler (*Panos Programmer's Reference Manual*, chapter 12), found by Beebium's
-developers but not tried. CambZ makes ESCAPE an ordinary key with `229, 1` while it
+developers but not tried; call `SetEventStatus` for the event first, as a new
+program's status words are not set ([library-faults.md](library-faults.md), drdpj). CambZ makes ESCAPE an ordinary key with `229, 1` while it
 runs, and restores it at exit.
 
 Two more effects of ESCAPE, found by decompiling Panos and not yet tried from C

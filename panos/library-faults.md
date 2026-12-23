@@ -227,6 +227,37 @@ not with a printer.
 ([calling-panos-from-c.md](calling-panos-from-c.md)).
 ([issue 6](https://github.com/rob-smallshire/acorn-32016-notes/issues/6))
 
+## Handler: events and errors
+
+Faults in module 32.
+
+- **"Cannot resume program" can never happen.** Before a program goes on after an
+  error, Handler should check that its program counter, stack pointer, frame pointer
+  and module are all known (`0CF10`). It finds which are missing with `ANDD` and then
+  branches with `BNE`, but `ANDD` doesn't set the Z flag, so the branch uses the flag
+  of an earlier `CMPQD`, and the program always goes on. Tried with nine values of
+  the validity word, most with something missing: it resumed every time. The code,
+  at `0CF13`:
+
+  ```
+  MOVD 0(12(FP)), R0
+  COMD R0, R0
+  ANDD H'17, R0
+  BNE  *+4
+  ```
+
+  A `CMPQD 0, R0` before the branch would fix it.
+- **A new program's event status isn't set.** A program that is called gets a new
+  frame for its events (`0D2F3`), but the two words holding each event's status are
+  left as whatever was in the heap. So until the program has called
+  `SetEventStatus` for an event, `EventStatus` can give the wrong answer for it.
+  The events themselves carry on as they were.
+- **`DeclareEventHandler` with a wrong action loses 12 bytes of store.** The
+  handler's record is allocated before the action is checked (`0D625`, `0D680`), and
+  isn't given back.
+
+([issue 15](https://github.com/rob-smallshire/acorn-32016-notes/issues/15))
+
 ## Convert
 
 - A number can have two bases: `10_16_FF` is accepted as 255. There is a check for a
