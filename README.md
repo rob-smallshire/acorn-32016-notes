@@ -88,6 +88,11 @@ In the order a port is likely to meet them:
   run 1.40 on a Master.
 - [panos/adfs-findings.md](panos/adfs-findings.md): the experiments behind it, in full.
 
+### Modula-2
+
+- [modula-2/faults.md](modula-2/faults.md): faults in the compiler `m2c` and the
+  linker `m2l` (drdpj).
+
 ### Guides
 
 - [guides/porting-a-c-program.md](guides/porting-a-c-program.md): the method, step by
