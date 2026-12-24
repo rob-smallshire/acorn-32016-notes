@@ -19,6 +19,7 @@ details.
 - [Time and date: no year after 1999](#time-and-date-no-year-after-1999)
 - [IO's streams](#ios-streams)
 - [The console driver: ESCAPE while typing a line leaves the printer off](#the-console-driver-escape-while-typing-a-line-leaves-the-printer-off)
+- [The printers: `lp:`, `rawlp:` and `printer:`](#the-printers-lp-rawlp-and-printer)
 - [Handler: events and errors](#handler-events-and-errors)
 - [Program: running other programs](#program-running-other-programs)
 - [The Loader: loading and linking `-rif` files](#the-loader-loading-and-linking--rif-files)
@@ -241,6 +242,28 @@ not with a printer.
 **Way round:** after ESCAPE, call OSBYTE 3 with the value wanted, usually 0
 ([calling-panos-from-c.md](calling-panos-from-c.md)).
 ([issue 6](https://github.com/rob-smallshire/acorn-32016-notes/issues/6))
+
+## The printers: `lp:`, `rawlp:` and `printer:`
+
+Faults in modules 42 and 43, the printer devices.
+
+- **A printer name with `#` hangs Panos if the BBC Micro has no Econet.** A `#` asks
+  for a printer on a network, as in `lp#Spool:`. Panos sends a packet with OSWORD 16
+  and then calls OSBYTE 50 until bit 7 of the answer is clear (`137F3` to `1380D`).
+  With no network filing system nothing answers that call, X comes back as 255, and
+  the loop never ends. **Tried on Panos 1.40 in Beebium:** on a Model B with DFS and
+  ADFS but no NFS, `copy Hello-mod lp#Spool:` had not given the prompt back after 60
+  seconds of the machine's time.
+- **Printing looks for ESCAPE, but does nothing about it.** While it prints its
+  buffer (`1404B`), the driver calls OSBYTE 0 after each 20 characters and compares
+  the result with 0, but both outcomes go to the same place (`140D4` to `140E0`). It
+  also tests for exactly 20 (`140B9`), and the spaces of an expanded tab are counted
+  before the test, so a tab can take the count past 20. After that it never matches,
+  and the call isn't made again until Panos is restarted.
+
+**Way round:** give a network printer's name only on a machine with Econet, and
+don't count on ESCAPE to stop printing.
+([issue 23](https://github.com/rob-smallshire/acorn-32016-notes/issues/23))
 
 ## Handler: events and errors
 
