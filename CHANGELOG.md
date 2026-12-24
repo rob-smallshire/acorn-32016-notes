@@ -1,5 +1,26 @@
 # Changes
 
+## 2026-12-24, later
+
+From drdpj's issues 23 to 28:
+
+- [panos/library-faults.md](panos/library-faults.md): a network printer's name
+  hanging a machine without Econet, and printing ignoring ESCAPE; the BBC Micro's
+  events lost without a sign when the queue is full; `SelectInput` and
+  `SelectOutput` forgetting the old stream; and small faults in dates, Handler, the
+  Loader, `DecodeArg` and `Dump`.
+- [panos/file-faults.md](panos/file-faults.md): another fault of `Wild.Replace`, and
+  three of `store:`.
+- [c/compiler-faults.md](c/compiler-faults.md): a value used as an index remembered
+  after a store changes it, global arrays of records given too little room, real
+  numbers rounded down when stored in an `int`, small and large real constants, and
+  negative real numbers in initialisers; and `%g` in
+  [c/language-and-library.md](c/language-and-library.md).
+- A first page on Pascal, [pascal/faults.md](pascal/faults.md): `<=` and `>=`
+  between sets always true as values.
+- [modula-2/faults.md](modula-2/faults.md): `m2c` stopping with "Assertion failed"
+  on `ADR (x [i])`, and two faults in the code it writes.
+
 ## 2026-12-24
 
 From drdpj's issues 8 to 22, most found by decompiling Panos 1.40:

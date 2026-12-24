@@ -82,8 +82,8 @@ In the order a port is likely to meet them:
 - [panos/calling-panos-from-c.md](panos/calling-panos-from-c.md): Panos's own
   procedures from C: the clock, OSBYTE, loading and saving whole files.
 - [panos/library-faults.md](panos/library-faults.md): faults in Panos's own
-  procedures: the heap, global strings, error messages, streams, events, running
-  and loading programs, reading arguments (drdpj).
+  procedures: the heap, global strings, error messages, streams, printers, events,
+  running and loading programs, reading arguments (drdpj).
 - [panos/file-faults.md](panos/file-faults.md): faults in Panos's wildcards,
   directories, streams on files and `store:` (drdpj).
 - [panos/keyboard.md](panos/keyboard.md): single keys, cursor and function keys,
