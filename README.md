@@ -97,8 +97,8 @@ In the order a port is likely to meet them:
 
 ### Modula-2
 
-- [modula-2/faults.md](modula-2/faults.md): faults in the compiler `m2c` and the
-  linker `m2l` (drdpj).
+- [modula-2/faults.md](modula-2/faults.md): faults in the compiler `m2c`, which can
+  stop on a correct module, and the linker `m2l` (drdpj).
 
 ### Pascal
 
