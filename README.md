@@ -1,10 +1,10 @@
 # Notes on the Acorn 32016 Second Processor
 
 Notes on the software of Acorn's 32016 Second Processor for the BBC Micro: the
-Panos operating system, the Acorn C compiler, and in time the other compilers and
-programs. They record the faults, shortcomings and quirks found while porting
-programs to Panos, each with a way round it, and the methods and tools that made
-the ports, so that the next porter need not find them again.
+Panos operating system, the Acorn C compiler, the Modula-2 and Pascal compilers,
+and in time the other programs. They record the faults, shortcomings and quirks
+found while porting programs to Panos, each with a way round it, and the methods
+and tools that made the ports, so that the next porter need not find them again.
 
 ## What was measured, and on what
 
@@ -24,9 +24,10 @@ Each finding says where it came from:
   or tracing in the emulator's coprocessor debugger;
 - **(ns32k-probe)**: found by the [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) project with its
   programs, on Beebium 0.28.1 unless the entry says otherwise;
-- **(drdpj)**: found by [drdpj](https://github.com/drdpj), mostly by decompiling
-  Panos 1.40 and calling its code in Beebium's emulated 32016, not yet tried from C
-  or on a real machine;
+- **(drdpj)**: found by [drdpj](https://github.com/drdpj): in Panos, mostly by
+  decompiling Panos 1.40 and calling its code in Beebium's emulated 32016, not yet
+  tried from C; in the compilers, by running programs on Panos 1.40 in Beebium, or
+  by reading the compilers' code. None yet on a real machine;
 - ***Manual***: taken from Acorn's manuals and not tested.
 
 ## The faults most likely to bite
@@ -98,6 +99,11 @@ In the order a port is likely to meet them:
 
 - [modula-2/faults.md](modula-2/faults.md): faults in the compiler `m2c` and the
   linker `m2l` (drdpj).
+
+### Pascal
+
+- [pascal/faults.md](pascal/faults.md): faults in Acorn's Pascal compiler, 3.5
+  (drdpj).
 
 ### Guides
 
