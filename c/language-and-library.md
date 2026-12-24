@@ -48,6 +48,8 @@ and Panos's own procedures, which a C program can call, are in
 - **`printf`'s `%lX` is wrong**: it prints the number in decimal followed by a
   letter X, so `%06lX` of `0xC5F` gives `003167X`. `%lx` is right, but prints
   capitals (`C5F`), as does `%x`. `%ld` and `%04X` are right. (CambZ.)
+- `%g` leaves out the zero before the point, and keeps a point with nothing after
+  it: `0.5` is `.5`, and `1e6` is `1.e+06` (drdpj).
 - `scanf` accepts `%hd`.
 - `getenv` reads Panos's global variables.
 - `argv[0]` is the program's path as typed, without `-rif`: `chess` in the current

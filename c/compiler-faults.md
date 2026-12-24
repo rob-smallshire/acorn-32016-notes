@@ -4,9 +4,10 @@ The compiler is Acorn's "cc version 1.6" for Panos, which takes the C of
 Kernighan and Ritchie's first edition. Its manual is the *32000 C Reference
 Manual*, Issue 1, July 1985 ([manual-errata.md](manual-errata.md)).
 
-The first two sections are faults that compile without a word and then give
+The first five sections are faults that compile without a word and then give
 wrong answers. They are the dangerous ones: only a comparison with the same
-program built on another machine finds them. The rest stop the compiler.
+program built on another machine finds them. The rest stop the compiler, or
+mostly do.
 
 ## An `unsigned short` is taken as signed in arguments, switches, conditions and returns
 
@@ -77,6 +78,94 @@ to a variable of the narrow type first. Look out for `(unsigned char)(x >> 8)`,
 and for `(short)(a + b)` relied on to wrap at 16 bits. The Z-machine does all
 its 16-bit arithmetic as `(word)(...)`, so CambZ needed every one masked.
 
+## A value used as an index is remembered after a store changes it
+
+```c
+int a[10];
+main()
+{
+    int i;
+    for (i = 0; i < 10; i++) a[i] = i;
+    a[a[3]] = 28;
+    printf("%d\n", a[3]);           /* 3, not 28 */
+}
+```
+
+`a[3]` is loaded to be the index, and the next use of `a[3]` takes that copy,
+although the store has just changed it. The same happens with a local array, with
+`a[a[a[3]]] = 28`, and in `k = a[3] + 1` after the store. `k = a[3]; a[k] = 28;`
+followed by `a[3]` is right, and so is `*p = 28` where `p` points to a variable that
+was just used. The front end's intermediate code is right, so the fault is in the
+back end, `LLbe`.
+
+**Put the index in a variable first.** (drdpj.)
+
+## A global array of records can get too little room
+
+```c
+struct s { int a; char n[6]; };
+struct s pool[5];
+int after[2] = { 11, 22 };
+main()
+{
+    int i;
+    printf("%d %d\n", sizeof(pool), (int) after - (int) pool);     /* 60 36 */
+    for (i = 0; i < 5; i++) pool[i].a = 99;
+    printf("%d %d\n", after[0], after[1]);                         /* 99 22 */
+}
+```
+
+The array needs 60 bytes, but the next variable is 36 bytes from its start, so
+storing in the last elements changes other variables. It happens to global arrays
+without initial values, when the record's size had to be rounded up to a multiple of
+4. The room given to arrays of 5:
+
+| Fields | `sizeof` one | Needed | Got |
+|---|---|---|---|
+| `int a; char n[6];` | 12 | 60 | 36 |
+| `int a; char c;` | 8 | 40 | 12 |
+| `int a; short h;` | 8 | 40 | 20 |
+| `int v; char t; short h; double d; int p; char n[6];` | 28 | 140 | 56 |
+| `int a; double d;` or `int a, b;` | 12, 8 | 60, 40 | enough |
+
+A local array of the first kind had enough. The first row was run on Panos; the
+others are from the same compiler in another 32016 interpreter.
+
+**Fill the record up to a multiple of 4 with a field of its own**, such as
+`char pad[2];` after `char n[6]`, or put the array last and make it larger.
+(drdpj.)
+
+## A real number is rounded down, not cut off, when it is stored in an `int`
+
+```c
+int whole(x) double x; { return x; }
+main()
+{
+    double d; int i;
+    d = -7.9; i = d;
+    printf("%d %d %d\n", i, whole(d), (int) d);      /* -8 -8 -7 */
+}
+```
+
+A cast cuts off the fraction, as it should. An assignment, `i += d` and a `return`
+give the next lower whole number instead, which differs only for negative numbers.
+
+**Write the cast.** (drdpj.)
+
+## Very small and very large real constants
+
+```c
+double d;
+d = 1e-37;       /* 9.999997668898242e-38: right to 6 figures only */
+d = 1e-50;       /* 0 */
+d = 1e90;        /* Error: real constant too large at line 1 */
+```
+
+Below about 1.2e-38 a constant has only the precision of a very small `float`, and
+below about 1e-44 it is 0. 1e80 is accepted and 1e90 isn't. A `double` can hold all
+of these, and a program can work them out: `1e30` multiplied by `1e10` seven times
+is right. **Compute such constants at run time.** (drdpj.)
+
 ## Finding these in a program
 
 The CambZ project wrote two tools, now in [`../tools/`](../tools/), that read
@@ -90,6 +179,13 @@ clang's syntax tree of the host build, compiled with `-std=gnu89 -funsigned-char
 
 Run on Cambridge Chess before its fix, `fix-acorn-c.py --dry-run` found exactly
 the two faulty comparisons.
+
+They don't yet look for the faults with indexes, arrays of records and real
+numbers above.
+
+The faults marked (drdpj) were found while comparing `LLbe`, the compiler's back
+end, with another back end that takes the same intermediate code from Acorn's front
+end. Each example was run on Panos 1.40 in Beebium, with ADFS.
 
 ## A cast in an array's dimension or a case label makes the compiler hang
 
@@ -112,8 +208,8 @@ written as `((word)0x0400)` needs a twin of each without the cast, as CambZ's
 ## Constructs that make pass 2 fail
 
 These give "LLBE fails -- program failure in module pass2/..., please submit a
-CSR", or "Heap failure -- Cannot extend heap". All were found by the CambZ
-project:
+CSR", or "Heap failure -- Cannot extend heap". All but the last were found by the
+CambZ project:
 
 | Construct | Message | Instead |
 |---|---|---|
@@ -121,6 +217,7 @@ project:
 | a constant `/` or `%` with an unsigned side: `((unsigned short)6)/3`, `((unsigned)6)%3`, `6/((unsigned short)3)` | `pass2/C-op` | a plain constant. `*`, `-`, shifts and the same division at run time are right |
 | a call straight through an array of function pointers: `(*t[i])()`, even `(*t[1])()` | `pass2/Not in use`, `pass2/Register not claimed`, or heap failure | `{ proc_ptr f = t[i]; (*f)(x); }`. A call through a pointer variable, a global or a structure member is right |
 | a static initialiser that is a constant expression using `!` or `==`, followed by another initialised variable | `pass2/Adump/3` for `!`, `pass2/Adump/2` for `==`; `pass2/Stack` in a larger file | a plain constant |
+| a negative real number in an initialiser: `double a[2] = { 1.5, -2.25 };` followed by another initialised variable (drdpj) | `pass2/Stack`, or `pass2/Adump/2` with other code after it | set it in the program. Negative integers are right |
 
 The initialiser fault in detail:
 
@@ -133,7 +230,8 @@ char i = (!0);                    /* compiles, if it is the last initialised */
 ```
 
 So the 1980s favourite `#define TRUE (!FALSE)` breaks initialisers: define
-`TRUE` as `1`.
+`TRUE` as `1`. A negative real number is probably the same fault, as its minus is an
+operation too.
 
 ## "program failure in module pass 1 ... please submit a CSR"
 

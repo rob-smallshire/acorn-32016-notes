@@ -55,6 +55,9 @@ In the order a port is likely to meet them:
    hard disc: use ADFS 1.40. [panos/adfs.md](panos/adfs.md)
 10. **Panos 1.40 accepts no year after 1999**, and a Master starts it in 1926: set
     the date to the 1980s or 1990s before making files. [panos/files.md](panos/files.md#dates)
+11. **A global array of records can get too little room**, and storing in its last
+    elements changes the next variable, when the record's size isn't a multiple of 4.
+    [c/compiler-faults.md](c/compiler-faults.md#a-global-array-of-records-can-get-too-little-room)
 
 ## Contents
 
