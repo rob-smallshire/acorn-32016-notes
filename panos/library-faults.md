@@ -20,6 +20,7 @@ details.
 - [IO's streams](#ios-streams)
 - [The console driver: ESCAPE while typing a line leaves the printer off](#the-console-driver-escape-while-typing-a-line-leaves-the-printer-off)
 - [The printers: `lp:`, `rawlp:` and `printer:`](#the-printers-lp-rawlp-and-printer)
+- [The BBC Micro's events: lost without a sign when the queue is full](#the-bbc-micros-events-lost-without-a-sign-when-the-queue-is-full)
 - [Handler: events and errors](#handler-events-and-errors)
 - [Program: running other programs](#program-running-other-programs)
 - [The Loader: loading and linking `-rif` files](#the-loader-loading-and-linking--rif-files)
@@ -264,6 +265,44 @@ Faults in modules 42 and 43, the printer devices.
 **Way round:** give a network printer's name only on a machine with Econet, and
 don't count on ESCAPE to stop printing.
 ([issue 23](https://github.com/rob-smallshire/acorn-32016-notes/issues/23))
+
+## The BBC Micro's events: lost without a sign when the queue is full
+
+Faults in module 29 (at `0B1EC`), which takes the BBC Micro's events.
+
+- **A full queue isn't noticed, and new events overwrite the oldest.** Events that
+  can't be dealt with at once go in a queue. Before one is added, the number of free
+  places is checked (`0B23A`):
+
+  ```
+  CMPQD 1, 48(SB)
+  BLO   store it
+  ```
+
+  The number of free places is only the lower half of that long word; the upper
+  half is the size of the queue, so the word is always more than 1. The count goes
+  on down past 0, and new events are written over those not yet dealt with. The code
+  for the last free place and for counting lost events is never reached, so **a
+  program never gets event 128, "events lost"**. `CMPQW` would put it right.
+  **Tried on Panos 1.40 in Beebium:** a program declared a handler for the ADC's
+  event (3), turned it on with OSBYTE 16, and stayed in its handler while more came.
+  The queue's size was 16, and its free places went from 16 down to 0, then 65535.
+- **Every event that is turned on is queued, wanted or not.** Panos asks Handler
+  whether anything waits for the event. The answer is stored at `22(SP)` while three
+  registers are still on the stack (`0B217`), and read at `22(SP)` after they have
+  been taken off (`0B235`). So the byte read is part of the event's number, and
+  always 0.
+- **"Events lost" and "other event" are the wrong way round.** In Handler, event 128
+  (events lost) is number 10 inside Panos, and 255 (any other) is 11. Module 29 uses
+  10 for any event above 9 (`0B1F6`), and 11 for events that are lost (`0B269`).
+- **One call leaves 4 bytes on the stack.** The procedure at `0B988`, which calls a
+  program's procedure for a file with its information, takes 16 bytes of parameters
+  off the stack, but has 20 (`0B9D1`). The next procedure that ends with `EXIT` puts
+  it right, so it doesn't show.
+
+**Way round:** keep event handlers short, and turn on only the events wanted, as a
+program can't learn that it has missed some.
+([issue 26](https://github.com/rob-smallshire/acorn-32016-notes/issues/26))
 
 ## Handler: events and errors
 
