@@ -56,6 +56,12 @@ The code at `16899` looks at the record before the right one:
 nothing, or with a `?` after a `*`.
 ([issue 11](https://github.com/rob-smallshire/acorn-32016-notes/issues/11))
 
+### A new name that just fits gets a zero byte after the array
+
+If the new name fills the array exactly, `Replace` writes a zero byte after its end
+(`166F3`). Give it an array a byte longer than the name can be.
+([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
+
 ## The `File` module: directories and names
 
 Smaller faults in module 21.
@@ -165,3 +171,16 @@ emulator.
 Not a fault, but unexpected: a block read that ends exactly at the end of the file
 gives the end-of-file error, though all of it was read.
 ([issue 19](https://github.com/rob-smallshire/acorn-32016-notes/issues/19))
+
+Three more, of which the first two were **tried on Panos 1.40 in Beebium**:
+
+- **With ten files open, `FindOutput` gives an error but leaves the file** (`151F9`).
+  The eleventh returned `F0F0FE17`, and `GetFileInformation` then found the new,
+  empty file.
+- **A stream can be moved past the end of its file** (`161F6`). With a file of 1
+  byte, `SetFileOffset` to 100 gave no error, and `BytesOutstanding` then said
+  `FFFFFF9D`. If the stream can write, what lies between is whatever was in memory.
+- **`CreateDirectory` returns the clock's error if the time isn't set**, though it
+  has made the directory (`1536C`).
+
+([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))

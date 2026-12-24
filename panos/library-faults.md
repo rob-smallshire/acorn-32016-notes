@@ -170,6 +170,8 @@ Panos 1.40 accepts only the years 1910 to 1999, and Econet dates stop in 1996: s
 [files.md](files.md#dates), which has the details.
 ([issue 10](https://github.com/rob-smallshire/acorn-32016-notes/issues/10))
 
+A day of 0 is accepted in a date (`00C75`). ([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
+
 ## IO's streams
 
 ### When memory runs out, `FindInput`, `FindOutput` and `FindUpdate` open the null stream
@@ -204,6 +206,15 @@ handle, and so become the error stream without being selected.
 **Way round:** before closing such a stream, call `SetControlStream` or
 `SetErrorStream` with another.
 ([issue 4](https://github.com/rob-smallshire/acorn-32016-notes/issues/4))
+
+### `SelectInput` and `SelectOutput` forget the old stream when they refuse a new one
+
+Given a stream of the wrong kind, they return an error but have already cleared the
+selection (`0E1F6`). **Tried on Panos 1.40 in Beebium:** after `SelectInput` was
+given an output stream and returned `F0303E05`, `InputStream` returned `F0303E01`.
+
+**Way round:** after a failed `SelectInput` or `SelectOutput`, select the old stream
+again. ([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
 
 ### Quirks of the console streams and device types
 
@@ -265,6 +276,10 @@ Faults in modules 42 and 43, the printer devices.
 **Way round:** give a network printer's name only on a machine with Econet, and
 don't count on ESCAPE to stop printing.
 ([issue 23](https://github.com/rob-smallshire/acorn-32016-notes/issues/23))
+
+A network printer that isn't there gives no error either: the result of the call is
+compared with 0 as a number without a sign, so it is never less (`13BFF`).
+([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
 
 ## The BBC Micro's events: lost without a sign when the queue is full
 
@@ -335,6 +350,9 @@ Faults in module 32.
 
 ([issue 15](https://github.com/rob-smallshire/acorn-32016-notes/issues/15))
 
+- **`ControlEventVariable` checks the address before the action** (`0D4BC`), so a
+  wrong action can give the error for an address. ([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
+
 ## Program: running other programs
 
 Faults in module 37.
@@ -383,6 +401,9 @@ Faults in module 19. Acorn's code did each of these in the emulator.
   always taken to mean the version that signals its errors (`0381B`). After
   `DeclareProc` for `Xylo`, a program that wants `Xylo` gets error `0402`, and
   `XXylo` finds the signalling one.
+- **The names in an image are checked only where they begin** (`03C54`). One can go
+  on past the end of the names, and if an image has no names at all, nothing is
+  checked. ([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
 
 Also useful to know:
 
@@ -437,6 +458,11 @@ in the key string, the keyword being read is lost too. This matters only to a pr
 that decodes arguments many times.
 
 ([issue 16](https://github.com/rob-smallshire/acorn-32016-notes/issues/16))
+
+Two more places lose store: the word that begins a text for `/L` or `/R` (`0F499`),
+and one of two arrays if there is room for only that one (`0F14B`). And getting a
+string argument into an array with no elements writes a zero byte there (`0E8A9`).
+([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
 
 ## Command: the command interpreter
 
@@ -493,3 +519,6 @@ Not yet tried on a real machine.
   written before the program is stopped.
 
 ([issue 7](https://github.com/rob-smallshire/acorn-32016-notes/issues/7))
+
+- **Dump** ignores an error in closing its file, so the end of a dump can be missing
+  without any sign (`16E73`). ([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
