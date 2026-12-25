@@ -49,7 +49,8 @@ In the order a port is likely to meet them:
    and `name` clash with Panos's own. [c/compiling-and-linking.md](c/compiling-and-linking.md)
 5. **Large source files exhaust the compiler's memory**: keep modules to about 20 KB.
    [c/compiler-faults.md](c/compiler-faults.md)
-6. **Run from a command file, `fopen` of a disc file fails** or Panos panics.
+6. **Run from a command file, `fopen` of a disc file fails** or Panos panics. With
+   a `.key` line, the C library writes a zero into Panos's code before `main`.
    [panos/commands.md](panos/commands.md)
 7. **Floppies are DFS**: seven-character names, one letter for each file type, 31
    files. [panos/files.md](panos/files.md)

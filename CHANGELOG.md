@@ -1,5 +1,19 @@
 # Changes
 
+## 2026-12-25
+
+From the panos-pcc-ns32k project, issues 29 to 31:
+
+- A new page, [c/calling-convention.md](c/calling-convention.md): cc 1.6's caller
+  removes the arguments, unlike Acorn's standard, and how it passes structures and
+  results.
+- [c/language-and-library.md](c/language-and-library.md): `free(NULL)` and
+  `realloc(NULL, n)` damaging the heap, `realloc` reading past the old block, and
+  blocks of 8192 bytes wasting a third of memory.
+- [panos/commands.md](panos/commands.md): with `.key` in a command file, the C
+  library's `C_INIT` writes a zero into Panos before `main`, perhaps the cause of
+  `fopen` failing in command files.
+
 ## 2026-12-24, later
 
 From drdpj's issues 23 to 28:

@@ -65,8 +65,10 @@ and Panos's own procedures, which a C program can call, are in
 - **stdio is slow for files.** `fread` and `getc` take about 0.9 ms a byte
   however the read is split up, where Panos's `LoadFile` takes a fifth of that
   ([../panos/speed.md](../panos/speed.md)).
-- **`fopen` of a disc file fails in a program run from a command file**
-  ([../panos/commands.md](../panos/commands.md)).
+- **`fopen` of a disc file fails in a program run from a command file**, and
+  with a `.key` line in the command file the library's start-up code writes a zero
+  into Panos's own code
+  ([../panos/commands.md](../panos/commands.md#with-key-the-c-library-writes-a-zero-into-panos-before-main)).
 
 ## `malloc`, `free` and `realloc`
 

@@ -166,9 +166,9 @@ $ .echo CHESS is built. Type: chess
 
 - **Compile on a hard disc or file server**, never on a floppy.
 - The output is named after the first module: `chess-rif`, run by typing `chess`.
-- **Don't run the program from a command file** if it opens files with `fopen`, and
-  don't give a command file the leaf name of a file the program loads
-  ([../panos/commands.md](../panos/commands.md)).
+- **Don't run the program from a command file** if it opens files with `fopen`,
+  above all one with a `.key` line, and don't give a command file the leaf name of a
+  file the program loads ([../panos/commands.md](../panos/commands.md)).
 
 ## Step 6: compile it in Panos, and compare
 

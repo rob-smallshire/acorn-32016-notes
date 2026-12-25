@@ -54,6 +54,8 @@ $ .echo CHESS source is in <Dir>, now the current directory. Type: build
 - `.key Dir[default]` declares an argument `-dir`, with a default, used as `<Dir>`.
   Several can be declared: `.key Dir[adfs::0.$.games],Other[dfs::3]` gives `-dir`
   and `-other`, used as `<Dir>` and `<Other>` (CambZ).
+- **A command file with `.key` should run no C programs**, as their start-up code
+  can then damage Panos ([below](#with-key-the-c-library-writes-a-zero-into-panos-before-main)).
 - A command file stops at the first command that fails.
 
 ### `create -dir` with `-force` deletes the directory first
@@ -125,6 +127,88 @@ files. Read a file whole with `GetFileInformation` and `LoadFile`, and write one
 with `SaveFile`, which replaces any file of that name
 ([calling-panos-from-c.md](calling-panos-from-c.md)). CambZ reads its story and
 saves and restores games that way, so it never has a file open. (CambZ.)
+
+The cause may well be the next fault, in the C library, which gives the same panic
+from command files with `.key`. CambZ itself hasn't been tried with that in mind.
+
+### With `.key`, the C library writes a zero into Panos before `main`
+
+A C program run from a command file with a `.key` line can damage Panos before its
+`main` starts. A later `open` then fails with the BBC Micro's "Channel" error, or
+Panos stops with "Panic: Store.SystemDeallocate fails". Which, if either, depends on
+the size of the program.
+
+`C_INIT` in `c-lib`, getting the program's name for `argv[0]`, calls Panos's `Name`
+with a buffer, its size and the address of a length, and then puts a zero after the
+name (from a disassembly):
+
+```
+ADDR  -20(FP), TOS          ; the length
+ADDR  @255, TOS
+ADDR  -292(FP), TOS         ; the buffer
+CXP   _Name
+MOVD  R0, -24(FP)           ; negative: Stop
+...
+MOVD  -20(FP), R7
+MOVQB 0, -292(FP)[R7:B]     ; buffer[length] = 0
+```
+
+But `Name` returns the length as its **result**, and never sets the third
+argument, so the zero goes wherever the leftover length points. Usually that does no
+harm. From a command file with `.key` the leftover was about 65,540, which takes the
+zero beyond 1 MB, where the RAM appears again, and so into Panos's own code. A
+watchpoint caught it:
+
+```
+write at 10DE98 = 00, PC = 31BE8 (in C_INIT), R7 = 10004
+```
+
+At `0DE98` the bytes `4E 97 A0 F8`, an `LSHD`, became `4E 00 A0 F8`. With a smaller
+program the zero went to `0DE97` instead, and nothing was noticed, though the code
+was damaged there too.
+
+To see it with only Acorn's tools, `op-c`:
+
+```c
+extern int errno;
+int pad[8000];
+main()
+{
+	int r;
+	r = open("old-x", 0);
+	printf("result %d errno %x\n", r, errno);
+}
+```
+
+and `k-cmd`, run as `k a`:
+
+```
+$ .key Source/A
+$ op
+```
+
+After `cc op` and `link op c,pas`, with a file `old-x` there:
+
+| Run | Prints |
+|---|---|
+| `op` | `result 3 errno 0` |
+| from a command file without `.key` | `result 3 errno 0` |
+| `k a` | `result -1 errno A0C0CEDE` |
+
+With a similar program, 16,000 and 120,000 bytes of `pad` gave no error, and 32,000
+and 64,000 bytes a panic.
+
+**Way round:**
+
+- Use no `.key` in a command file that runs C programs. That only makes the damage
+  less likely.
+- Or link a module of your own named `C_INIT`, in capitals, which displaces the
+  library's. It must define `_init`, `_argc` and `_argv`, and use the result of
+  `Name` as the length.
+
+Found by comparing copies of the whole memory with the Panos image, then with a
+watchpoint, on Panos 1.40 in Beebium. Not tried on a real machine. (panos-pcc.)
+([issue 31](https://github.com/rob-smallshire/acorn-32016-notes/issues/31))
 
 ### Standard input is the command file
 
