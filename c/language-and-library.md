@@ -67,3 +67,47 @@ and Panos's own procedures, which a C program can call, are in
   ([../panos/speed.md](../panos/speed.md)).
 - **`fopen` of a disc file fails in a program run from a command file**
   ([../panos/commands.md](../panos/commands.md)).
+
+## `malloc`, `free` and `realloc`
+
+Found by the PCC port, in `c-lib`: "measured" means on Panos 1.40 in Beebium, with 1
+MB, and "read" means from a disassembly of the library. (panos-pcc.)
+
+- **`free(NULL)` damages the heap, and the next `malloc` hangs.** ANSI C later made
+  `free(NULL)` do nothing, and ported programs count on it. Here `free` takes 8 from
+  the address without a check, and links the "block" at -8 into its list of free
+  blocks (read, `C_ALLOC`). Measured:
+
+  ```c
+  a = malloc(8); printf("a %x\n", a);
+  free((char *)0); printf("freed\n");
+  p = malloc(8);          /* never returns */
+  ```
+
+  It prints `a 39790` and `freed`, and then hangs. Without the `free` the program
+  goes on normally.
+- **`realloc(NULL, n)` does the same**, as `realloc` always calls `malloc` for the
+  new block, copies, and passes the old address to `free` (read; not run by itself).
+  It also copies as many bytes as the *new* size, so a block that grows is read
+  past its end (read).
+- **Blocks of 8192 bytes waste a third of memory.** `malloc` adds a header of 8
+  bytes, and gets memory from Panos in multiples of 4096 bytes (read, `C_MORECORE`).
+  So a request for 8192 bytes takes 12,288 from Panos, and the 4,088 left over serve
+  only smaller requests. Measured, calling `malloc` until it failed:
+
+  | Size | Blocks | Total |
+  |---|---|---|
+  | 8192 | 64 | 524,288 bytes |
+  | 8176 | 96 | 784,896 bytes |
+
+**Way round:** test for `NULL` before calling `free` or `realloc`. For a ported
+program, wrappers in a header do it everywhere:
+
+```c
+#define free(p) my_free(p)
+#define realloc(p, n) my_realloc(p, n)
+```
+
+where `my_realloc` calls `malloc` for a `NULL` pointer. Make large chunks at least 8
+bytes less than a multiple of 4096, such as 8184 or 4088.
+([issue 30](https://github.com/rob-smallshire/acorn-32016-notes/issues/30))

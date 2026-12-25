@@ -62,6 +62,8 @@ In the order a port is likely to meet them:
 11. **A global array of records can get too little room**, and storing in its last
     elements changes the next variable, when the record's size isn't a multiple of 4.
     [c/compiler-faults.md](c/compiler-faults.md#a-global-array-of-records-can-get-too-little-room)
+12. **`free(NULL)` damages the heap**, and the next `malloc` hangs; so does
+    `realloc(NULL, n)`. [c/language-and-library.md](c/language-and-library.md#malloc-free-and-realloc)
 
 ## Contents
 
