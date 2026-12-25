@@ -1,0 +1,24 @@
+# The 32016 Second Processor
+
+Acorn's 32016 Second Processor for the BBC Micro, the small "cheese wedge" box
+that everything else in these notes was run on, in Beebium's emulation. The
+Cambridge Workstation's larger board is in [acw-32016-board.md](acw-32016-board.md).
+
+## How much memory
+
+The board was sold with 1 MB, and has been described with 256 KB. Beebium offers
+128 KB, 256 KB, 512 KB and 1 MB, the sizes its developers took the board to allow.
+Pandora's banner gives the size it found.
+
+**640 KB has been seen too.** A Stardot member, fordp, remembers a 32016 Second
+Processor with 640 KB: a prototype, whose memory "was in no way standard"
+([post](https://stardot.org.uk/forums/viewtopic.php?p=500341#p500341)). Of two
+machines with different amounts of memory, chips were swapped until each had 640
+KB. He explains it as "256K chips in the lower bank and 64K chips in the upper bank"
+([post](https://stardot.org.uk/forums/viewtopic.php?p=500363#p500363)).
+
+The arithmetic fits a board of two banks of sixteen chips by one bit: sixteen 256K
+chips make 512 KB, and sixteen 64K chips 128 KB, so 640 KB in all; two banks of 64K
+chips make 256 KB, and two of 256K chips 1 MB. Where the smaller bank would appear,
+and whether it would repeat, hasn't been worked out from the board's circuit
+diagram, and nothing here has been tried. (From memory, on Stardot; not checked.)

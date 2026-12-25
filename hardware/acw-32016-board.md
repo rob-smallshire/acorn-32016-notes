@@ -25,7 +25,7 @@ Beebium. Nothing has yet been tried on a Workstation.
 |---|---|---|---|
 | CPU clock | 6 MHz, from a 12 MHz crystal | 10 MHz, from a 20 MHz crystal | High; the photograph shows the 20 MHz crystal |
 | CPU clocks for each 2 MHz host cycle | 3 | 5 | High |
-| Wait states | None | One on every bus cycle, if link MLW1A is fitted | High that the link does this; medium that it is fitted |
+| Wait states | None | One on every bus cycle, if link MLW1A is fitted | High that the link does this; medium that it is fitted, as the photograph shows a shunt at MLW1 and the manual wants none at MLW1B |
 | RAM | 128 KB to 1 MB | 512 KB to 4 MB, in 512 KB steps; 4 MB as sold | High; the board photographed has all 128 chips |
 | Where RAM appears | Repeated through the bottom 8 MB, 000000 to 7FFFFF | Once, 000000 to 3FFFFF | High |
 | 400000 to EFFFFF | RAM, then devices, again | Nothing | High |
@@ -33,7 +33,7 @@ Beebium. Nothing has yet been tried on a Workstation.
 | ROM while booting | Only where A19 is low | At every address | High |
 | Configuration bits driven | 2 | 8 | High |
 | Interrupt acknowledge and end-of-interrupt cycles | Don't select the Tube | Select it, and read register 1's status | High |
-| Refresh interval | 64 clocks | Most likely 64 clocks | Medium |
+| Refresh interval | 64 clocks | Most likely 64 clocks, link S12 at B | Medium: the diagram, the text and the photograph agree |
 | FPU, MMU | NS32081 fitted, no MMU | The same, with an empty socket for the MMU | High: the photograph shows the socket empty |
 | Pandora | V2.00 | The same part numbers | High; a ROM in the photograph is labelled "PANDORA 2.00 H" |
 
@@ -52,8 +52,10 @@ Beebium. Nothing has yet been tried on a Workstation.
 - **The configuration byte has eight bits.** Links S1 to S8 are read at F90000; each
   has a pull-up, so an open link reads 1, and **a fitted link means the part is
   absent**. S1 (bit 0) fitted means no FPU, S2 (bit 1) fitted no MMU; S3 to S8 are
-  reserved. With an FPU and no MMU the byte is most likely FD. The factory setting
-  isn't stated.
+  reserved. The manual's rule gives FD for a board with an FPU and no MMU, but the
+  board photographed has no shunts on S1 to S8, so would read FF. Its shunts may
+  have been lost since it was made. Pandora V2.00 never reads the links, so only
+  software that does would notice.
 - **Pandora's banner** gives the size it found: the manual shows
   `PANDORA 32000 2.00           4096 KB`.
 
@@ -98,20 +100,35 @@ screen "LARGE 32016 2ND PROCESSOR". It is 1318 by 919 pixels. It shows:
 - a smaller socket beside the CPU that looks empty, which fits IC182, the PROM
   needed only with early MMUs; its label can't be read.
 
-It can't show the links. Jumpers can be seen at S14 to S16, at MLW1 and beside the
-CPU, but they are a few pixels across, and which pins each joins can't be told. S12
-and S1 to S8 can't be found with any confidence. So the questions below are still
-open. (Read from the photograph; *Manual* for what each part is.)
+The links are harder, as their shunts are a few pixels across. Beebium's
+developers, enlarging it further, read them so:
+
+- **S12**, marked A B C, at the bottom edge beside IC33, has one shunt. C is clearly
+  open, and B fits better than A: 64 clocks, as the text and the diagram suggest.
+  Medium.
+- **S1 to S8**, the red two-column header at the bottom, left of a blue resistor
+  pack, has no shunt that can be seen, so the byte would read FF.
+- **MLW1** has a shunt, in a position that can't be read. As the manual wants none at
+  MLW1B, it is probably at MLW1A.
+
+The positions of S14 to S16 can't be read, and nor can the chips' revisions. (Read
+from the photograph; *Manual* for what each part is.)
 
 ## Still unknown
 
 A sharper photograph of a board, or loop timings from a working machine, would
 settle these:
 
-1. The refresh interval for certain (link S12).
+1. The refresh interval for certain (link S12, probably at B).
 2. Whether every board had MLW1A, the wait state on every cycle.
-3. The setting of links S3 to S8.
+3. Whether S1 to S8 left the factory empty, or with S2 fitted as the manual's rule
+   suggests.
 4. The revisions of the CPU and FPU.
+5. Whether all boards were 10 MHz. The manual mentions 8 MHz and a 16 MHz crystal in
+   two link notes, and the Workstation at the Centre for Computing History is
+   reported to be 8 MHz (fesh0r, on
+   [Stardot](https://stardot.org.uk/forums/viewtopic.php?p=500461#p500461), citing
+   [cpu-ns32k.net](https://www.cpu-ns32k.net/Acorn.html)).
 
 Beebium's own note, `docs/discussion/acw-32016-board.md` in its source, has the full
 evidence for each point: refresh, the clock pause, interrupts and reset, with

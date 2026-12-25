@@ -116,6 +116,8 @@ In the order a port is likely to meet them:
 
 ### Hardware
 
+- [hardware/32016-second-processor.md](hardware/32016-second-processor.md): the
+  32016 Second Processor itself, and how much memory it can have, 640 KB included.
 - [hardware/acw-32016-board.md](hardware/acw-32016-board.md): how the Cambridge
   Workstation's 4 MB 32016 board differs from the 1 MB Second Processor (*Manual*).
 - [hardware/acw/](hardware/acw/): the Workstation's circuit diagrams, from its
