@@ -10,8 +10,9 @@ streams: see [library-faults.md](library-faults.md) before relying on them.
 
 ## Declaring them
 
-Declare each one `asm`. Nothing more is needed in the `link` command than the usual
-`c,pas`:
+Declare each one `asm`, presumably because they remove their own arguments and C's
+functions don't ([../c/calling-convention.md](../c/calling-convention.md)). Nothing
+more is needed in the `link` command than the usual `c,pas`:
 
 ```c
 extern int BinaryTime() asm;

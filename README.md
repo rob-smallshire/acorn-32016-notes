@@ -24,6 +24,9 @@ Each finding says where it came from:
   or tracing in the emulator's coprocessor debugger;
 - **(ns32k-probe)**: found by the [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) project with its
   programs, on Beebium 0.28.1 unless the entry says otherwise;
+- **(panos-pcc)**: found by the [panos-pcc-ns32k](https://github.com/rob-smallshire/panos-pcc-ns32k)
+  project, which is retargeting the Portable C Compiler to Panos, on Panos 1.40 in
+  Beebium;
 - **(drdpj)**: found by [drdpj](https://github.com/drdpj): in Panos, mostly by
   decompiling Panos 1.40 and calling its code in Beebium's emulated 32016, not yet
   tried from C; in the compilers, by running programs on Panos 1.40 in Beebium, or
@@ -68,6 +71,9 @@ In the order a port is likely to meet them:
   code, and constructs that stop it, with the rewrites that avoid them.
 - [c/language-and-library.md](c/language-and-library.md): the dialect and the
   library as they are, quirks included.
+- [c/calling-convention.md](c/calling-convention.md): how cc 1.6 passes arguments
+  and results, for mixing C with other code: the caller removes the arguments,
+  unlike in Acorn's standard (panos-pcc).
 - [c/compiling-and-linking.md](c/compiling-and-linking.md): `cc` and `link`, name
   clashes, modules, where headers are looked for.
 - [c/manual-errata.md](c/manual-errata.md): where the *32000 C Reference Manual*
