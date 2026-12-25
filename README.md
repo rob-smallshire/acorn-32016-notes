@@ -114,6 +114,13 @@ In the order a port is likely to meet them:
 - [pascal/faults.md](pascal/faults.md): faults in Acorn's Pascal compiler, 3.5
   (drdpj).
 
+### Hardware
+
+- [hardware/acw-32016-board.md](hardware/acw-32016-board.md): how the Cambridge
+  Workstation's 4 MB 32016 board differs from the 1 MB Second Processor (*Manual*).
+- [hardware/acw/](hardware/acw/): the Workstation's circuit diagrams, from its
+  service manual. **Acorn's copyright, not covered by this repository's licences.**
+
 ### Guides
 
 - [guides/porting-a-c-program.md](guides/porting-a-c-program.md): the method, step by
@@ -142,4 +149,6 @@ has been added.
 ## Licence
 
 The writing is under [CC BY 4.0](LICENSE-CC-BY-4.0.txt) and the code under the
-MIT License: see [LICENSE](LICENSE).
+MIT License: see [LICENSE](LICENSE). The exception is the circuit diagrams in
+[hardware/acw/](hardware/acw/), which are copyright Acorn Computers Limited and
+are not covered by either licence.

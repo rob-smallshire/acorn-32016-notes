@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-25, hardware
+
+- A new section on hardware: how the Cambridge Workstation's 4 MB 32016 board
+  differs from the 1 MB Second Processor, from Acorn's ACW 443 Service Manual
+  (*Manual*, read by *Beebium*'s developers); and the Workstation's circuit
+  diagrams, rejoined from the manual's scans, which are Acorn's copyright.
+
 ## 2026-12-25
 
 From the panos-pcc-ns32k project, issues 29 to 31:

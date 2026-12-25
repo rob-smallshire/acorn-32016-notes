@@ -1,5 +1,5 @@
-The writing in this repository (the Markdown documents and any pictures) is
-licensed under the Creative Commons Attribution 4.0 International licence,
+The writing in this repository (the Markdown documents and any pictures, except
+as below) is licensed under the Creative Commons Attribution 4.0 International licence,
 whose text is in LICENSE-CC-BY-4.0.txt
 (https://creativecommons.org/licenses/by/4.0/).
 
@@ -8,7 +8,9 @@ MIT License below.
 
 Some findings were made by other projects, and are credited where they appear.
 Acorn's manuals and software are not part of this repository and are not
-covered by either licence.
+covered by either licence. The one exception is the circuit diagrams and other
+images in hardware/acw/, taken from Acorn's ACW 443 Service Manual: they are
+copyright Acorn Computers Limited, and are not covered by either licence.
 
 ------------------------------------------------------------------------------
 
