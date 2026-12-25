@@ -88,3 +88,26 @@ so far:
 
 Rename the program's. CambZ does it with `#define stop cz_stop` and the like in
 its shared header, which leaves the source as it was.
+
+### An object that says case matters can hide a Panos name
+
+The header of an object has a flag saying that case matters in its names: bit 1 of
+the flags, the sixth byte of a packed object. cc 1.6 doesn't set it, and nor do
+Acorn's libraries, so this concerns only objects from other compilers and
+assemblers. If a module with the flag set imports Panos's `Allocate`, then
+`link prog c,pas` fails:
+
+```
+* Error: no definition found for code symbol "ALLOCATE", referenced from
+         module "LL_HEAP" in file "adfs::0.$.PanosLib.pas-lib"
+```
+
+Every C program needs `pas-lib`, whose module `LL_HEAP` calls `ALLOCATE`. With the
+flag cleared in that one object, and nothing else changed, the program linked and
+ran. Importing the name as `ALLOCATE` with the flag set didn't help: then neither
+spelling was found. The linker seems to keep the first spelling it meets, with that
+module's flag, and to compare later ones with it exactly; its code hasn't been read.
+
+**Way round:** clear the flag in any object that imports a Panos procedure which
+Acorn's libraries spell differently. (panos-pcc.)
+([issue 32](https://github.com/rob-smallshire/acorn-32016-notes/issues/32))

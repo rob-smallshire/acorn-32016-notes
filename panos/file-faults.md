@@ -184,3 +184,9 @@ Three more, of which the first two were **tried on Panos 1.40 in Beebium**:
   has made the directory (`1536C`).
 
 ([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
+
+Not a fault, but worth knowing when memory is short: **opening a file in `store:`
+takes 16 KB** of Panos's heap. With 19,712 bytes left, `FindOutput("store:abc")`
+left 3,328: 16,384 bytes exactly, the size of the largest piece a file being written
+gets.
+(panos-pcc.) ([issue 32](https://github.com/rob-smallshire/acorn-32016-notes/issues/32))

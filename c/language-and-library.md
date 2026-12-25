@@ -112,4 +112,21 @@ program, wrappers in a header do it everywhere:
 
 where `my_realloc` calls `malloc` for a `NULL` pointer. Make large chunks at least 8
 bytes less than a multiple of 4096, such as 8184 or 4088.
+
+**`malloc` can leave Panos with no memory.** `C_MORECORE`, through which `malloc`
+gets memory from Panos, goes on until Panos's `Allocate` fails, and `free` never
+gives anything back to Panos. After calling `malloc` until it returned `NULL`, first
+with large blocks and then with small ones, a program could not allocate 16 KB from
+Panos, even after freeing all its small blocks. Panos then has nothing for itself:
+opening a file in `store:`, for one, takes 16 KB
+([../panos/file-faults.md](../panos/file-faults.md#the-device-store)), and with its
+heap full Panos can write over memory
+([../panos/library-faults.md](../panos/library-faults.md#with-the-heap-full-strings-are-written-over-the-start-of-memory)),
+though that hasn't been seen to follow from `malloc`.
+
+**Way round:** a module of the program's own named `C_MORECORE` takes the place of
+the library's. It can check that `Allocate` still gives a reserve, give that back
+with `Deallocate`, and otherwise return 0, so that `malloc` returns `NULL`. This
+worked, at the cost of the reserve. (panos-pcc.)
+([issue 32](https://github.com/rob-smallshire/acorn-32016-notes/issues/32))
 ([issue 30](https://github.com/rob-smallshire/acorn-32016-notes/issues/30))

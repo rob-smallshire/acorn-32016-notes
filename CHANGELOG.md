@@ -1,5 +1,18 @@
 # Changes
 
+## 2026-12-25, the linker and Panos's memory
+
+From the panos-pcc-ns32k project, issue 32:
+
+- [c/compiling-and-linking.md](c/compiling-and-linking.md): an object whose header
+  says case matters, importing `Allocate`, stops the linker finding `ALLOCATE` for
+  `pas-lib`.
+- [c/language-and-library.md](c/language-and-library.md): `malloc` takes memory from
+  Panos until none is left and never gives it back, and a `C_MORECORE` of one's own
+  that keeps a reserve.
+- [panos/file-faults.md](panos/file-faults.md): opening a file in `store:` takes
+  16 KB.
+
 ## 2026-12-25, ADFS at 8 and 10 MHz
 
 - [panos/adfs.md](panos/adfs.md): ADFS 1.30, which the Workstation shipped with, is
