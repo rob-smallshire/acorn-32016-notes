@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-25, a photograph
+
+- [hardware/acw-32016-board.md](hardware/acw-32016-board.md): what a photograph of
+  a Workstation board confirms: the 20 MHz crystal, an empty socket for the MMU, 4
+  MB and Pandora 2.00. It is too coarse to show the links.
+
 ## 2026-12-25, hardware
 
 - A new section on hardware: how the Cambridge Workstation's 4 MB 32016 board

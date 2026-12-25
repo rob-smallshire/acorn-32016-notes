@@ -13,7 +13,8 @@ has been measured on a real board.** The column for the 1 MB Second Processor co
 from Beebium's documents and its emulation, not from that board's circuit diagram.
 Confidence is **high** where the diagram and the text agree or the diagram is plain,
 and **medium** where one source is clear and nothing confirms it. (*Manual*, read by
-*Beebium*'s developers.)
+*Beebium*'s developers.) A [photograph of one board](#a-photograph-of-a-board)
+confirms some points.
 
 Cambridge Chess and the other ports here were run only on the 1 MB board, in
 Beebium. Nothing has yet been tried on a Workstation.
@@ -22,10 +23,10 @@ Beebium. Nothing has yet been tried on a Workstation.
 
 | | 1 MB Second Processor | Workstation board | Confidence |
 |---|---|---|---|
-| CPU clock | 6 MHz, from a 12 MHz crystal | 10 MHz, from a 20 MHz crystal | High |
+| CPU clock | 6 MHz, from a 12 MHz crystal | 10 MHz, from a 20 MHz crystal | High; the photograph shows the 20 MHz crystal |
 | CPU clocks for each 2 MHz host cycle | 3 | 5 | High |
 | Wait states | None | One on every bus cycle, if link MLW1A is fitted | High that the link does this; medium that it is fitted |
-| RAM | 128 KB to 1 MB | 512 KB to 4 MB, in 512 KB steps; 4 MB as sold | High |
+| RAM | 128 KB to 1 MB | 512 KB to 4 MB, in 512 KB steps; 4 MB as sold | High; the board photographed has all 128 chips |
 | Where RAM appears | Repeated through the bottom 8 MB, 000000 to 7FFFFF | Once, 000000 to 3FFFFF | High |
 | 400000 to EFFFFF | RAM, then devices, again | Nothing | High |
 | Devices | Repeated through the top 8 MB | Only in the top 1 MB: ROM at F00000, links at F90000, Tube at FFFFF0 | High |
@@ -33,8 +34,8 @@ Beebium. Nothing has yet been tried on a Workstation.
 | Configuration bits driven | 2 | 8 | High |
 | Interrupt acknowledge and end-of-interrupt cycles | Don't select the Tube | Select it, and read register 1's status | High |
 | Refresh interval | 64 clocks | Most likely 64 clocks | Medium |
-| FPU, MMU | NS32081 fitted, no MMU | The same | High for the FPU, medium for no MMU |
-| Pandora | V2.00 | The same part numbers | High |
+| FPU, MMU | NS32081 fitted, no MMU | The same, with an empty socket for the MMU | High: the photograph shows the socket empty |
+| Pandora | V2.00 | The same part numbers | High; a ROM in the photograph is labelled "PANDORA 2.00 H" |
 
 ## What a program would notice
 
@@ -82,9 +83,30 @@ to F0FFFF; as Pandora is 32 KB, nothing should depend on the difference.
 - An empty bank below 4 MB reads as all ones or all zeros in each byte, depending on
   links to pull-up resistors whose setting isn't stated.
 
+## A photograph of a board
+
+The best photograph found, at [Chris's Acorns](https://chrisacorns.computinghistory.org.uk/8bit_Upgrades/Acorn_Large320162ndprocA_HR.jpg), is of a board with the silk
+screen "LARGE 32016 2ND PROCESSOR". It is 1318 by 919 pixels. It shows:
+
+- **a 20 MHz crystal**, marked "20MHz AEL 4022", so the CPU runs at 10 MHz;
+- **the MMU's socket, IC16, fitted and empty**: 48 contacts with the board's tracks
+  showing through;
+- **all 128 memory chips**, so 4 MB;
+- **one EPROM labelled "PANDORA 2.00 H"**, the high half of Pandora V2.00;
+- the CPU, and two gold-lidded ceramic chips at what look like IC2 and IC32, the FPU
+  and the TCU;
+- a smaller socket beside the CPU that looks empty, which fits IC182, the PROM
+  needed only with early MMUs; its label can't be read.
+
+It can't show the links. Jumpers can be seen at S14 to S16, at MLW1 and beside the
+CPU, but they are a few pixels across, and which pins each joins can't be told. S12
+and S1 to S8 can't be found with any confidence. So the questions below are still
+open. (Read from the photograph; *Manual* for what each part is.)
+
 ## Still unknown
 
-A photograph of a board, or loop timings from a working machine, would settle these:
+A sharper photograph of a board, or loop timings from a working machine, would
+settle these:
 
 1. The refresh interval for certain (link S12).
 2. Whether every board had MLW1A, the wait state on every cycle.
