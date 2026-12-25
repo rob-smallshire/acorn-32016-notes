@@ -33,7 +33,7 @@ Beebium. Nothing has yet been tried on a Workstation.
 | ROM while booting | Only where A19 is low | At every address | High |
 | Configuration bits driven | 2 | 8 | High |
 | Interrupt acknowledge and end-of-interrupt cycles | Don't select the Tube | Select it, and read register 1's status | High |
-| Refresh interval | 64 clocks | Most likely 64 clocks, link S12 at B | Medium: the diagram, the text and the photograph agree |
+| Refresh interval | 64 clocks | 64 clocks, link S12 at B | High for the board photographed: its shunt is at B, as the diagram and the text suggest |
 | FPU, MMU | NS32081 fitted, no MMU | The same, with an empty socket for the MMU | High: the photograph shows the socket empty |
 | Pandora | V2.00 | The same part numbers | High; a ROM in the photograph is labelled "PANDORA 2.00 H" |
 
@@ -103,9 +103,9 @@ screen "LARGE 32016 2ND PROCESSOR". It is 1318 by 919 pixels. It shows:
 The links are harder, as their shunts are a few pixels across. Beebium's
 developers, enlarging it further, read them so:
 
-- **S12**, marked A B C, at the bottom edge beside IC33, has one shunt. C is clearly
-  open, and B fits better than A: 64 clocks, as the text and the diagram suggest.
-  Medium.
+- **S12**, marked A B C (upside down in the photograph), at the bottom edge beside
+  IC33, has its shunt at **B**: 64 clocks, as the text and the diagram suggest. Two
+  separate readings agree.
 - **S1 to S8**, the red two-column header at the bottom, left of a blue resistor
   pack, has no shunt that can be seen, so the byte would read FF.
 - **MLW1** has a shunt, in a position that can't be read. As the manual wants none at
@@ -119,7 +119,7 @@ from the photograph; *Manual* for what each part is.)
 A sharper photograph of a board, or loop timings from a working machine, would
 settle these:
 
-1. The refresh interval for certain (link S12, probably at B).
+1. Whether every board had S12 at B, as the one photographed does.
 2. Whether every board had MLW1A, the wait state on every cycle.
 3. Whether S1 to S8 left the factory empty, or with S2 fitted as the manual's rule
    suggests.

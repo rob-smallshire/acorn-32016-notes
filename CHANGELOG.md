@@ -3,7 +3,7 @@
 ## 2026-12-25, links and memory
 
 - [hardware/acw-32016-board.md](hardware/acw-32016-board.md): the links as read from
-  the photograph by Beebium's developers: S12 probably at B, no shunts on S1 to S8,
+  the photograph: S12 at B, so refresh every 64 clocks; no shunts on S1 to S8,
   and one at MLW1; and a report of an 8 MHz Workstation.
 - A new page, [hardware/32016-second-processor.md](hardware/32016-second-processor.md):
   the memory sizes of the 32016 Second Processor, and a remembered 640 KB prototype.
