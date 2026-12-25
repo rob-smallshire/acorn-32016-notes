@@ -56,8 +56,8 @@ In the order a port is likely to meet them:
    files. [panos/files.md](panos/files.md)
 8. **Every byte of file and screen I/O crosses the Tube**, and Acorn's stdio reads a
    file a byte at a time. [panos/speed.md](panos/speed.md)
-9. **An ordinary ADFS loses the end of a file** loaded into the 32016, and can hang saving to a
-   hard disc: use ADFS 1.40. [panos/adfs.md](panos/adfs.md)
+9. **An ordinary ADFS loses the end of a file** loaded into the 6 MHz 32016, and can hang saving
+   to a hard disc: use ADFS 1.40. [panos/adfs.md](panos/adfs.md)
 10. **Panos 1.40 accepts no year after 1999**, and a Master starts it in 1926: set
     the date to the 1980s or 1990s before making files. [panos/files.md](panos/files.md#dates)
 11. **A global array of records can get too little room**, and storing in its last

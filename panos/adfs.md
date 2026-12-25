@@ -1,6 +1,10 @@
 # ADFS: use version 1.40
 
-Everything on this page was found by the ns32k-probe project
+On the 6 MHz 32016 Second Processor, that is. On the Cambridge Workstation's faster
+board, ADFS 1.30 was lossless in emulation: see
+[the last section](#on-the-workstations-8-and-10-mhz-board-130-is-lossless-in-emulation).
+
+Everything else on this page was found by the ns32k-probe project
 (**(ns32k-probe)**), with its program
 [ADFSTST](https://github.com/rob-smallshire/ns32k-probe/blob/master/docs/adfstst.md), on Beebium 0.28.1's
 32016 Second Processor. Beebium's Tube timing was fitted to measurements of a real board, but **nothing here
@@ -64,3 +68,39 @@ Without ADFS 1.40, **keep files on a DFS floppy or an Econet file server**, or *
 whole number of sectors**. Padding with zeros to a multiple of 256 bytes avoids the wrong bytes, but not the hang
 when saving to a hard disc. A real board has loaded and saved many files through Econet, of many lengths, with no
 fault found: ns32k-probe's programs and their results.
+
+## On the Workstation's 8 and 10 MHz board, 1.30 is lossless in emulation
+
+The Cambridge Workstation's 4 MB 32016 board ([../hardware/acw-32016-board.md](../hardware/acw-32016-board.md))
+runs at 8 or 10 MHz, and the Workstation shipped with ADFS 1.30, according to the
+parts list in its service manual. In Beebium, 1.30 on that board is lossless at both
+clocks, with one wait state at 10 MHz and none at 8, as the board's link rule has
+it:
+
+- a `*SAVE` of 48 KB (`&C037` bytes) from Pandora to a SCSI hard disc loads back
+  byte for byte the same, both in the 32016's memory and on the disc image;
+- on an ADFS 640 KB floppy, two saves of about 40 KB and 49 KB, a directory with four
+  files, `*CAT`, a delete and `*COMPACT`, with everything loaded back, all come out
+  right;
+- Panos 1.40's own installation check passes.
+
+Seven tests, run three times each at both clocks, all passed. On the same emulator
+1.30 at 6 MHz loses data on the hard disc, as the loop timings above predict and as
+owners of real boards have reported, and 1.40 cures it.
+
+So on the Workstation's board, 1.30 is the better choice: it has the floppy driver
+that 1.40 lacks.
+
+**This is emulation only.** The 8 and 10 MHz figures are inferred from the 6 MHz
+board's measurements, not measured: the instruction timings, counted in CPU clocks,
+still hold, but the Tube's penalty is taken as the measured 150 ns rounded up to
+whole clocks, and no wait state is added beyond the link's. A run on a real 8 or 10
+MHz board would settle it. The tests are
+`clients/beebium-python-client/tests/ns32016/test_ns32016_acw_adfs_1_30.py` in
+Beebium's source, and its `docs/32016-coprocessor.md`, under "Where fidelity stops",
+gives the limits of the emulation at those clocks. (*Beebium*.)
+
+**Rob Smallshire's reading:** this is good evidence that Acorn wrote ADFS for the
+32016 at its design clock of 10 MHz, and that 1.40's slower transfers were a patch
+for the 6 MHz boards that were actually sold. It is an interpretation, resting on
+emulation.

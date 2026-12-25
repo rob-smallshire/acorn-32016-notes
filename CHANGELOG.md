@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-25, ADFS at 8 and 10 MHz
+
+- [panos/adfs.md](panos/adfs.md): ADFS 1.30, which the Workstation shipped with, is
+  lossless in Beebium on the Workstation's board at 8 and 10 MHz, though it loses data
+  at 6 MHz; with Rob Smallshire's reading, that ADFS was written for 10 MHz and 1.40
+  was a patch for the 6 MHz boards (*Beebium*).
+
 ## 2026-12-25, two clocks
 
 - [hardware/acw-32016-board.md](hardware/acw-32016-board.md): Workstation boards
