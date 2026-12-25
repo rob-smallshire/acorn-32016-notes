@@ -14,7 +14,8 @@ from Beebium's documents and its emulation, not from that board's circuit diagra
 Confidence is **high** where the diagram and the text agree or the diagram is plain,
 and **medium** where one source is clear and nothing confirms it. (*Manual*, read by
 *Beebium*'s developers.) [Photographs of two boards](#photographs-of-two-boards)
-confirm some points, and show that **boards were made at 8 MHz as well as 10 MHz**.
+confirm some points, and show that **boards were set up for 8 MHz as well as 10
+MHz**.
 
 Cambridge Chess and the other ports here were run only on the 1 MB board, in
 Beebium. Nothing has yet been tried on a Workstation.
@@ -23,7 +24,7 @@ Beebium. Nothing has yet been tried on a Workstation.
 
 | | 1 MB Second Processor | Workstation board | Confidence |
 |---|---|---|---|
-| CPU clock | 6 MHz, from a 12 MHz crystal | 8 MHz from a 16 MHz crystal, or 10 MHz from a 20 MHz crystal | High: one board of each is photographed |
+| CPU clock | 6 MHz, from a 12 MHz crystal | Designed for 10 MHz, from a 20 MHz crystal; also set up for 8 MHz, from a 16 MHz crystal | High: one board of each is photographed |
 | CPU clocks for each 2 MHz host cycle | 3 | 4 at 8 MHz, 5 at 10 MHz | High |
 | Wait states | None | None at 8 MHz; one on every bus cycle at 10 MHz, by link MLW1A | High that the link does this; medium for MLW1A on the 10 MHz board, whose shunt's position can't be read. The manual: "Link if Xtal is > 16Mhz" |
 | RAM | 128 KB to 1 MB | 512 KB to 4 MB, in 512 KB steps; 4 MB as sold | High; both boards photographed have all 128 chips |
@@ -121,7 +122,8 @@ The positions of S14 to S16 can't be read, and nor can the chips' revisions.
 [cpu-ns32k.net](https://www.cpu-ns32k.net/Acorn.html) has photographs of the
 Workstation at the Centre for Computing History in Cambridge, taken in 2016
 (figures 10 and 11). Its author writes that the ACW's 32016 "was limited to 8 MHz
-instead of the possible 10 MHz". The close-up of the processor's end shows:
+instead of the possible 10 MHz", and guesses at cost, heat, or the difficulty of
+driving 128 DRAMs at 10 MHz. The close-up of the processor's end shows:
 
 - **a crystal marked "16.000 MHZ"**, so the CPU runs at 8 MHz;
 - a label "TESTED", dated 25/9/85, and "SERIAL NO. PP 042";
@@ -132,8 +134,17 @@ Beebium's developers also read: no shunt on MLW1, so no wait states, as the
 manual's rule wants for a crystal of 16 MHz; no shunt on S1 to S8; and S12 with C
 open and B the best fit (medium).
 
-So both clocks follow the manual's rule for MLW1. Whether 8 MHz boards were the
-earlier ones, as the date and the serial number might suggest, isn't known. (Read
+So both clocks follow the manual's rule for MLW1.
+
+**Nothing shows that the board was capped at 8 MHz.** The manual says the design
+runs at 10 MHz, with 150 ns memory and a single wait state (PDF page 89), and its
+link notes cover both crystals: MLW1A "if Xtal is > 16Mhz", and a refresh setting
+given "at 8 Mhtz" (page 99). So 8 MHz looks like a setting of the same board, and in
+principle a 16 MHz board could be set up for 10 MHz with a 20 MHz crystal and the
+shunt at MLW1A, provided its CPU, FPU and TCU are 10 MHz parts. The 8 MHz board's
+heat sinks hide its chips' markings, so whether they are isn't known; the parts list
+names 10 MHz parts. Whether 8 MHz boards were the earlier ones, as the date and the
+serial number might suggest, isn't known either. (Read
 from the photographs; *Manual* for what each part is.)
 
 ## Still unknown
@@ -146,8 +157,8 @@ settle these:
 3. Whether S1 to S8 left the factory empty, or with S2 fitted as the manual's rule
    suggests.
 4. The revisions of the CPU and FPU.
-5. Which machines had 8 MHz boards and which 10 MHz, and whether the change came
-   with a date or a serial number. The lead to the 8 MHz board came from fesh0r, on
+5. Which machines had 8 MHz boards and which 10 MHz, whether the change came with
+   a date or a serial number, and whether the 8 MHz boards have 10 MHz chips. The lead to the 8 MHz board came from fesh0r, on
    [Stardot](https://stardot.org.uk/forums/viewtopic.php?p=500461#p500461).
 
 Beebium's own note, `docs/discussion/acw-32016-board.md` in its source, has the full
