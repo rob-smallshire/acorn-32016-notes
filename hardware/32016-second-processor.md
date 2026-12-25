@@ -17,8 +17,14 @@ machines with different amounts of memory, chips were swapped until each had 640
 KB. He explains it as "256K chips in the lower bank and 64K chips in the upper bank"
 ([post](https://stardot.org.uk/forums/viewtopic.php?p=500363#p500363)).
 
+[cpu-ns32k.net](https://www.cpu-ns32k.net/Acorn.html) has a photograph of what is
+probably the same board, credited to fordp (figure 5): "a prototyp of the 32016
+Second Processor", whose "upper row of DRAM chips uses 256-kbit devices from Hitachi
+and the lower row uses 64-kbit devices from Fujitsu", 640 KB in all.
+
 The arithmetic fits a board of two banks of sixteen chips by one bit: sixteen 256K
 chips make 512 KB, and sixteen 64K chips 128 KB, so 640 KB in all; two banks of 64K
 chips make 256 KB, and two of 256K chips 1 MB. Where the smaller bank would appear,
 and whether it would repeat, hasn't been worked out from the board's circuit
-diagram, and nothing here has been tried. (From memory, on Stardot; not checked.)
+diagram, and nothing here has been tried. (From memory on Stardot, and a
+photograph.)

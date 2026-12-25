@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-25, two clocks
+
+- [hardware/acw-32016-board.md](hardware/acw-32016-board.md): Workstation boards
+  were made at 8 MHz, with a 16 MHz crystal and no wait states, as well as at 10
+  MHz; from photographs of the Centre for Computing History's machine at
+  cpu-ns32k.net.
+- [hardware/32016-second-processor.md](hardware/32016-second-processor.md): a
+  photograph of the 640 KB prototype.
+
 ## 2026-12-25, links and memory
 
 - [hardware/acw-32016-board.md](hardware/acw-32016-board.md): the links as read from
