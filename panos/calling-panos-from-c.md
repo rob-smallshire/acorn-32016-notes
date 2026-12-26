@@ -1,8 +1,15 @@
 # Calling Panos's own procedures from C
 
 Panos's library is written for its own languages, and its procedures are
-described in the *Panos Programmer's Reference Manual*. A C program can call them
-directly. They are often better than the C library's equivalents: faster, and free
+described in the
+[*Panos Programmer's Reference Manual*](https://chrisacorns.computinghistory.org.uk/docs/Acorn/Sci/AcornScientific_PRM.pdf).
+A C program can call them directly.
+
+**The declarations on this page are Acorn C's, for cc 1.6.** With
+[PCC for Panos](../languages/pcc/pcc.md#calling-panos), include its `panos.h`
+instead, or declare a procedure with `__attribute__((stdcall))`, and link with
+`panos` before `c` and `pas`. The procedures, their arguments and their faults are
+the same for both. They are often better than the C library's equivalents: faster, and free
 of its faults.
 
 Panos's procedures have faults of their own, among them in the heap and in IO's
@@ -10,7 +17,7 @@ streams: see [library-faults.md](library-faults.md) before relying on them.
 
 ## Declaring them
 
-Declare each one `asm`, presumably because they remove their own arguments and C's
+With Acorn C, declare each one `asm`, presumably because they remove their own arguments and C's
 functions don't ([../languages/c/calling-convention.md](../languages/c/calling-convention.md)). Nothing
 more is needed in the `link` command than the usual `c,pas`:
 

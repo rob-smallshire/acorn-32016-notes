@@ -1,5 +1,9 @@
 # Faults in Acorn's C compiler, cc 1.6
 
+**This page is about Acorn's C compiler, cc 1.6.** Its faults are in the code that
+cc 1.6 makes, and say nothing about [PCC for Panos](../pcc/pcc.md), a different
+compiler.
+
 The compiler is Acorn's "cc version 1.6" for Panos, which takes the C of
 Kernighan and Ritchie's first edition. Its manual is the *32000 C Reference
 Manual*, Issue 1, July 1985 ([manual-errata.md](manual-errata.md)).

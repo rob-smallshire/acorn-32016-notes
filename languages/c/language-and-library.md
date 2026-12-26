@@ -1,5 +1,10 @@
 # Acorn C's language and library, as they are
 
+**This page is about Acorn's C, cc 1.6, and its library.** The language is
+cc 1.6's. [PCC for Panos](../pcc/pcc.md) links with the same library, so the
+library's quirks can matter to its programs too, except in the streams, `free`,
+`realloc` and the start of a program, which PCC's own library replaces.
+
 What cc 1.6 and its library do where a program written for another C might
 expect otherwise. The outright faults are in [compiler-faults.md](compiler-faults.md),
 and Panos's own procedures, which a C program can call, are in

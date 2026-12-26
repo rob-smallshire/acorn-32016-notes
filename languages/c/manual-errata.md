@@ -1,7 +1,7 @@
 # Errata for the 32000 C Reference Manual
 
-Where Acorn's *32000 C Reference Manual* (Issue 1, July 1985) and cc 1.6 with its
-library disagree. The small programs that tested them are in
+Where Acorn's *32000 C Reference Manual* (Issue 1, July 1985) and Acorn's C, cc 1.6,
+with its library disagree. None of it is about [PCC for Panos](../pcc/pcc.md). The small programs that tested them are in
 [`probes/manual/`](../../probes/manual/).
 
 | Section | The manual | What happens |

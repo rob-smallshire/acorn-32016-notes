@@ -1,5 +1,9 @@
 # Compiling and linking C on Panos
 
+**The commands here are Acorn C's, `cc`.** The linker, `link`, is Acorn's, and
+[PCC for Panos](../pcc/pcc.md) uses it too, so what is said about linking applies to
+both.
+
 ## The commands
 
 ```

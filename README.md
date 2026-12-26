@@ -1,8 +1,8 @@
 # Notes on the Acorn 32016 Second Processor
 
 Notes on the software of Acorn's 32016 Second Processor for the BBC Micro: the
-Pandora ROM, the Panos operating system, the Acorn C compiler, the Modula-2 and
-Pascal compilers, and in time the other programs. They record the faults,
+Pandora ROM, the Panos operating system, Acorn's C compiler and PCC for Panos, the
+Modula-2 and Pascal compilers, and in time the other programs. They record the faults,
 shortcomings and quirks found while porting programs to Panos, each with a way
 round it, and the methods and tools that made the ports, so that the next porter
 need not find them again.
@@ -25,9 +25,9 @@ Each finding says where it came from:
   or tracing in the emulator's coprocessor debugger;
 - **(ns32k-probe)**: found by the [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) project with its
   programs, on Beebium 0.28.1 unless the entry says otherwise;
-- **(panos-pcc)**: found by the [panos-pcc-ns32k](https://github.com/rob-smallshire/panos-pcc-ns32k)
-  project, which is retargeting the Portable C Compiler to Panos, on Panos 1.40 in
-  Beebium;
+- **(panos-pcc)**: found by the [PCC for Panos](https://github.com/rob-smallshire/panos-pcc-ns32k)
+  project, which has retargeted the Portable C Compiler to Panos
+  ([languages/pcc/pcc.md](languages/pcc/pcc.md)), on Panos 1.40 in Beebium;
 - **(drdpj)**: found by [drdpj](https://github.com/drdpj): in Panos, mostly by
   decompiling Panos 1.40 and calling its code in Beebium's emulated 32016, not yet
   tried from C; in the compilers, by running programs on Panos 1.40 in Beebium, or
@@ -36,7 +36,10 @@ Each finding says where it came from:
 
 ## The faults most likely to bite
 
-In the order a port is likely to meet them:
+In the order a port is likely to meet them. Numbers 1, 2, 3, 5 and 11 are faults of
+Acorn's C compiler, cc 1.6, not of [PCC for Panos](languages/pcc/pcc.md). PCC's own
+library replaces the parts of Acorn's that have the `.key` fault in 6 and the faults
+in 12.
 
 1. **An `unsigned short` of `0x8000` or more is taken as negative** when passed as an
    argument, switched on, compared in a condition or returned as an `int`. Wrong
@@ -107,6 +110,9 @@ In the order a port is likely to meet them:
 
 ### Languages on Panos
 
+Two C compilers run on Panos, and they are different: Acorn's cc 1.6, of 1985, and
+PCC for Panos, of 2026. Each page says which it is about.
+
 Acorn C:
 
 - [languages/c/compiler-faults.md](languages/c/compiler-faults.md): faults of cc 1.6
@@ -121,6 +127,12 @@ Acorn C:
   and `link`, name clashes, modules, where headers are looked for.
 - [languages/c/manual-errata.md](languages/c/manual-errata.md): where the *32000 C
   Reference Manual* and the compiler disagree.
+
+PCC for Panos:
+
+- [languages/pcc/pcc.md](languages/pcc/pcc.md): the Portable C Compiler for Panos,
+  which takes ANSI C: how it differs from Acorn C, which of these notes apply to it,
+  and calling Panos with its `panos.h` (panos-pcc).
 
 Modula-2 and Pascal:
 

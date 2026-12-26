@@ -1,5 +1,9 @@
 # How cc 1.6 calls functions
 
+**This page is about Acorn's C compiler, cc 1.6.** [PCC for Panos](../pcc/pcc.md)
+calls C functions in the same way, so the objects of both can be linked together
+(panos-pcc).
+
 This matters to anyone mixing C with assembly language or with another compiler's
 code. It isn't a fault, but cc 1.6 doesn't follow Acorn's published standard.
 

@@ -1,5 +1,19 @@
 # Changes
 
+## 2026-12-26, PCC for Panos
+
+From the panos-pcc-ns32k project:
+
+- [languages/pcc/pcc.md](languages/pcc/pcc.md): PCC for Panos, released as 0.3.0,
+  a different compiler from Acorn's cc 1.6: how they differ, which of these notes
+  apply to it, and calling Panos with its `panos.h` (panos-pcc).
+- Each page in `languages/c/` now says that it is about Acorn's cc 1.6, and how far
+  it applies to PCC.
+- [panos/calling-panos-from-c.md](panos/calling-panos-from-c.md): its declarations
+  are labelled as Acorn C's, with a pointer to PCC's way, and a link to the
+  *Programmer's Reference Manual*.
+- [README.md](README.md): which of the faults most likely to bite are cc 1.6's.
+
 ## 2026-12-26, the old paths removed
 
 The short pages left at the old paths are removed, now that Cambridge Chess, CambZ
