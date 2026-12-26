@@ -87,6 +87,42 @@ Smaller faults in module 21.
 
 ([issue 12](https://github.com/rob-smallshire/acorn-32016-notes/issues/12))
 
+## A long name overwrites the stack
+
+To open a file, Panos copies the last part of its path to an array of 15 characters
+on the stack (`SplitLeaf` in `HostFiles`, at `0890A`). Nothing checks that it fits.
+The filing system then refuses the name, but by then the stack has been overwritten.
+From about 88 characters that reaches the saved registers and the return address.
+After a trap, the registers in the error message held the letters of the name.
+
+So **opening or deleting a file whose name has a last part of about 80 characters or
+more can crash Panos**, where it should say "Bad name". It is the same from a program
+and at the prompt.
+
+Unlike most of this page, this was measured, not only read: on Acorn's Panos 1.40 in
+Beebium 0.30.0 with 1 MB, on ADFS, with names of files that weren't there.
+
+- At the prompt, `.obey` with a name of 90 `a`s gave "Address translation trap".
+  With 60, 80, 95 and 100 to 120 it gave "Bad name".
+- With `b`s, it failed at each length from 88 to 93. Once it gave "Panic:
+  Store.SystemDeallocate fails", and once it went to the BBC Micro's prompt.
+- A C program that opened or deleted files with names of 11 to 120 characters, one
+  after another, stopped with an address translation trap.
+- Which lengths fail depends on what is on the stack. Acorn's 1.42 has the same
+  fault, and failed with 80 and with 95 to 120. A build from drdpj's reconstructed
+  source, with some unused code added, failed at 100.
+
+`.run` with 120 characters, and `copy` with 100, gave the right error. Names much
+longer than 124 characters typed to `.obey` or `.run` meet a different fault: see
+[commands.md](commands.md#faults-in-the-command-interpreter). It hasn't been tried
+on a real machine. drdpj has corrected it in
+[panos-modula2-fixed](https://github.com/drdpj/panos-modula2-fixed).
+
+**Way round:** keep the names of command files short. In a program, checking the
+length of the last part before giving a name to Panos should avoid it, as no DFS or
+ADFS name is longer than 10 characters, but that hasn't been tried.
+([issue 33](https://github.com/rob-smallshire/acorn-32016-notes/issues/33))
+
 ## Streams on files
 
 The stream procedures for files, in module 31.

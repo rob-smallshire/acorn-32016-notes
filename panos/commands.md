@@ -235,7 +235,9 @@ offsets in the 1.40 program image.
   get the name with `DecodeArg`'s X procedures (`127AD`), into an array with room
   for 124 characters. With a longer name an error is signalled, but at Panos's own
   prompt no program is running that it could be signalled to. Called like that with
-  a name of 130 characters, it had not come back after 8 seconds.
+  a name of 130 characters, it had not come back after 8 seconds. A shorter name,
+  from about 80 characters, can crash Panos by another fault: see
+  [file-faults.md](file-faults.md#a-long-name-overwrites-the-stack).
 - **An error in `<name>` is usually ignored.** The error from substituting a line's
   `<nosuch>` is looked at only for a line of a command file that is being shown
   (`12E3F`). Otherwise the line is obeyed as it is: `.echo <nosuch>` prints

@@ -1,5 +1,16 @@
 # Changes
 
+## 2026-12-26, a long file name overwrites the stack
+
+From drdpj, issue 33:
+
+- [panos/file-faults.md](panos/file-faults.md): opening or deleting a file whose
+  last part is about 80 characters or more overwrites the stack, and can crash Panos
+  instead of giving "Bad name"; measured at the prompt with `.obey` and from C, on
+  1.40 and 1.42 (drdpj).
+- [panos/commands.md](panos/commands.md): a pointer to it from the fault with names
+  over 124 characters.
+
 ## 2026-12-25, the linker and Panos's memory
 
 From the panos-pcc-ns32k project, issue 32:
