@@ -186,6 +186,46 @@ What went wrong on the way, so as not to repeat it:
 Acorn is said to have made a Master version of 1.40 too ([J.G. Harston's list of ADFS
 versions](https://stardot.org.uk/forums/viewtopic.php?t=7878)). It hasn't been found.
 
+## Earlier and later runs by Beebium's developers
+
+Beebium's tube developer made runs of their own, before and after ns32k-probe's,
+which agree with them. Their scripts were made for the purpose, and aren't in
+Beebium's repository. Each run used a Model B+ 64K, MOS 2.00, DFS 2.26 on the 1770,
+ADFS in slot 11 and Pandora 2.00. Files of random bytes were saved and loaded at
+Pandora's prompt with `*SAVE` and `*LOAD`, and checked in the 32016's memory and on
+the disc image. (*Beebium*.)
+
+**2026-12-19, the 6 MHz Second Processor, 1 MB, a 10 MB SCSI hard disc** (build
+`f2bc8cbe`, just before Beebium's `test_ns32016_hard_disc.py`):
+
+| | ADFS 1.40 | ADFS 1.30 |
+|---|---|---|
+| Save of 32,823 bytes | right | hung; the file never reached the disc |
+| Load of 16,384 bytes, whole sectors | right | right |
+| Load of 55 bytes | right | 25 or 50 wrong |
+| Load of 16,439 bytes | right | 18 wrong at the end, or 16,364 wrong |
+| Saves of 16,384, 55 and 16,439 bytes | right | all hung |
+
+Each 1.30 load was run once with an experimental option of the emulator for nested
+NMIs turned on, and once with it off. The smaller numbers wrong are with it on. At
+the hang the 32016 was about 24 bytes short of the end of a 256-byte page, and the
+host was in its Tube code at `&06A1`. Only the 1.40 case was kept as a test.
+
+**2026-12-25, saves to an ADFS floppy with 1.30** (build `d7614bcd`): a save of
+49,374 bytes was right on the 6 MHz board, and on the Workstation's board at 8 and
+10 MHz; so were fresh saves, saves over files, `*CDIR` and `*DIR` at 8 and 10 MHz.
+Nothing was loaded back. One file came back wrong from offset `&1900` on every
+board, and on a B+ with no second processor. That was a fault in Beebium's disc
+images, writing back the bytes `F5 7E`, not the Tube. It was corrected before the
+tests in [adfs.md](adfs.md#on-the-workstations-8-and-10-mhz-board-130-is-lossless-in-emulation).
+
+**2026-12-25, a whole installation at 10 MHz** (build `f0180581`): Panos 1.40 was
+installed from its seven floppies onto a 20 MB hard disc on the Workstation's board,
+with ADFS 1.30, and its installation check passed.
+
+None of these runs was on a Master: the Master's results above are ns32k-probe's
+alone.
+
 ## How far to trust this
 
 - **The failures of the last part-sector should be real.** The loop is 3 µs faster than the board measured, which is

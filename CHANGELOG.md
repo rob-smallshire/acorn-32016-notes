@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-26, Beebium's own ADFS runs
+
+From beebium-83, for Beebium's tube developer:
+
+- [filing-systems/adfs-findings.md](filing-systems/adfs-findings.md): their runs at
+  6 MHz with ADFS 1.30 and 1.40 on a B+, which agree with ns32k-probe's; saves to an
+  ADFS floppy with 1.30 at 6, 8 and 10 MHz; and a whole Panos installation under 1.30
+  at 10 MHz (*Beebium*).
+
 ## 2026-12-26, ADFS 1.40 at 8 and 10 MHz
 
 From beebium-83:
