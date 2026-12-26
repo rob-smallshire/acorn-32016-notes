@@ -1,5 +1,16 @@
 # Changes
 
+## 2026-12-26, linking with Panos's library first, and two procedures
+
+From the panos-pcc-ns32k project, a later comment on issue 32:
+
+- [languages/c/compiling-and-linking.md](languages/c/compiling-and-linking.md): a
+  simpler way round for the object that says case matters: `link prog panos,c,pas`.
+- [panos/calling-panos-from-c.md](panos/calling-panos-from-c.md): `Name` and
+  `FileName` take a buffer and its size and return the length, not as the
+  *Programmer's Reference Manual* has them; and `BinaryTime` and `Time` give
+  `F0606E00` until the clock is set.
+
 ## 2026-12-26, PCC for Panos
 
 From the panos-pcc-ns32k project:

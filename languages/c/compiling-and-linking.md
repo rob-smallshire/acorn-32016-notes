@@ -112,6 +112,20 @@ ran. Importing the name as `ALLOCATE` with the flag set didn't help: then neithe
 spelling was found. The linker seems to keep the first spelling it meets, with that
 module's flag, and to compare later ones with it exactly; its code hasn't been read.
 
-**Way round:** clear the flag in any object that imports a Panos procedure which
-Acorn's libraries spell differently. (panos-pcc.)
+**Way round:** name Panos's library before `pas` in the link command:
+
+```
+link prog panos,c,pas
+```
+
+With the flag set in an object that imports `FindInput`, `Allocate` and
+`SetFileOffset`, `link prog c,pas` failed for `FINDINPUT`, `ALLOCATE` and
+`SETFILEOFFSET`, referenced from `LL_IOLIB` and `LL_HEAP` in `pas-lib`. With
+`panos,c,pas` or `c,panos,pas` it linked, and with `panos,c,pas` the program ran and
+worked. `c,pas,panos` still fails, so `panos` must come before `pas`. The objects
+need no change. The linker warns that `Panos-lib` "has been specified more than
+once", which is harmless. Measured on Panos 1.40 in Beebium 0.30.0.
+
+The other way round is to clear the flag in any object that imports a Panos
+procedure which Acorn's libraries spell differently. (panos-pcc.)
 ([issue 32](https://github.com/rob-smallshire/acorn-32016-notes/issues/32))

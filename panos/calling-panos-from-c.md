@@ -42,6 +42,11 @@ Beware the linker's names: it ignores case, so a function of the program's named
 
 Hundredths of a second, as a 64-bit number. A call takes about 1.7 ms.
 
+**If the clock hasn't been set, `BinaryTime` and `Time` give the error `F0606E00`**,
+"Time not set". That was seen on a Model B+, in Beebium 0.30.0 (panos-pcc). It is
+also the error for any date after 1999 ([dates.md](dates.md)).
+([issue 32](https://github.com/rob-smallshire/acorn-32016-notes/issues/32))
+
 ```c
 extern int BinaryTime() asm;
 struct { unsigned int low, high; } now;
@@ -96,6 +101,17 @@ r = SaveFile(name, strlen(name), (unsigned)length, buffer);
 can be allocated before `LoadFile`. CambZ reads its story files and saves and
 restores games with these three, and opens no file at all, which also avoids the
 fault of `fopen` in a command file ([commands.md](commands.md)). (CambZ.)
+
+## Where the manual is wrong: `Name` and `FileName`
+
+The *Programmer's Reference Manual* (14.6 and 14.7) gives `Name` and `FileName` an
+`INTEGER` result and then the `STRING`. In Panos 1.40 they are the same procedures
+as `XName` and `XFileName`: two words of arguments, the buffer and its size, and the
+result is the length. The arguments of every other procedure in the manual agree with
+Panos's own table, apart from the two X procedures in
+[library-faults.md](library-faults.md#two-x-procedures-never-get-their-last-argument).
+Measured on Panos 1.40 in Beebium 0.30.0. (panos-pcc.)
+([issue 32](https://github.com/rob-smallshire/acorn-32016-notes/issues/32))
 
 ## Not yet tried
 
