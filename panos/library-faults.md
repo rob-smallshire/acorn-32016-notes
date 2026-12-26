@@ -319,6 +319,35 @@ Faults in module 29 (at `0B1EC`), which takes the BBC Micro's events.
 program can't learn that it has missed some.
 ([issue 26](https://github.com/rob-smallshire/acorn-32016-notes/issues/26))
 
+### The TV field pulse is never counted, and fills the queue
+
+The TV field pulse (event 4) comes 50 times a second. Module 29 has code to put it
+in the queue only once, and to count those that come before the program takes it.
+The count should be given to the handler as X. In 1.40 the count never leaves 0
+(`Event` in `TrapHandler`, `0B1EC`): one is added only if it isn't 0 already, and
+nothing else adds to it.
+
+```
+CMPQD 0, 68(SB)
+BEQ   put it in the queue
+ADDQD 1, 68(SB)
+```
+
+So each pulse takes a place in the queue, and X is always 0. Acorn's 1.42 adds one
+first, and puts the event in the queue only if the count is then 1.
+
+**Measured** on Acorn's 1.40 in Beebium 0.30.0 with 1 MB. A program declared a
+handler for event 4, and the first time it was called it stayed busy until 40
+pulses had come, counted with `ControlEventVariable`. Of 63 pulses, the handler was
+called 63 times, and the largest X it was given was 0. It should have been called
+once for all those that came while it was busy, with their number as X. That is what
+the code is evidently for; no manual was checked. Not tried on 1.42 or on a real
+machine.
+
+**Way round:** count the pulses with a variable, using `ControlEventVariable` with
+action 1, as that count is right.
+([issue 34](https://github.com/rob-smallshire/acorn-32016-notes/issues/34))
+
 ## Handler: events and errors
 
 Faults in module 32.

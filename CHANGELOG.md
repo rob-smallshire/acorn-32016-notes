@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-26, the TV field pulse
+
+From drdpj, issue 34:
+
+- [panos/library-faults.md](panos/library-faults.md): the TV field pulse (event 4)
+  is never counted, so each pulse takes a place in the queue and X is always 0;
+  measured on 1.40 in Beebium (drdpj).
+
 ## 2026-12-26, a long file name overwrites the stack
 
 From drdpj, issue 33:
