@@ -88,6 +88,25 @@ Seven tests, run three times each at both clocks, all passed. On the same emulat
 1.30 at 6 MHz loses data on the hard disc, as the loop timings above predict and as
 owners of real boards have reported, and 1.40 cures it.
 
+**ADFS 1.40 is lossless at 8 and 10 MHz too.** Earlier runs by hand, on a
+development build between Beebium 0.29.0 and 0.30.0, saved a 16,439-byte file from
+Pandora to a hard disc and loaded it back, on a B+:
+
+| Board | ADFS 1.30 | ADFS 1.40 |
+|---|---|---|
+| Workstation, 10 MHz | no loss | no loss |
+| Workstation, 8 MHz | no loss | no loss |
+| Second Processor, 6 MHz | the save hadn't finished after 20 emulated seconds | no loss |
+
+Those runs kept no test. They are recorded in Beebium's
+`docs/discussion/acw-32016-board.md`, under "The machine around the board". There,
+too, the Panos 1.40 hard disc started, ran a compiled program and passed its
+installation check under OS 2.10, the Workstation's own MOS, with ADFS 1.30 at 10 and
+at 8 MHz.
+
+**No other ADFS has been tried at 8 or 10 MHz.** ADFS 1.50 and 2.03, of the
+Master, haven't been, and nor has a Model B or a Master as the host at those clocks.
+
 So on the Workstation's board, 1.30 is the better choice: it has the floppy driver
 that 1.40 lacks.
 

@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-26, ADFS 1.40 at 8 and 10 MHz
+
+From beebium-83:
+
+- [filing-systems/adfs.md](filing-systems/adfs.md): ADFS 1.40 is lossless in
+  Beebium on the Workstation's board at 8 and 10 MHz, as 1.30 is; Panos 1.40 runs
+  under the Workstation's OS 2.10 with ADFS 1.30; and no other ADFS, and no Model B
+  or Master host, has been tried at those clocks (*Beebium*).
+
 ## 2026-12-26, linking with Panos's library first, and two procedures
 
 From the panos-pcc-ns32k project, a later comment on issue 32:
