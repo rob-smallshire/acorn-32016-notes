@@ -52,5 +52,7 @@ it links to.
 ## Emulated
 
 Beebium's preset `model-b-plus-32016-copro` is a Model B+ with ADFS and DFS, the
-Pandora ROM and a 30 MB SCSI hard disc
+Pandora ROM and a 30 MB SCSI hard disc. From release 0.30.0,
+`model-b-plus-large-32016-copro` is the same B+ with ADFS 1.30 and the Workstation's
+10 MHz board
 ([../guides/driving-panos-with-beebium.md](../guides/driving-panos-with-beebium.md#the-machine)).

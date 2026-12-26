@@ -1,5 +1,16 @@
 # Changes
 
+## 2026-12-26, the Workstation's board in Beebium
+
+From beebium-a8:
+
+- [guides/driving-panos-with-beebium.md](guides/driving-panos-with-beebium.md):
+  Beebium 0.30.0's preset for the Workstation's board,
+  `model-b-plus-large-32016-copro`, with ADFS 1.30 at 10 MHz and 4 MB; the ROMs of
+  the 6 MHz preset; and the flags and settings for both boards (*Beebium*).
+- [hardware/workstation-board.md](hardware/workstation-board.md) and
+  [hardware/host.md](hardware/host.md): pointers to it.
+
 ## 2026-12-26, a new layout
 
 The notes are rearranged by what each part is about:

@@ -18,7 +18,9 @@ confirm some points, and show that **boards were set up for 8 MHz as well as 10
 MHz**.
 
 Cambridge Chess and the other ports here were run only on the 1 MB board, in
-Beebium. Nothing has yet been tried on a Workstation.
+Beebium. Nothing has yet been tried on a Workstation. From release 0.30.0 Beebium
+emulates this board too, with the preset `model-b-plus-large-32016-copro`
+([../guides/driving-panos-with-beebium.md](../guides/driving-panos-with-beebium.md#the-machine)).
 
 ## The differences at a glance
 

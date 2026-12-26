@@ -24,7 +24,28 @@ fail at start-up with an import error.
 The machine to use is the preset **`model-b-plus-32016-copro`** ("Model B+, 32016
 Copro (6 MHz)"): a Model B+ with ADFS and DFS, a 32016 with 1 MB, the Pandora ROM,
 and a 30 MB SCSI hard disc holding Panos 1.40 **and Acorn's C compiler** already
-installed. Nothing has to be installed by hand.
+installed. Nothing has to be installed by hand. In release 0.30.0 its ROMs are
+ADFS 1.40 in slot 11 and DFS 2.26 in slot 9.
+
+**The Cambridge Workstation's board** has a preset of its own from release 0.30.0,
+**`model-b-plus-large-32016-copro`** ("Model B+, Large 32016 Copro (10 MHz)"): the
+same B+ and Panos disc, but with ADFS 1.30 in slot 11, and the Workstation's 32016
+board at 10 MHz with 4 MB. It is a plain B+ with that board, not a whole ACW 443,
+whose own ROMs and mouse board Beebium doesn't yet have. What the board changes is
+in [../hardware/workstation-board.md](../hardware/workstation-board.md).
+
+Either is started with `beebium-model-b-plus start --preset <id>`, or chosen under
+New Machine in one of Beebium's graphical clients. The boards can also be given as
+flags, with settings:
+
+| Flag | Settings |
+|---|---|
+| `--tube-32016` | `clock` 6, 8 or 10; `ram`; `rom` |
+| `--tube-acw-32016` | `clock` 8 or 10; `ram` 512 to 4096 KB, in steps of 512; `refresh` 64 or 128; `wait` `auto`, `on` or `off`. The preset is `clock=10:ram=4096:wait=auto` |
+
+Beebium's `docs/coprocessors-getting-started.md` is its guide to them, and
+`docs/32016-coprocessor.md`, under "The Cambridge Workstation's board", describes
+the board's emulation. (*Beebium*.)
 
 The server takes `--speed N` to run N times faster than a real machine. Ten is
 reliable; `--speed 1` gives real time, for measuring. Building Cambridge Chess
