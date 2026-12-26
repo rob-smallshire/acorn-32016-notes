@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-26, the old paths removed
+
+The short pages left at the old paths are removed, now that Cambridge Chess, CambZ
+and panos-pcc-ns32k link to the new ones. Links in this file follow the new layout.
+
 ## 2026-12-26, the Workstation's board in Beebium
 
 From beebium-a8:
@@ -54,10 +59,10 @@ From drdpj, issue 33:
 
 From the panos-pcc-ns32k project, issue 32:
 
-- [c/compiling-and-linking.md](c/compiling-and-linking.md): an object whose header
+- [languages/c/compiling-and-linking.md](languages/c/compiling-and-linking.md): an object whose header
   says case matters, importing `Allocate`, stops the linker finding `ALLOCATE` for
   `pas-lib`.
-- [c/language-and-library.md](c/language-and-library.md): `malloc` takes memory from
+- [languages/c/language-and-library.md](languages/c/language-and-library.md): `malloc` takes memory from
   Panos until none is left and never gives it back, and a `C_MORECORE` of one's own
   that keeps a reserve.
 - [panos/file-faults.md](panos/file-faults.md): opening a file in `store:` takes
@@ -65,31 +70,31 @@ From the panos-pcc-ns32k project, issue 32:
 
 ## 2026-12-25, ADFS at 8 and 10 MHz
 
-- [panos/adfs.md](panos/adfs.md): ADFS 1.30, which the Workstation shipped with, is
+- [filing-systems/adfs.md](filing-systems/adfs.md): ADFS 1.30, which the Workstation shipped with, is
   lossless in Beebium on the Workstation's board at 8 and 10 MHz, though it loses data
   at 6 MHz; with Rob Smallshire's reading, that ADFS was written for 10 MHz and 1.40
   was a patch for the 6 MHz boards (*Beebium*).
 
 ## 2026-12-25, two clocks
 
-- [hardware/acw-32016-board.md](hardware/acw-32016-board.md): Workstation boards
+- [hardware/workstation-board.md](hardware/workstation-board.md): Workstation boards
   were set up for 8 MHz, with a 16 MHz crystal and no wait states, as well as for
   the 10 MHz they were designed for; from photographs of the Centre for Computing History's machine at
   cpu-ns32k.net.
-- [hardware/32016-second-processor.md](hardware/32016-second-processor.md): a
+- [hardware/second-processor.md](hardware/second-processor.md): a
   photograph of the 640 KB prototype.
 
 ## 2026-12-25, links and memory
 
-- [hardware/acw-32016-board.md](hardware/acw-32016-board.md): the links as read from
+- [hardware/workstation-board.md](hardware/workstation-board.md): the links as read from
   the photograph: S12 at B, so refresh every 64 clocks; no shunts on S1 to S8,
   and one at MLW1; and a report of an 8 MHz Workstation.
-- A new page, [hardware/32016-second-processor.md](hardware/32016-second-processor.md):
+- A new page, [hardware/second-processor.md](hardware/second-processor.md):
   the memory sizes of the 32016 Second Processor, and a remembered 640 KB prototype.
 
 ## 2026-12-25, a photograph
 
-- [hardware/acw-32016-board.md](hardware/acw-32016-board.md): what a photograph of
+- [hardware/workstation-board.md](hardware/workstation-board.md): what a photograph of
   a Workstation board confirms: the 20 MHz crystal, an empty socket for the MMU, 4
   MB and Pandora 2.00. It is too coarse to show the links.
 
@@ -104,10 +109,10 @@ From the panos-pcc-ns32k project, issue 32:
 
 From the panos-pcc-ns32k project, issues 29 to 31:
 
-- A new page, [c/calling-convention.md](c/calling-convention.md): cc 1.6's caller
+- A new page, [languages/c/calling-convention.md](languages/c/calling-convention.md): cc 1.6's caller
   removes the arguments, unlike Acorn's standard, and how it passes structures and
   results.
-- [c/language-and-library.md](c/language-and-library.md): `free(NULL)` and
+- [languages/c/language-and-library.md](languages/c/language-and-library.md): `free(NULL)` and
   `realloc(NULL, n)` damaging the heap, `realloc` reading past the old block, and
   blocks of 8192 bytes wasting a third of memory.
 - [panos/commands.md](panos/commands.md): with `.key` in a command file, the C
@@ -125,14 +130,14 @@ From drdpj's issues 23 to 28:
   Loader, `DecodeArg` and `Dump`.
 - [panos/file-faults.md](panos/file-faults.md): another fault of `Wild.Replace`, and
   three of `store:`.
-- [c/compiler-faults.md](c/compiler-faults.md): a value used as an index remembered
+- [languages/c/compiler-faults.md](languages/c/compiler-faults.md): a value used as an index remembered
   after a store changes it, global arrays of records given too little room, real
   numbers rounded down when stored in an `int`, small and large real constants, and
   negative real numbers in initialisers; and `%g` in
-  [c/language-and-library.md](c/language-and-library.md).
-- A first page on Pascal, [pascal/faults.md](pascal/faults.md): `<=` and `>=`
+  [languages/c/language-and-library.md](languages/c/language-and-library.md).
+- A first page on Pascal, [languages/pascal/faults.md](languages/pascal/faults.md): `<=` and `>=`
   between sets always true as values.
-- [modula-2/faults.md](modula-2/faults.md): `m2c` stopping with "Assertion failed"
+- [languages/modula-2/faults.md](languages/modula-2/faults.md): `m2c` stopping with "Assertion failed"
   on `ADR (x [i])`, and two faults in the code it writes.
 
 ## 2026-12-24
@@ -150,7 +155,7 @@ From drdpj's issues 8 to 22, most found by decompiling Panos 1.40:
 - [panos/files.md](panos/dates.md): why Panos takes no year after 1999, a
   Master starting it in 1926, and Econet dates stopping in 1996.
 - [panos/commands.md](panos/commands.md): faults in the command interpreter.
-- A first page on Modula-2, [modula-2/faults.md](modula-2/faults.md): `m2l` crashing
+- A first page on Modula-2, [languages/modula-2/faults.md](languages/modula-2/faults.md): `m2l` crashing
   after it has linked.
 
 ## 2026-12-23
