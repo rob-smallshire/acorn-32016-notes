@@ -1,0 +1,79 @@
+# File names under Panos
+
+How Panos names files on each filing system, the DFS letter for each type, aliases
+for devices, and how Panos reaches a filing system at all. What DFS floppies allow is
+in [dfs.md](dfs.md), and making disc images and archives on a modern machine in
+[../guides/discs-and-archives.md](../guides/discs-and-archives.md).
+
+## File names
+
+A Panos file name is `name-type`: `chess-c`, `chess-h`, `build-cmd`, `chess-rif`.
+The type is not an extension: each filing system stores it differently.
+
+| Filing system | Panos path | Stored as | Limits |
+|---|---|---|---|
+| DFS floppy | `dfs::0.chess-c` | the file `chess` in DFS directory `c`: `c.chess` | `name` at most 7 characters; the type is one letter (see below); 31 files a side |
+| ADFS hard disc | `adfs::0.$.chess.chess-c` | `chess` in a directory `_c`: `$.chess._c.chess` | 10 characters a name |
+| Econet (NFS) | `nfs:$.Chess.chess-c` | as ADFS: `$.Chess._c.chess` | as the server allows |
+
+Names in a path are separated by `.`. A filing system is named first: `dfs::0.`,
+`adfs::0.$.`, `nfs:$.`. On Econet `&` is the user's own directory:
+`nfs:&.mygame-dat`. A name may hold `-`, `$`, `&`, `@` and `_` as well as letters
+and digits (CambZ).
+
+## The DFS letter for each type
+
+On DFS the directory is a single character, chosen for each type by a table that
+Panos's start-up command file `!Panos` sets as global variables: `File$dfs:-cmd`
+is `e.-`, and so on. `show var` lists them, and Acorn's *Panos Guide to Operations*
+gives the whole table. The types that matter for C:
+
+| Type | DFS | |
+|---|---|---|
+| `-c` | `c.` | C source |
+| `-h` | `h.` | C header |
+| `-aof` | `o.` | object file |
+| `-rif` | `r.` | program |
+| `-cmd` | `e.` | command file |
+| `-dat` | `d.` | data |
+| `-lis` | `y.` | listing |
+| `-txt` | `t.` | text |
+| `-tmp` | `z.` | the compiler's temporary files |
+
+So `chess-c` is `c.chess`, `build-cmd` is `e.build` and `chess-rif` is `r.chess`.
+The letter is not always the type's first.
+
+**A type not in the table cannot be stored on a DFS floppy** under a name Panos will
+find. On ADFS and NFS, `File$-` maps any type `-xyz` to a directory `_xyz`, so a new
+type needs nothing there. On DFS it needs a letter of its own:
+`set var file$dfs:-pic "k.-"` would give `-pic` the letter `k`, one of those the
+*Guide to Operations* (Table 2-5) leaves to users. A program that must work from a
+floppy without such a setting should use the types in the table. (CambZ.)
+
+Panos makes the `_type` directories it needs on ADFS and Econet, such as `_aof`
+and `_tmp` when compiling, so a hard disc or an archive need only hold those of
+the files it ships.
+
+## Aliases for devices
+
+A device name can be an alias, held in a global string: `Context$fred` with the
+value `adfs:$.fred.` makes `fred:report` mean `adfs:$.fred.report`. An alias can
+lead to another, up to ten deep, and a circle gives an error
+([../panos/library-faults.md](../panos/library-faults.md), drdpj).
+
+## How Panos reaches a filing system
+
+The 32016 has no disc of its own. Every file operation is an ordinary MOS call made
+from the 32016 and run by the Tube host code at `&0400` on the BBC Micro
+(*Beebium*, traced):
+
+- Panos selects the host's filing system with OSBYTE 143 (service call 18: 4 for
+  DFS, 8 for ADFS) only when an operation names another one, and does not switch
+  back.
+- It sets the DFS directory with `*DIR`, reads a DFS catalogue raw (OSWORD `&7F`),
+  and loads a whole file with one OSFILE.
+
+So a host command run through Panos, such as `Star LOAD`, runs under whichever
+filing system loading `Star` itself selected. It works from the hard disc, but
+from a floppy it cannot, and `Star DISC` leaves Panos unable to find its own
+commands on the hard disc. (CambZ.)

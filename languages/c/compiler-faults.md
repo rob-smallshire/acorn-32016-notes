@@ -70,7 +70,7 @@ if ((unsigned char)g == 0)   /* false */
 ```
 
 Only storing the value into a `char` or `short` variable narrows it. A probe:
-[`probes/cambz/narrow.c`](../probes/cambz/narrow.c).
+[`probes/cambz/narrow.c`](../../probes/cambz/narrow.c).
 
 Mask instead: `(unsigned char)(e & 0xFF)` and `(unsigned short)(e & 0xFFFF)`,
 and for a signed 16-bit value `(((int)e & 0xFFFF) ^ 0x8000) - 0x8000`. Or assign
@@ -168,7 +168,7 @@ is right. **Compute such constants at run time.** (drdpj.)
 
 ## Finding these in a program
 
-The CambZ project wrote two tools, now in [`../tools/`](../tools/), that read
+The CambZ project wrote two tools, now in [`../tools/`](../../tools/), that read
 clang's syntax tree of the host build, compiled with `-std=gnu89 -funsigned-char`:
 
 - `audit-acorn-c.py` lists every place cc 1.6 may compile differently: the
@@ -245,7 +245,7 @@ causes apart (*Beebium*):
   than 20 bytes of memory for each byte of source. Keep modules to about 20 KB.
 - **`event 1 8-...`: the disc is full**, or rather the compiler's temporary
   file could not grow because another file lies just after it on a DFS floppy.
-  Compile on a hard disc or a file server ([../panos/files.md](../panos/files.md)).
+  Compile on a hard disc or a file server ([../../filing-systems/dfs.md](../../filing-systems/dfs.md)).
 
 When a module small enough still fails, Cambridge Chess's
 [`tools/bisect-cc.py`](https://github.com/rob-smallshire/cambridge-chess/blob/master/tools/bisect-cc.py)

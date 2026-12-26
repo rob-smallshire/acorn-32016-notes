@@ -5,7 +5,7 @@ Econet file server, with oaknut, and what to watch for. The script that does it
 for chess is
 [`tools/make-discs.sh`](https://github.com/rob-smallshire/cambridge-chess/blob/master/tools/make-discs.sh).
 How Panos names files on each filing system is in
-[../panos/files.md](../panos/files.md).
+[../filing-systems/names.md](../filing-systems/names.md).
 
 ## What to ship
 
@@ -34,7 +34,7 @@ disc put --meta-format none dist/chess-game.ssd:t.readme panos/play.txt
 
 - A path in an image is `IMAGE:INNER`, the inner path in Acorn form, with `.`
   separating directories. On DFS a Panos file `name-type` is `letter.name`, with the
-  type's letter from the table in [../panos/files.md](../panos/files.md): `r.chess`
+  type's letter from the table in [../filing-systems/names.md](../filing-systems/names.md): `r.chess`
   for `chess-rif`.
 - **`--meta-format none`** stops `disc put` looking for Acorn metadata beside the
   host file (an `.inf` sidecar, extended attributes or a `,fff` name suffix).

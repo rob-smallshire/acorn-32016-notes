@@ -5,7 +5,7 @@ From the CambZ project. See tools/README.md.
 1. Unsigned shorts.
 
 cc 1.6 widens an unsigned short with its sign when it passes one as an argument
-and when it switches on one (see c/compiler-faults.md): 0xFF00 arrives as -256. An argument is safe when the function's
+and when it switches on one (see languages/c/compiler-faults.md): 0xFF00 arrives as -256. An argument is safe when the function's
 parameter is itself an unsigned short, because the callee cuts the value back
 to 16 bits.
 

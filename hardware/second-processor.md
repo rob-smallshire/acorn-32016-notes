@@ -2,7 +2,7 @@
 
 Acorn's 32016 Second Processor for the BBC Micro, the small "cheese wedge" box
 that everything else in these notes was run on, in Beebium's emulation. The
-Cambridge Workstation's larger board is in [acw-32016-board.md](acw-32016-board.md).
+Cambridge Workstation's larger board is in [workstation-board.md](workstation-board.md).
 
 ## How much memory
 

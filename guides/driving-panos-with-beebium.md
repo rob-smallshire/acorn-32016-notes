@@ -91,7 +91,7 @@ describes it fully.
 
   Chess's `tools/build-panos.sh` wraps every Panos command in this check. A failed
   compile leaves `16_8FFFFE00` and a failed link `16_8FFFFFC0`
-  ([../c/compiling-and-linking.md](../c/compiling-and-linking.md) shows the
+  ([../languages/c/compiling-and-linking.md](../languages/c/compiling-and-linking.md) shows the
   compiler's error format).
 - **ESCAPE ends a running program** (`console escape`). Panos says `Fatal event:
   Escape` and returns to its prompt, without tidying up: a text window or keyboard
@@ -166,7 +166,7 @@ This is how most of these notes were found: write a small probe, compile and run
 and compare its output with the same program built on a modern machine. On a DFS
 floppy, `#include "x.h"` is looked for in the current directory, so for a probe
 with a header `set dir dfs::0` first
-([../c/compiling-and-linking.md](../c/compiling-and-linking.md)).
+([../languages/c/compiling-and-linking.md](../languages/c/compiling-and-linking.md)).
 
 ## Pictures of the screen
 

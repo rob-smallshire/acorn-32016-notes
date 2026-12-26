@@ -1,5 +1,25 @@
 # Changes
 
+## 2026-12-26, a new layout
+
+The notes are rearranged by what each part is about:
+
+- `hardware/`: [hardware/second-processor.md](hardware/second-processor.md) and
+  [hardware/workstation-board.md](hardware/workstation-board.md), renamed, and a new
+  [hardware/host.md](hardware/host.md), gathering what the notes know of the host
+  BBC Micro.
+- `pandora/`: a new [pandora/pandora.md](pandora/pandora.md), gathering what the
+  notes know of the 32016's ROM, ready for its faults.
+- `panos/`: as before, without the filing systems; dates have a page of their own,
+  [panos/dates.md](panos/dates.md).
+- `languages/`: `c/`, `pascal/` and `modula-2/` moved in.
+- `filing-systems/`: `panos/files.md` divided into
+  [filing-systems/names.md](filing-systems/names.md) and
+  [filing-systems/dfs.md](filing-systems/dfs.md), and the ADFS pages moved in.
+
+Each old path keeps a short page pointing to the new one, so links from elsewhere
+still work.
+
 ## 2026-12-26, the TV field pulse
 
 From drdpj, issue 34:
@@ -116,7 +136,7 @@ From drdpj's issues 8 to 22, most found by decompiling Panos 1.40:
 - A new page, [panos/file-faults.md](panos/file-faults.md): `Wild.Replace`
   overwriting memory, the `File` module's directory reading, `SBlockRead` copying
   without end and other faults of streams on files, and the device `store:`.
-- [panos/files.md](panos/files.md#dates): why Panos takes no year after 1999, a
+- [panos/files.md](panos/dates.md): why Panos takes no year after 1999, a
   Master starting it in 1926, and Econet dates stopping in 1996.
 - [panos/commands.md](panos/commands.md): faults in the command interpreter.
 - A first page on Modula-2, [modula-2/faults.md](modula-2/faults.md): `m2l` crashing

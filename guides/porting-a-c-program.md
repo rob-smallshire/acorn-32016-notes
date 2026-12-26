@@ -8,7 +8,7 @@ and no real BBC Micro. Read with it:
 
 - [driving-panos-with-beebium.md](driving-panos-with-beebium.md): the emulator,
   its console, and building on it from a script;
-- [../c/compiler-faults.md](../c/compiler-faults.md) and the other notes on C;
+- [../languages/c/compiler-faults.md](../languages/c/compiler-faults.md) and the other notes on C;
 - [discs-and-archives.md](discs-and-archives.md): DFS floppies and the Econet archive.
 
 Paths below such as `tools/check-host.sh` are in the Cambridge Chess repository.
@@ -84,8 +84,8 @@ macosx --show-sdk-path)"`.
 
 ## Step 2: take the C back to 1985
 
-Go through [../c/compiler-faults.md](../c/compiler-faults.md) and
-[../c/language-and-library.md](../c/language-and-library.md) against the program.
+Go through [../languages/c/compiler-faults.md](../languages/c/compiler-faults.md) and
+[../languages/c/language-and-library.md](../languages/c/language-and-library.md) against the program.
 The usual changes:
 
 - **No ANSI**: no prototypes, no `enum`, no `void *`, no `const`. K&R definitions.
@@ -101,10 +101,10 @@ The usual changes:
   `signal`, no `string.h` or `stdlib.h`. Write the few needed (chess's `clear64`),
   and declare `char *malloc();` and the like.
 - **The linker ignores case and Panos has many names**
-  ([../c/compiling-and-linking.md](../c/compiling-and-linking.md)). Rename the
+  ([../languages/c/compiling-and-linking.md](../languages/c/compiling-and-linking.md)). Rename the
   program's.
 - **File names** are `name-type`, and on a DFS floppy `name` has at most seven
-  characters ([../panos/files.md](../panos/files.md)). Rename modules to fit, and
+  characters ([../filing-systems/dfs.md](../filing-systems/dfs.md)). Rename modules to fit, and
   choose data names that work everywhere: chess's book is `chess-dat`. To find a
   data file beside the program, use `argv[0]`.
 

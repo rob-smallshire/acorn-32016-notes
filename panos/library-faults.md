@@ -167,7 +167,7 @@ whole name.
 ## Time and date: no year after 1999
 
 Panos 1.40 accepts only the years 1910 to 1999, and Econet dates stop in 1996: see
-[files.md](files.md#dates), which has the details.
+[dates.md](dates.md), which has the details.
 ([issue 10](https://github.com/rob-smallshire/acorn-32016-notes/issues/10))
 
 A day of 0 is accepted in a date (`00C75`). ([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))

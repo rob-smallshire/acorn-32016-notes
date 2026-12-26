@@ -26,7 +26,7 @@ same way.
 
 This is what lets a function such as `printf` take a varying number of arguments.
 It is presumably also why Panos's own procedures must be declared `asm` in C
-([../panos/calling-panos-from-c.md](../panos/calling-panos-from-c.md)): they follow
+([../../panos/calling-panos-from-c.md](../../panos/calling-panos-from-c.md)): they follow
 the standard and end in `RXP N`. That reason is inferred from the code, and not
 stated in a manual that we have found.
 

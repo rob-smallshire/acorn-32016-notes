@@ -67,7 +67,7 @@ Simplest is to build in the directory that holds the source.
   link table entries in module globals". A table of pointers to other modules'
   functions needs one function in its module, which can do nothing. (CambZ.)
 - On a DFS floppy a module's name has at most seven characters
-  ([../panos/files.md](../panos/files.md)).
+  ([../../filing-systems/dfs.md](../../filing-systems/dfs.md)).
 
 ## Names
 

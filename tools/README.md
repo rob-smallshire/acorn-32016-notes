@@ -30,7 +30,7 @@ python3 tools/fix-acorn-c.py src/*.c                  # make them
   the places it could not edit, for a person to look at. Run it until it finds
   nothing.
 
-The faults themselves are in [../c/compiler-faults.md](../c/compiler-faults.md).
+The faults themselves are in [../languages/c/compiler-faults.md](../languages/c/compiler-faults.md).
 Run on Cambridge Chess before its fix, `fix-acorn-c.py --dry-run` found exactly the
 two faulty comparisons.
 
@@ -86,7 +86,7 @@ give its address as `BEEBIUM_TARGET`, so that no serial copy slows it
 ## ADFS over the Tube
 
 **`adfs-tube.py`** (ns32k-probe) runs the experiments of
-[../panos/adfs-findings.md](../panos/adfs-findings.md) on Beebium: it starts a machine with a given host and ADFS, a
+[../filing-systems/adfs-findings.md](../filing-systems/adfs-findings.md) on Beebium: it starts a machine with a given host and ADFS, a
 new SCSI disc or ADFS floppy and the 32016, then either saves and loads a file at Pandora's prompt and counts the wrong
 bytes, or runs ns32k-probe's ADFSTST and prints its log. If a save hangs it prints both processors' registers.
 

@@ -1,10 +1,11 @@
 # Notes on the Acorn 32016 Second Processor
 
 Notes on the software of Acorn's 32016 Second Processor for the BBC Micro: the
-Panos operating system, the Acorn C compiler, the Modula-2 and Pascal compilers,
-and in time the other programs. They record the faults, shortcomings and quirks
-found while porting programs to Panos, each with a way round it, and the methods
-and tools that made the ports, so that the next porter need not find them again.
+Pandora ROM, the Panos operating system, the Acorn C compiler, the Modula-2 and
+Pascal compilers, and in time the other programs. They record the faults,
+shortcomings and quirks found while porting programs to Panos, each with a way
+round it, and the methods and tools that made the ports, so that the next porter
+need not find them again.
 
 ## What was measured, and on what
 
@@ -39,89 +40,105 @@ In the order a port is likely to meet them:
 
 1. **An `unsigned short` of `0x8000` or more is taken as negative** when passed as an
    argument, switched on, compared in a condition or returned as an `int`. Wrong
-   answers, no warning. [c/compiler-faults.md](c/compiler-faults.md)
+   answers, no warning. [languages/c/compiler-faults.md](languages/c/compiler-faults.md)
 2. **A narrowing cast does nothing**: `(unsigned char)256` is 256.
-   [c/compiler-faults.md](c/compiler-faults.md)
+   [languages/c/compiler-faults.md](languages/c/compiler-faults.md)
 3. **The compiler hangs on a cast in an array dimension or a case label**, and its
    second pass fails on a handful of ordinary constructs.
-   [c/compiler-faults.md](c/compiler-faults.md)
+   [languages/c/compiler-faults.md](languages/c/compiler-faults.md)
 4. **The linker ignores case**, and Panos's library has many names: `expand`, `stop`
-   and `name` clash with Panos's own. [c/compiling-and-linking.md](c/compiling-and-linking.md)
+   and `name` clash with Panos's own. [languages/c/compiling-and-linking.md](languages/c/compiling-and-linking.md)
 5. **Large source files exhaust the compiler's memory**: keep modules to about 20 KB.
-   [c/compiler-faults.md](c/compiler-faults.md)
+   [languages/c/compiler-faults.md](languages/c/compiler-faults.md)
 6. **Run from a command file, `fopen` of a disc file fails** or Panos panics. With
    a `.key` line, the C library writes a zero into Panos's code before `main`.
    [panos/commands.md](panos/commands.md)
 7. **Floppies are DFS**: seven-character names, one letter for each file type, 31
-   files. [panos/files.md](panos/files.md)
+   files. [filing-systems/dfs.md](filing-systems/dfs.md)
 8. **Every byte of file and screen I/O crosses the Tube**, and Acorn's stdio reads a
    file a byte at a time. [panos/speed.md](panos/speed.md)
 9. **An ordinary ADFS loses the end of a file** loaded into the 6 MHz 32016, and can hang saving
-   to a hard disc: use ADFS 1.40. [panos/adfs.md](panos/adfs.md)
+   to a hard disc: use ADFS 1.40. [filing-systems/adfs.md](filing-systems/adfs.md)
 10. **Panos 1.40 accepts no year after 1999**, and a Master starts it in 1926: set
-    the date to the 1980s or 1990s before making files. [panos/files.md](panos/files.md#dates)
+    the date to the 1980s or 1990s before making files. [panos/dates.md](panos/dates.md)
 11. **A global array of records can get too little room**, and storing in its last
     elements changes the next variable, when the record's size isn't a multiple of 4.
-    [c/compiler-faults.md](c/compiler-faults.md#a-global-array-of-records-can-get-too-little-room)
+    [languages/c/compiler-faults.md](languages/c/compiler-faults.md#a-global-array-of-records-can-get-too-little-room)
 12. **`free(NULL)` damages the heap**, and the next `malloc` hangs; so does
-    `realloc(NULL, n)`. [c/language-and-library.md](c/language-and-library.md#malloc-free-and-realloc)
+    `realloc(NULL, n)`. [languages/c/language-and-library.md](languages/c/language-and-library.md#malloc-free-and-realloc)
 
 ## Contents
 
-### Acorn C
+### Hardware
 
-- [c/compiler-faults.md](c/compiler-faults.md): faults of cc 1.6 that give wrong
-  code, and constructs that stop it, with the rewrites that avoid them.
-- [c/language-and-library.md](c/language-and-library.md): the dialect and the
-  library as they are, quirks included.
-- [c/calling-convention.md](c/calling-convention.md): how cc 1.6 passes arguments
-  and results, for mixing C with other code: the caller removes the arguments,
-  unlike in Acorn's standard (panos-pcc).
-- [c/compiling-and-linking.md](c/compiling-and-linking.md): `cc` and `link`, name
-  clashes, modules, where headers are looked for.
-- [c/manual-errata.md](c/manual-errata.md): where the *32000 C Reference Manual*
-  and the compiler disagree.
+- [hardware/second-processor.md](hardware/second-processor.md): the 6 MHz 32016
+  Second Processor, the "cheese wedge", and how much memory it can have, 640 KB
+  included.
+- [hardware/workstation-board.md](hardware/workstation-board.md): how the Cambridge
+  Workstation's 4 MB 32016 board differs from the 1 MB Second Processor (*Manual*).
+- [hardware/acw/](hardware/acw/): the Workstation's circuit diagrams, from its
+  service manual. **Acorn's copyright, not covered by this repository's licences.**
+- [hardware/host.md](hardware/host.md): the host BBC Micro's side: the Tube, the
+  host's ROMs, and the Master.
+
+### Pandora
+
+- [pandora/pandora.md](pandora/pandora.md): the 32016's own ROM, version 2.00: its
+  banner, where it is, its Tube transfers, and its faults.
 
 ### Panos
 
 - [panos/commands.md](panos/commands.md): the commands a build needs, command
   files, result codes, and what goes wrong in a command file.
-- [panos/files.md](panos/files.md): file names on DFS, ADFS and Econet, DFS
-  floppies, dates, and how Panos reaches a filing system.
 - [panos/calling-panos-from-c.md](panos/calling-panos-from-c.md): Panos's own
   procedures from C: the clock, OSBYTE, loading and saving whole files.
 - [panos/library-faults.md](panos/library-faults.md): faults in Panos's own
   procedures: the heap, global strings, error messages, streams, printers, events,
   running and loading programs, reading arguments (drdpj).
 - [panos/file-faults.md](panos/file-faults.md): faults in Panos's wildcards,
-  directories, streams on files and `store:` (drdpj).
+  directories, file names, streams on files and `store:` (drdpj).
+- [panos/dates.md](panos/dates.md): no year after 1999, 1926 on a Master, and
+  Econet dates that stop in 1996.
 - [panos/keyboard.md](panos/keyboard.md): single keys, cursor and function keys,
   ESCAPE.
 - [panos/screen.md](panos/screen.md): VDU codes from C, MODE 0, drawing with
   redefined characters.
 - [panos/speed.md](panos/speed.md): what the Tube costs, and how to time a program.
-- [panos/adfs.md](panos/adfs.md): why ADFS 1.40, what other versions lose, and how to
-  run 1.40 on a Master.
-- [panos/adfs-findings.md](panos/adfs-findings.md): the experiments behind it, in full.
 
-### Modula-2
+### Languages on Panos
 
-- [modula-2/faults.md](modula-2/faults.md): faults in the compiler `m2c`, which can
-  stop on a correct module, and the linker `m2l` (drdpj).
+Acorn C:
 
-### Pascal
+- [languages/c/compiler-faults.md](languages/c/compiler-faults.md): faults of cc 1.6
+  that give wrong code, and constructs that stop it, with the rewrites that avoid
+  them.
+- [languages/c/language-and-library.md](languages/c/language-and-library.md): the
+  dialect and the library as they are, quirks included.
+- [languages/c/calling-convention.md](languages/c/calling-convention.md): how cc 1.6
+  passes arguments and results, for mixing C with other code: the caller removes the
+  arguments, unlike in Acorn's standard (panos-pcc).
+- [languages/c/compiling-and-linking.md](languages/c/compiling-and-linking.md): `cc`
+  and `link`, name clashes, modules, where headers are looked for.
+- [languages/c/manual-errata.md](languages/c/manual-errata.md): where the *32000 C
+  Reference Manual* and the compiler disagree.
 
-- [pascal/faults.md](pascal/faults.md): faults in Acorn's Pascal compiler, 3.5
-  (drdpj).
+Modula-2 and Pascal:
 
-### Hardware
+- [languages/modula-2/faults.md](languages/modula-2/faults.md): faults in the
+  compiler `m2c`, which can stop on a correct module, and the linker `m2l` (drdpj).
+- [languages/pascal/faults.md](languages/pascal/faults.md): faults in Acorn's Pascal
+  compiler, 3.5 (drdpj).
 
-- [hardware/32016-second-processor.md](hardware/32016-second-processor.md): the
-  32016 Second Processor itself, and how much memory it can have, 640 KB included.
-- [hardware/acw-32016-board.md](hardware/acw-32016-board.md): how the Cambridge
-  Workstation's 4 MB 32016 board differs from the 1 MB Second Processor (*Manual*).
-- [hardware/acw/](hardware/acw/): the Workstation's circuit diagrams, from its
-  service manual. **Acorn's copyright, not covered by this repository's licences.**
+### Filing systems
+
+- [filing-systems/names.md](filing-systems/names.md): file names on DFS, ADFS and
+  Econet, the DFS letter for each type, and how Panos reaches a filing system.
+- [filing-systems/dfs.md](filing-systems/dfs.md): DFS floppies: seven-character
+  names, 31 files a side, and not compiling on one.
+- [filing-systems/adfs.md](filing-systems/adfs.md): why ADFS 1.40, what other
+  versions lose, and how to run 1.40 on a Master.
+- [filing-systems/adfs-findings.md](filing-systems/adfs-findings.md): the
+  experiments behind it, in full.
 
 ### Guides
 

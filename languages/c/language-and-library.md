@@ -3,7 +3,7 @@
 What cc 1.6 and its library do where a program written for another C might
 expect otherwise. The outright faults are in [compiler-faults.md](compiler-faults.md),
 and Panos's own procedures, which a C program can call, are in
-[../panos/calling-panos-from-c.md](../panos/calling-panos-from-c.md).
+[../../panos/calling-panos-from-c.md](../../panos/calling-panos-from-c.md).
 
 ## The language
 
@@ -56,19 +56,19 @@ and Panos's own procedures, which a C program can call, are in
   directory, `dfs::0.chess` from a floppy. So a program can find a data file
   beside itself.
 - **`getchar()` waits for a whole line**, which Panos echoes and lets the user
-  edit, COPY included. Single keys are in [../panos/keyboard.md](../panos/keyboard.md).
+  edit, COPY included. Single keys are in [../../panos/keyboard.md](../../panos/keyboard.md).
   Run from a command file, a program's standard input is the command file
-  ([../panos/commands.md](../panos/commands.md)).
+  ([../../panos/commands.md](../../panos/commands.md)).
 - **Standard output shows control characters** instead of sending them:
   `putchar(22)` prints `[16]`. To send VDU codes, write to the device `rawvdu:`
-  ([../panos/screen.md](../panos/screen.md)).
+  ([../../panos/screen.md](../../panos/screen.md)).
 - **stdio is slow for files.** `fread` and `getc` take about 0.9 ms a byte
   however the read is split up, where Panos's `LoadFile` takes a fifth of that
-  ([../panos/speed.md](../panos/speed.md)).
+  ([../../panos/speed.md](../../panos/speed.md)).
 - **`fopen` of a disc file fails in a program run from a command file**, and
   with a `.key` line in the command file the library's start-up code writes a zero
   into Panos's own code
-  ([../panos/commands.md](../panos/commands.md#with-key-the-c-library-writes-a-zero-into-panos-before-main)).
+  ([../../panos/commands.md](../../panos/commands.md#with-key-the-c-library-writes-a-zero-into-panos-before-main)).
 
 ## `malloc`, `free` and `realloc`
 
@@ -119,9 +119,9 @@ gives anything back to Panos. After calling `malloc` until it returned `NULL`, f
 with large blocks and then with small ones, a program could not allocate 16 KB from
 Panos, even after freeing all its small blocks. Panos then has nothing for itself:
 opening a file in `store:`, for one, takes 16 KB
-([../panos/file-faults.md](../panos/file-faults.md#the-device-store)), and with its
+([../../panos/file-faults.md](../../panos/file-faults.md#the-device-store)), and with its
 heap full Panos can write over memory
-([../panos/library-faults.md](../panos/library-faults.md#with-the-heap-full-strings-are-written-over-the-start-of-memory)),
+([../../panos/library-faults.md](../../panos/library-faults.md#with-the-heap-full-strings-are-written-over-the-start-of-memory)),
 though that hasn't been seen to follow from `malloc`.
 
 **Way round:** a module of the program's own named `C_MORECORE` takes the place of

@@ -10,7 +10,7 @@ They are the circuit diagrams, component layout and bill of materials of the "La
 32016 Second Processor", the 4 MB processor board of the Acorn Cambridge Workstation
 (ACW 443), and the diagram of its I/O processor. They come from the *ACW 443 Service
 Manual*, Acorn part 0420,001, Issue 1, January 1987. Beebium's developers extracted
-and rejoined them. [../acw-32016-board.md](../acw-32016-board.md) compares the board
+and rejoined them. [../workstation-board.md](../workstation-board.md) compares the board
 with the 1 MB 32016 Second Processor.
 
 ## The sheets

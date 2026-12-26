@@ -3,7 +3,7 @@
 From the CambZ project. See tools/README.md for what it expects of the source.
 
 cc 1.6 widens an unsigned short with its sign (MOVXWD) in several places where
-it should not, and does nothing for a cast of one to short (see c/compiler-faults.md):
+it should not, and does nothing for a cast of one to short (see languages/c/compiler-faults.md):
 
   if ( g == 0xFFFF )          false for g = 0xFFFF: g is taken as -1
   if ( g < m )                true for g = 0xFFFF, m = 1

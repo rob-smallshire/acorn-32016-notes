@@ -60,7 +60,7 @@ Beebium. Nothing has yet been tried on a Workstation.
   software that does would notice.
 - **ADFS 1.30, which the Workstation shipped with, was lossless on this board in
   emulation**, at 8 and at 10 MHz, though it loses data on the 6 MHz Second Processor
-  ([../panos/adfs.md](../panos/adfs.md#on-the-workstations-8-and-10-mhz-board-130-is-lossless-in-emulation)).
+  ([../filing-systems/adfs.md](../filing-systems/adfs.md#on-the-workstations-8-and-10-mhz-board-130-is-lossless-in-emulation)).
 - **Pandora's banner** gives the size it found: the manual shows
   `PANDORA 32000 2.00           4096 KB`.
 

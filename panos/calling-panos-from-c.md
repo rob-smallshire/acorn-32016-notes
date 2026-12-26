@@ -11,7 +11,7 @@ streams: see [library-faults.md](library-faults.md) before relying on them.
 ## Declaring them
 
 Declare each one `asm`, presumably because they remove their own arguments and C's
-functions don't ([../c/calling-convention.md](../c/calling-convention.md)). Nothing
+functions don't ([../languages/c/calling-convention.md](../languages/c/calling-convention.md)). Nothing
 more is needed in the `link` command than the usual `c,pas`:
 
 ```c
@@ -29,7 +29,7 @@ r = LoadFile(name, strlen(name), size, buffer);
 
 Beware the linker's names: it ignores case, so a function of the program's named
 `osbyte` or `stop` clashes with Panos's `OSByte` or `Stop`
-([../c/compiling-and-linking.md](../c/compiling-and-linking.md)).
+([../languages/c/compiling-and-linking.md](../languages/c/compiling-and-linking.md)).
 
 ## The clock: `BinaryTime`
 

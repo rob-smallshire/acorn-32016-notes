@@ -22,8 +22,8 @@ bytes wrong, a different number on each load. A file whose length is a whole num
 incomplete.
 
 Pandora's `*LOAD` and `*SAVE` move a whole file at once like this, and so does Panos's `LoadFile`, with one
-OSFILE ([speed.md](speed.md)). `SaveFile` probably does too, but that hasn't been traced
-([calling-panos-from-c.md](calling-panos-from-c.md)). Reading and writing a byte at a time with
+OSFILE ([../panos/speed.md](../panos/speed.md)). `SaveFile` probably does too, but that hasn't been traced
+([../panos/calling-panos-from-c.md](../panos/calling-panos-from-c.md)). Reading and writing a byte at a time with
 OSBGET and OSBPUT went right every time: each byte crosses the Tube in a call of its own, and ADFS's buffer stays in
 the BBC.
 
@@ -49,7 +49,7 @@ MOS 3.50. All three gave the same results.
 
 **Use ADFS 1.40**, which Acorn made for the 32016. Its Tube loops are slower, and in Beebium nothing was lost
 with it. It has **no floppy driver**: for floppies under Panos, use DFS, as Panos's own discs do (see
-[files.md](files.md)).
+[dfs.md](dfs.md)).
 
 The surviving ROM is the BBC B and B+ version. Beebium's preset `model-b-plus-32016-copro` has it already.
 **On a Master**, it worked in Beebium in place of the Master's own ADFS, with MOS 3.20 and 3.50. With the ROM
@@ -71,7 +71,7 @@ fault found: ns32k-probe's programs and their results.
 
 ## On the Workstation's 8 and 10 MHz board, 1.30 is lossless in emulation
 
-The Cambridge Workstation's 4 MB 32016 board ([../hardware/acw-32016-board.md](../hardware/acw-32016-board.md))
+The Cambridge Workstation's 4 MB 32016 board ([../hardware/workstation-board.md](../hardware/workstation-board.md))
 runs at 8 or 10 MHz, and the Workstation shipped with ADFS 1.30, according to the
 parts list in its service manual. In Beebium, 1.30 on that board is lossless at both
 clocks, with one wait state at 10 MHz and none at 8, as the board's link rule has
