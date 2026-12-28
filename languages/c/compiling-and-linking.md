@@ -31,8 +31,71 @@ both.
   ```
 
 - `-nodiags` made Cambridge Chess 2 KB smaller and no faster.
-- The options `-aof`, `-error` and `-help` do not do what the manual says
-  ([manual-errata.md](manual-errata.md)).
+- `cc`'s options `-aof`, `-error` and `-help` do not do what the manual says
+  ([manual-errata.md](manual-errata.md)). `link`'s are below.
+
+## The linker's options
+
+The linker on the Panos 1.40 disc calls itself "Acorn 32000 Linker V1.12/02".
+`link -help` prints its options:
+
+```
+  -HELP                          : print this text
+  -IDentify                      : show Linker version information
+  -Via        paramfile  (-lnk)  : file of object file names
+  [-Object]   file-list  (-aof)  : file(s) to be linked normally
+  -Force      file-list  (-aof)  : file(s) to be force-loaded
+  [-Library]  file-list  (-lib)  : library file(s)
+  -[SHORT]Map [filename  (-map)] : produce [symbols only] link map
+  -Biglink                       : maximise linker workspace
+  -Absolute                      : select absolute image mode
+  -BASE       address            : set absolute image base (default 16_200)
+  -Image      filename   (-rif)  : specify name of image explicitly
+  -ERRor      errorstream        : redirect error messages
+  -[NO]LIBList                   : scan Link$Lib_list for libraries
+  -[NO]TRANslib                  : translate library names if needed
+```
+
+Of these, `-biglink` and `-map` have been tried; the others haven't.
+
+**A large program needs `-biglink`.** MicroPython's core, one object and a library of
+137 objects (303,383 bytes), failed to link without it:
+
+```
+link micropy mpy,PanosLib:pcc,c,pas
+** Linker fails: insufficient memory available (use of -BIGLINK option may help)
+```
+
+`cli$resultcode` was then `16_8FFFFFC0`. With `-biglink` the same files linked. The
+limit is near that size: an earlier build, with 308,311 bytes of library, linked
+without it, and so did a smaller configuration of about 268 KB.
+
+**`-map` writes a link map**, `micropy-map` beside `micropy-rif`, 2,460 lines for that
+program. It has the areas, each module with the program that made it, its MOD number,
+its link, program and static bases and its areas, and then a line for each symbol:
+
+```
+"mp_execute_bytecode"   code  pure           00031CC0  "vm"
+```
+
+The offsets are within the image's sections, so finding a function in memory also
+needs the address where Panos loaded the image.
+
+**Two modules with the same name in one library stop the link:**
+
+```
+* Fatal error: file "mpy-lib" contains duplicated module "modos"
++++ Error -64
+```
+
+Two of MicroPython's sources had the same leaf name in different directories
+(`extmod/modos.c` and the port's own `modos.c`), and so gave the same module name.
+**Way round:** give every source file a leaf name of its own. Renaming one of them
+fixed it.
+
+Measured on Panos 1.40 in Beebium 0.30.0, with objects from PCC; not on a real
+machine. (panos-pcc.)
+([issue 37](https://github.com/rob-smallshire/acorn-32016-notes/issues/37))
 
 ## Where to compile
 

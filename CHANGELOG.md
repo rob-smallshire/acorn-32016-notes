@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-28, the linker's options
+
+From the panos-pcc-ns32k project, issue 37:
+
+- [languages/c/compiling-and-linking.md](languages/c/compiling-and-linking.md): the
+  options of `link` 1.12; a large program needs `-biglink`; `-map` writes a link
+  map; and two modules of the same name in one library stop the link (panos-pcc).
+
 ## 2026-12-28, the maths functions
 
 From the panos-pcc-ns32k project, issue 36:
