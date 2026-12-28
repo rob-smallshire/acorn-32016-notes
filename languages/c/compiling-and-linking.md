@@ -156,6 +156,26 @@ so far:
 Rename the program's. CambZ does it with `#define stop cz_stop` and the like in
 its shared header, which leaves the source as it was.
 
+### A name defined twice goes unreported if only its two modules use it
+
+The linker reports a name "multiply defined" only if a **third** module uses it. If
+two modules of a program both define a procedure `twice`, and only they call it, the
+program links without a message, and `CLI$ResultCode` is 0. Each module's calls go to
+its own `twice`: module 1's link table has the descriptor of module 1's procedure.
+The map's list of symbols has `twice` once, as module `"b"`'s, though `"a"` has
+another that is in use.
+
+Likewise, a C program with its own `puts`, which also needs the library's module with
+`puts` for `printf`, links without a message as long as only the module with the new
+`puts` calls it. As soon as another module of the program does, it is refused.
+
+So two C functions given the same name by mistake can go unnoticed, and a link map
+isn't proof that a name is defined only once. Measured with `link` 1.12 on Panos 1.40
+in Beebium. (panos-pcc.)
+
+**Way round:** none has been tried.
+([issue 42](https://github.com/rob-smallshire/acorn-32016-notes/issues/42))
+
 ### An object that says case matters can hide a Panos name
 
 The header of an object has a flag saying that case matters in its names: bit 1 of

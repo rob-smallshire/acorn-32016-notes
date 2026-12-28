@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-28, names defined twice
+
+From the panos-pcc-ns32k project, issue 42:
+
+- [languages/c/compiling-and-linking.md](languages/c/compiling-and-linking.md): a
+  name defined in two modules is reported only if a third uses it, and the link map
+  then names just one (panos-pcc).
+
 ## 2026-12-28, a failed write to `store:`
 
 From drdpj, issue 41:
