@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-28, printing numbers, and `rand`
+
+From the panos-pcc-ns32k project, issue 35:
+
+- [languages/c/language-and-library.md](languages/c/language-and-library.md):
+  `printf`, `ecvt` and `gcvt` are wrong after about 15 digits, stop the program for
+  the largest double, write exponents of three digits wrongly, and make 1e300 ten
+  times too large with `%.16e`; and `rand` gives only 14 bits (panos-pcc).
+
 ## 2026-12-28, the format of a program image
 
 From the panos-pcc-ns32k project:

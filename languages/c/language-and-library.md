@@ -49,7 +49,10 @@ and Panos's own procedures, which a C program can call, are in
   was shipped: include them as `<asser.h>` and `<setjm.h>`. There is no
   `errno-h`.
 - `tan` and `pow` are there, though the manual does not list them.
-- `rand()` gave only values below 32768 in a few calls.
+- **`rand()` gives only 14 bits**: in 20,000 calls, 0 to 16383. ANSI C later
+  promised at least 32767, and a ported program may count on 15 bits. The first
+  results are 4209, 9631, 2528, 12570, and `srand(1)` starts the same sequence again
+  (panos-pcc, [issue 35](https://github.com/rob-smallshire/acorn-32016-notes/issues/35)).
 - **`printf`'s `%lX` is wrong**: it prints the number in decimal followed by a
   letter X, so `%06lX` of `0xC5F` gives `003167X`. `%lx` is right, but prints
   capitals (`C5F`), as does `%x`. `%ld` and `%04X` are right. (CambZ.)
@@ -74,6 +77,40 @@ and Panos's own procedures, which a C program can call, are in
   with a `.key` line in the command file the library's start-up code writes a zero
   into Panos's own code
   ([../../panos/commands.md](../../panos/commands.md#with-key-the-c-library-writes-a-zero-into-panos-before-main)).
+
+## Printing numbers with many digits
+
+**`printf`, `ecvt` and `gcvt` are wrong after about 15 digits**, and stop the program
+for the largest numbers. Built with cc 1.6 and `link NAME c,pas`, with each number set
+by its bits so that the compiler's reading of constants plays no part:
+
+| Number | `%.17g` | `%.16e` | Right, as `%.17g` |
+|---|---|---|---|
+| 1e300 | `0.9999999999999998e+N0` | `0.9999999999999998e+301` | 1.0000000000000001e+300 |
+| -1e-300 | `-9.9999999999999786e-N1` | `-9.9999999999999786e-301` | -1e-300 |
+| 123456789.125 | `123456789.12499999` | `1.2345678912499999e+08` | 123456789.125 |
+| 1048576 | `1048575.9999999999` | `1.0485759999999999e+06` | 1048576 |
+| 0.1 | `.1` | `1.0000000000000000e-01` | 0.10000000000000001 |
+
+The last three are exact in binary. `ecvt` and `gcvt`, called for 17 digits, gave the
+same wrong digits. It matters to a program that writes a number with 17 digits so as
+to read back the same value. Three more faults show:
+
+- **The largest double, 1.7976931348623157e+308, stops the program** with
+  "Real overflow", for each of `%g`, `%e` and `%.17g`.
+- **`%g` and `gcvt` write an exponent of three digits wrongly**: `e+N0` for 300,
+  `e-N1` for -301. `N` is the character 30 after `0`, so the tens seem to be written
+  as one digit. Only these two exponents were seen, but every one from 100 up would
+  be affected.
+- **`%.16e` of 1e300 is ten times too large.** `ecvt` gives the digits
+  `09999999999999998`, with a zero first, and puts the point at 301.
+
+`%.15g` gave the right digits for 123456789.125 and 1048576, but not for -1e-300.
+Measured on Panos 1.40 in Beebium 0.30.0. (panos-pcc.)
+
+**Way round:** none has been tried with Acorn's library. PCC's library has its own
+conversion, so PCC's programs don't have these faults.
+([issue 35](https://github.com/rob-smallshire/acorn-32016-notes/issues/35))
 
 ## `malloc`, `free` and `realloc`
 
