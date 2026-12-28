@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-28, a name of 16 letters in `store:`
+
+From drdpj, issue 39:
+
+- [panos/file-faults.md](panos/file-faults.md): a file in `store:` renamed to 16
+  characters is lost when it is opened for output (drdpj).
+
 ## 2026-12-28, `rawkb:` and RETURN
 
 From the panos-pcc-ns32k project, issue 38:

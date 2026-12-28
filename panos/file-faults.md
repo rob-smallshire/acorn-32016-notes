@@ -221,6 +221,25 @@ Three more, of which the first two were **tried on Panos 1.40 in Beebium**:
 
 ([issue 27](https://github.com/rob-smallshire/acorn-32016-notes/issues/27))
 
+**A file renamed to 16 characters is lost when it is opened for output.** A new file
+in `store:` can have a name of at most 15 characters, but renaming (`158A4`) lets 16
+through, as that is the size of the field. `FindOutput` deletes the old file first
+(in `Open`, `1564A`), and only then makes the new one, which `Create` (`151F9`)
+refuses. Tried from C on Panos 1.40 in Beebium 0.30.0:
+
+| Call | Result |
+|---|---|
+| make `store:short`, 5 bytes | |
+| `RenameFile` to `store:abcdefghijklmnop` | 0 |
+| `FindInput`, `BytesOutstanding` | 0, and 5 bytes |
+| `FindOutput("store:abcdefghijklmnop")` | `80F0FE13`, `BadFileName` |
+| `FindInput` | `80F0FE03`: the file isn't found |
+
+Not tried on 1.42 or on a real machine.
+
+**Way round:** use names of 15 characters at most in `store:`.
+([issue 39](https://github.com/rob-smallshire/acorn-32016-notes/issues/39))
+
 Not a fault, but worth knowing when memory is short: **opening a file in `store:`
 takes 16 KB** of Panos's heap. With 19,712 bytes left, `FindOutput("store:abc")`
 left 3,328: 16,384 bytes exactly, the size of the largest piece a file being written
