@@ -240,6 +240,26 @@ Not tried on 1.42 or on a real machine.
 **Way round:** use names of 15 characters at most in `store:`.
 ([issue 39](https://github.com/rob-smallshire/acorn-32016-notes/issues/39))
 
+**A write that fails with memory nearly full makes Panos stop when the file is
+deleted**: "Panic: Store.SystemDeallocate fails". If something else has that store by
+then, it may be damaged instead. A file grows by an extent, of 16 bytes and the data.
+`NewExtent` (`1515C`) asks for 16,400 bytes, or as many as the largest free block
+has. If that is 16 or fewer, there is no room for data, so it gives the block back and
+returns the error `0f06`, but leaves the block's address in the file's list.
+`FreeExtents` (`151DA`) then follows it. Tried from C on Panos 1.40 in Beebium 0.30.0:
+
+1. `FindOutput("store:short")`, which gives the file its first extent.
+2. Take all of the heap, then free a few blocks of 12 bytes that aren't side by side.
+3. `SBlockWrite` of 20,000 bytes: `80F0FE06`. `CloseStream` gives 0.
+4. Free the heap.
+5. `DeleteFile("store:short")`: Panos stops with the message above.
+
+Not tried on 1.42 or on a real machine.
+
+**Way round:** after an error in writing to `store:` when memory was short, don't
+delete the file or write to it again.
+([issue 41](https://github.com/rob-smallshire/acorn-32016-notes/issues/41))
+
 Not a fault, but worth knowing when memory is short: **opening a file in `store:`
 takes 16 KB** of Panos's heap. With 19,712 bytes left, `FindOutput("store:abc")`
 left 3,328: 16,384 bytes exactly, the size of the largest piece a file being written

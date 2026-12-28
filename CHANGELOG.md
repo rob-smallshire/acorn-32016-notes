@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-28, a failed write to `store:`
+
+From drdpj, issue 41:
+
+- [panos/file-faults.md](panos/file-faults.md): a write to `store:` that fails with
+  memory nearly full leaves the file pointing at freed store, and Panos stops when
+  the file is deleted (drdpj).
+
 ## 2026-12-28, a name of 16 letters in `store:`
 
 From drdpj, issue 39:
