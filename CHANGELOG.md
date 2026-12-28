@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-12-28, code in the host
+
+From the panos-micropython project, issue 40:
+
+- [panos/host-code.md](panos/host-code.md): a new page: the host's memory through
+  OSWORD 5 and 6; running 6502 code through USERV with OSWORD `&E0`; the Tube's
+  convention for a block's lengths, stale bytes and a hang over 128 bytes; how fast
+  each is; and what Panos leaves free in a B+ (panos-micropython).
+- [hardware/host.md](hardware/host.md): a pointer to it.
+
 ## 2026-12-28, names defined twice
 
 From the panos-pcc-ns32k project, issue 42:

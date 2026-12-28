@@ -48,6 +48,9 @@ it links to.
   ([../panos/screen.md](../panos/screen.md)).
 - Panos's `OSByte` procedure, from C
   ([../panos/calling-panos-from-c.md](../panos/calling-panos-from-c.md)).
+- The host's memory, and 6502 code of a program's own run through USERV with
+  OSWORD `&E0`, with the Tube's limit of 128 bytes a block and what Panos leaves
+  free in the host ([../panos/host-code.md](../panos/host-code.md)).
 
 ## Emulated
 

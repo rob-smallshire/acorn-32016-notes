@@ -113,6 +113,8 @@ in 13, and is getting its own maths functions for 12.
 - [panos/screen.md](panos/screen.md): VDU codes from C, MODE 0, drawing with
   redefined characters.
 - [panos/speed.md](panos/speed.md): what the Tube costs, and how to time a program.
+- [panos/host-code.md](panos/host-code.md): the host's memory, and running 6502 code
+  in the host with OSWORD `&E0` (panos-micropython).
 
 ### Languages on Panos
 
