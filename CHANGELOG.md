@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-12-28, the maths functions
+
+From the panos-pcc-ns32k project, issue 36:
+
+- [languages/c/language-and-library.md](languages/c/language-and-library.md):
+  `floor` and `ceil` never return their result; `sqrt` and `pow` are wrong for
+  simple whole numbers, `pow(-2.0, 3.0)` being 0; what happens out of range; and the
+  accuracy of the rest (panos-pcc).
+- [README.md](README.md): `floor` and `ceil` added to the faults most likely to bite.
+
 ## 2026-12-28, printing numbers, and `rand`
 
 From the panos-pcc-ns32k project, issue 35:

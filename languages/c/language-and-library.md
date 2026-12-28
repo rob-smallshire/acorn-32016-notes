@@ -112,6 +112,88 @@ Measured on Panos 1.40 in Beebium 0.30.0. (panos-pcc.)
 conversion, so PCC's programs don't have these faults.
 ([issue 35](https://github.com/rob-smallshire/acorn-32016-notes/issues/35))
 
+## The maths functions
+
+Built with cc 1.6 and `link NAME c,pas`, with each argument set by its bits, and each
+result printed as the bits of the `double`. Measured on Panos 1.40 in Beebium 0.30.0.
+(panos-pcc.)
+
+### `floor` and `ceil` never return their result
+
+| Call | Result | Right |
+|---|---|---|
+| `floor(2.5)` | 0 | 2 |
+| `floor(7.0)` | 0 | 7 |
+| `floor(-0.5)` | 0 | -1 |
+| `ceil(2.5)` | 0 | 3 |
+| `ceil(7.0)` | 0 | 7 |
+
+Every argument tried gave 0; in a program built with PCC, the result was that of an
+earlier function. Read from a disassembly of `C_FLOOR`:
+
+```
+floor   ENTER   [], 0
+        FLOORLD 12(FP), R0
+        EXIT    []
+        RXP     0
+```
+
+It leaves an integer in R0, but a caller in C takes a `double` from F0 and F1, which
+`floor` hasn't touched. `ceil`, in `C_MATH`, calls `floor` with the number negated,
+and negates R0, so it is wrong in the same way. As the result is made as an `int`,
+`floor(3e9)` and `ceil(3e9)` stop the program with "Real overflow".
+
+### `sqrt` and `pow` are wrong for simple whole numbers
+
+| Call | Result | Right |
+|---|---|---|
+| `sqrt(4.0)` | 1.9999999999999996 | 2 |
+| `(int) sqrt(4.0)` | **1** | 2 |
+| `sqrt(2.0)` | 1.414213562373095 | 1.4142135623730951 |
+| `pow(2.0, 10.0)` | 1024.0000000000007 | 1024 |
+| `pow(3.0, 3.0)` | 27.00000000000001 | 27 |
+| `pow(-2.0, 3.0)` | **0** | -8 |
+
+`sqrt` of 9 and 144, and `pow(10.0, 2.0)`, were right. A negative number to a whole
+power gave 0 in the one case tried; `C_POW` begins by comparing its first argument
+with 0. From the disassembly of `C_SQRT`, `sqrt` finds the root of the fraction and,
+for an odd exponent, multiplies it by a constant, so the result is rounded twice.
+
+### Out of range
+
+| Call | Result | |
+|---|---|---|
+| `log(0.0)` | 0 | not a large negative number |
+| `sqrt(-1.0)` | 0 | |
+| `exp(800.0)` | 1.7976931348623155e+308 | one below the largest double |
+| `sin(1e15)` | 1.7976931348623155e+308 | about 0.858 is right |
+
+Whether these set `errno` wasn't checked. `sin` was good up to 10,000, the largest
+argument tried apart from 1e15.
+
+### Accuracy of the rest
+
+The largest error in 40 to 80 random arguments each, against 200-bit arithmetic, in
+units in the last place; a result rounded perfectly is out by at most 0.5. These were
+measured from programs built with PCC, calling the same functions in `c-lib`.
+
+| | Largest error | | Largest error |
+|---|---|---|---|
+| `sin` | 1.2 | `sinh` | 1.4 |
+| `cos` | 1.1 | `cosh` | 1.5 |
+| `tan` | 1.6 | `tanh` | 0.8 |
+| `asin` | 1.6 | `exp` | 1.3 |
+| `acos` | 1.6 | `log` | 1.4 |
+| `atan` | 1.1 | `log10` | 0.7 |
+| `atan2` | 2.8 | `sqrt` | 1.3 |
+| **`pow`** | **12.3** | | |
+
+`fabs(-2.5)` was right.
+
+**Way round:** none has been tried with Acorn's library. PCC's library is getting
+its own versions of all of these.
+([issue 36](https://github.com/rob-smallshire/acorn-32016-notes/issues/36))
+
 ## `malloc`, `free` and `realloc`
 
 Found by the PCC port, in `c-lib`: "measured" means on Panos 1.40 in Beebium, with 1

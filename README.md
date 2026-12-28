@@ -39,7 +39,7 @@ Each finding says where it came from:
 In the order a port is likely to meet them. Numbers 1, 2, 3, 5 and 11 are faults of
 Acorn's C compiler, cc 1.6, not of [PCC for Panos](languages/pcc/pcc.md). PCC's own
 library replaces the parts of Acorn's that have the `.key` fault in 6 and the faults
-in 12.
+in 13, and is getting its own maths functions for 12.
 
 1. **An `unsigned short` of `0x8000` or more is taken as negative** when passed as an
    argument, switched on, compared in a condition or returned as an `int`. Wrong
@@ -67,7 +67,10 @@ in 12.
 11. **A global array of records can get too little room**, and storing in its last
     elements changes the next variable, when the record's size isn't a multiple of 4.
     [languages/c/compiler-faults.md](languages/c/compiler-faults.md#a-global-array-of-records-can-get-too-little-room)
-12. **`free(NULL)` damages the heap**, and the next `malloc` hangs; so does
+12. **`floor` and `ceil` always give a wrong result**, usually 0, and
+    `(int) sqrt(4.0)` is 1.
+    [languages/c/language-and-library.md](languages/c/language-and-library.md#the-maths-functions)
+13. **`free(NULL)` damages the heap**, and the next `malloc` hangs; so does
     `realloc(NULL, n)`. [languages/c/language-and-library.md](languages/c/language-and-library.md#malloc-free-and-realloc)
 
 ## Contents
