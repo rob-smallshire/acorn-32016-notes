@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-28, the format of a program image
+
+From the panos-pcc-ns32k project:
+
+- [panos/library-faults.md](panos/library-faults.md): a link to the description of
+  the `-rif` format, from panlink; the condition handler before each module's link
+  base; and real images giving the Loader's wrong messages (panos-pcc).
+
 ## 2026-12-26, Beebium's own ADFS runs
 
 From beebium-83, for Beebium's tube developer:

@@ -143,6 +143,10 @@ out from the order of the lines, and agree with the code for error 5, which `03B
 returns when what it was asked to load isn't an ordinary file. The Loader does make
 an error 7 (`04573`), though the file has no line for it.
 
+Real images show it too. Run on Panos 1.40 in Beebium 0.30.0, an image whose purpose
+word says it is a system image (3) gave "Cannot run device driver image", and a
+device driver (2) gave "Error 16_7" (panos-pcc).
+
 **Way round:** renumber the last three Loader lines of `!PError` to `0405`, `0406`
 and `0407`. Not yet tried on a running system.
 
@@ -444,6 +448,14 @@ Also useful to know:
 - A program can put a procedure of its own in place of one of Panos's, for the
   programs it runs: `DeclareProc` with the same module and name, as those are looked
   in first.
+- **The word before each module's link base is its condition handler**, and the
+  Loader reads it for every module. A linker must put it there (panos-pcc).
+- The format of a `-rif` image is described in full in
+  [Acorn's relocatable image format](https://github.com/rob-smallshire/panlink/blob/master/docs/acorn-relocatable-image-format.md),
+  from panlink, a linker for modern computers whose images are the same, byte for
+  byte, as those of Acorn's `link` 1.12 for the 19 programs compared. Images written
+  by hand from that description, using all seven kinds of relocation, ran on Panos
+  1.40 in Beebium 0.30.0. Nothing has been tried on a real machine. (panos-pcc.)
 
 ([issue 20](https://github.com/rob-smallshire/acorn-32016-notes/issues/20))
 
