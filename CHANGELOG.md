@@ -25,19 +25,20 @@ From drdpj, issue 39:
 
 ## 2026-12-28, `rawkb:` and RETURN
 
-From the panos-pcc-ns32k project, issue 38:
+From the panos-micropython project, issue 38:
 
 - [panos/keyboard.md](panos/keyboard.md): `rawkb:` gave nothing until RETURN with
   PCC's library, and CambZ's probe couldn't have shown otherwise; OSBYTE 129 is the
-  way to read single keys (panos-pcc).
+  way to read single keys (panos-micropython).
 
 ## 2026-12-28, the linker's options
 
-From the panos-pcc-ns32k project, issue 37:
+From the panos-micropython project, issue 37:
 
 - [languages/c/compiling-and-linking.md](languages/c/compiling-and-linking.md): the
   options of `link` 1.12; a large program needs `-biglink`; `-map` writes a link
-  map; and two modules of the same name in one library stop the link (panos-pcc).
+  map; and two modules of the same name in one library stop the link
+  (panos-micropython).
 
 ## 2026-12-28, the maths functions
 

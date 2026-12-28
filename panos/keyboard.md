@@ -60,7 +60,7 @@ sound, and after RETURN the sound began.
 
 PCC's library has streams of its own, so this doesn't settle what Acorn's library
 does. Neither has been tried with keys typed one at a time. Measured on Panos 1.40 in
-Beebium 0.30.0, on the 6 MHz and the Workstation's boards. (panos-pcc.)
+Beebium 0.30.0, on the 6 MHz and the Workstation's boards. (panos-micropython.)
 
 **Way round:** read single keys with OSBYTE 129, as CambZ does, and as the port now
 does, with OSBYTE `229, 1` only while it waits, so that ESCAPE comes back as a key.

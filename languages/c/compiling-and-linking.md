@@ -94,7 +94,7 @@ Two of MicroPython's sources had the same leaf name in different directories
 fixed it.
 
 Measured on Panos 1.40 in Beebium 0.30.0, with objects from PCC; not on a real
-machine. (panos-pcc.)
+machine. (panos-micropython.)
 ([issue 37](https://github.com/rob-smallshire/acorn-32016-notes/issues/37))
 
 ## Where to compile

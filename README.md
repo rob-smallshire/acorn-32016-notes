@@ -28,6 +28,9 @@ Each finding says where it came from:
 - **(panos-pcc)**: found by the [PCC for Panos](https://github.com/rob-smallshire/panos-pcc-ns32k)
   project, which has retargeted the Portable C Compiler to Panos
   ([languages/pcc/pcc.md](languages/pcc/pcc.md)), on Panos 1.40 in Beebium;
+- **(panos-micropython)**: found by the
+  [panos-micropython](https://github.com/rob-smallshire/panos-micropython) project,
+  a port of MicroPython to Panos compiled with PCC, on Panos 1.40 in Beebium;
 - **(drdpj)**: found by [drdpj](https://github.com/drdpj): in Panos, mostly by
   decompiling Panos 1.40 and calling its code in Beebium's emulated 32016, not yet
   tried from C; in the compilers, by running programs on Panos 1.40 in Beebium, or
