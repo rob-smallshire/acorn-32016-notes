@@ -118,7 +118,7 @@ Curses, termcap and `time()` do not exist.
   `refresh` sends only the difference ([../panos/screen.md](../panos/screen.md)).
   CambZ uses VDU text windows for the Z-machine's windows.
 - **The keyboard**: `getchar()` reads a line, echoed and edited by Panos. For single
-  keys, use OSBYTE 129 or `rawkb:` ([../panos/keyboard.md](../panos/keyboard.md)).
+  keys, use OSBYTE 129; `rawkb:` may wait for RETURN ([../panos/keyboard.md](../panos/keyboard.md)).
 - **The clock** is Panos's `BinaryTime`, in centiseconds
   ([../panos/calling-panos-from-c.md](../panos/calling-panos-from-c.md)).
 - **Files**: read them whole with `LoadFile` rather than stdio, which is slow and

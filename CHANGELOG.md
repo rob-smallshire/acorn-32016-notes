@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-28, `rawkb:` and RETURN
+
+From the panos-pcc-ns32k project, issue 38:
+
+- [panos/keyboard.md](panos/keyboard.md): `rawkb:` gave nothing until RETURN with
+  PCC's library, and CambZ's probe couldn't have shown otherwise; OSBYTE 129 is the
+  way to read single keys (panos-pcc).
+
 ## 2026-12-28, the linker's options
 
 From the panos-pcc-ns32k project, issue 37:

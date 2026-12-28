@@ -214,7 +214,7 @@ watchpoint, on Panos 1.40 in Beebium. Not tried on a real machine. (panos-pcc.)
 
 A program run from a command file has the command file as its standard input. A
 game that read its commands with `getchar` met the end of the file and stopped.
-Read the keyboard directly, with OSBYTE 129 or `rawkb:`
+Read the keyboard directly, with OSBYTE 129
 ([keyboard.md](keyboard.md)), whenever the program has the screen. (CambZ.)
 
 ### A command file with the name of a file the program loads

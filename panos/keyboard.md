@@ -14,15 +14,16 @@ put the line in a text window (VDU 28) of its own
 
 ## Single keys
 
-Single keys, without echo and without RETURN, can be read in two ways. Both work,
-and `getchar()` from the ordinary keyboard still works after either.
+**Use the host's OSBYTE 129** to read single keys, without echo and without RETURN.
+`getchar()` from the ordinary keyboard still works after it.
 
 - **The host's OSBYTE 129**, which is BBC BASIC's `INKEY`, through Panos's
   `OSByte` ([calling-panos-from-c.md](calling-panos-from-c.md)). It reads a key,
   waiting at most a given number of centiseconds, and it is the only way found to
   wait for a key with a time limit.
-- **The device `rawkb:`**, opened with `fopen` and read with `getc`. Each key
-  arrives at once, untranslated and unechoed. It cannot time out.
+- **The device `rawkb:`**, opened with `fopen` and read with `getc`, gives keys
+  untranslated and unechoed, but **may not give them until RETURN** is pressed. It
+  cannot time out. See [below](#rawkb-may-wait-for-return).
 
 ```c
 extern int OSByte() asm;
@@ -40,11 +41,30 @@ if (r2 == 0) key = r1;             /* else no key came within cs centiseconds */
 | Cursor keys as codes | `OSByte(..., 4, 1, 0)`, then 129 | left 136, right 137, down 138, up 139, COPY 135, as on a BBC Micro. `OSByte(..., 4, 0, 0)` restores editing |
 | Function keys as codes | `OSByte(..., 225, 128, 0)`, then 129 | f0 128, f1 129, and so on. `OSByte(..., 225, 1, 0)` restores them |
 | ESCAPE as a key | `OSByte(..., 229, 1, 0)`, then 129 | ESCAPE gave 27, and the program went on. `OSByte(..., 229, 0, 0)` restores it |
-| `rawkb:` | `fopen("rawkb:","r")`, `getc` | `x`, `y` and RETURN gave 120, 121 and 13, each as soon as it was typed: the library does not wait for a line. Nothing was echoed |
+| `rawkb:` | `fopen("rawkb:","r")`, `getc` | `x`, `y` and RETURN gave 120, 121 and 13. Nothing was echoed. The three keys were typed together, so this doesn't show whether each came before RETURN |
 | `getchar()` afterwards | | "hello" and RETURN gave 5 characters and 10, echoed |
 
 With `225, 128`, f8 and f9 give 136 and 137, the same codes as the left and right
 cursor keys. CambZ uses `225, 192` instead, so that f0 to f9 give 192 to 201.
+
+### `rawkb:` may wait for RETURN
+
+CambZ's probe typed `x`, `y` and RETURN together, so how long each `getc` took
+couldn't show whether `rawkb:` waits for RETURN. A later test says it does, at least
+with PCC's library. In the MicroPython port, built with PCC and linked with
+`PanosLib:pcc,panos,c,pas`, `getc` on `fopen("rawkb:","r")` returned nothing until
+RETURN was pressed, and then gave the keys typed before it, one for each `getc`.
+`setvbuf(stream, NULL, _IONBF, 0)` changed nothing. A program read a key, started a
+sound with OSWORD 7, and read another; after `x` and 3 emulated seconds there was no
+sound, and after RETURN the sound began.
+
+PCC's library has streams of its own, so this doesn't settle what Acorn's library
+does. Neither has been tried with keys typed one at a time. Measured on Panos 1.40 in
+Beebium 0.30.0, on the 6 MHz and the Workstation's boards. (panos-pcc.)
+
+**Way round:** read single keys with OSBYTE 129, as CambZ does, and as the port now
+does, with OSBYTE `229, 1` only while it waits, so that ESCAPE comes back as a key.
+([issue 38](https://github.com/rob-smallshire/acorn-32016-notes/issues/38))
 
 ## ESCAPE
 
