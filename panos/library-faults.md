@@ -470,6 +470,17 @@ Ones a user could meet:
   a keyword, but a `-` inside a word counts too (`0F499`). With `Opt/L LISt/S`,
   `make a-list of it` stops at `make a`, `-list` is taken as the switch, and then
   there is an error, as `of` can't be attached to a keyword.
+- **An apostrophe or a `"` inside a word starts a quotation in a `/L` argument.**
+  To find where the text ends, the same code (`0F499`) takes any `'` or `"` as the
+  start of a quoted word, not only one that begins a word. Without a second one,
+  there is the error "Missing trailing quote" (`80E0EE13`): `I don't know` with
+  `a/l`. With a second, the text between is taken as quoted: with `a/l,b/k`,
+  `Don't -b x isn't` gives all of it to `a`. `/R` arguments and plain ones allowed
+  `don't`. Measured on Panos 1.40 in Beebium 0.30.0, 1 MB, at the prompt and from a
+  C program calling `DecodeInit`; not tried on 1.42 or a real machine. A command
+  file without `.key` is affected, as its arguments are one `/L`
+  ([commands.md](commands.md#an-apostrophe-in-a-command-files-arguments)).
+  ([issue 43](https://github.com/rob-smallshire/acorn-32016-notes/issues/43))
 - **An option can become impossible to give by its whole name.** The search stops
   with "ambiguous" at the second name a word is short for, even if a later one is
   exactly that word (`0E729`). With `FOrce/S FOrmat/S FO/S`, `-fo` is ambiguous; with

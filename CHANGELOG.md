@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-29, an apostrophe in a command's arguments
+
+From drdpj, issue 43:
+
+- [panos/commands.md](panos/commands.md): `say it isn't here` to a command file
+  without `.key` gives "Missing trailing quote"; quote the whole text (drdpj).
+- [panos/library-faults.md](panos/library-faults.md): the cause, in DecodeArg's
+  reading of `/L` arguments (drdpj).
+
 ## 2026-12-29, `floor` and `ceil` return `int`
 
 Issue 44, correcting issue 36:

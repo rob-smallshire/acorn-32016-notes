@@ -210,6 +210,24 @@ Found by comparing copies of the whole memory with the Panos image, then with a
 watchpoint, on Panos 1.40 in Beebium. Not tried on a real machine. (panos-pcc.)
 ([issue 31](https://github.com/rob-smallshire/acorn-32016-notes/issues/31))
 
+### An apostrophe in a command file's arguments
+
+A command file without a `.key` line takes its arguments as one line of text
+(`Arguments/L`), and in that an apostrophe inside a word starts a quotation. With
+`say-cmd` holding `$.echo you said <arguments>` (drdpj):
+
+| Typed | Result |
+|---|---|
+| `say it is here` | you said it is here |
+| `say it isn't here` | **Missing trailing quote** |
+| `say "it isn't here"` | you said it isn't here |
+
+A `"` does the same, as in `12" disc`. **Way round:** put the whole text in quotes of
+the other kind, as in the last line. A `\` before the apostrophe doesn't help.
+Measured on Panos 1.40 in Beebium 0.30.0. The cause is in DecodeArg
+([library-faults.md](library-faults.md#decodearg-reading-a-commands-arguments)).
+([issue 43](https://github.com/rob-smallshire/acorn-32016-notes/issues/43))
+
 ### Standard input is the command file
 
 A program run from a command file has the command file as its standard input. A
