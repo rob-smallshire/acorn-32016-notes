@@ -221,7 +221,7 @@ CambZ project:
 | a constant `/` or `%` with an unsigned side: `((unsigned short)6)/3`, `((unsigned)6)%3`, `6/((unsigned short)3)` | `pass2/C-op` | a plain constant. `*`, `-`, shifts and the same division at run time are right |
 | a call straight through an array of function pointers: `(*t[i])()`, even `(*t[1])()` | `pass2/Not in use`, `pass2/Register not claimed`, or heap failure | `{ proc_ptr f = t[i]; (*f)(x); }`. A call through a pointer variable, a global or a structure member is right |
 | a static initialiser that is a constant expression using `!` or `==`, followed by another initialised variable | `pass2/Adump/3` for `!`, `pass2/Adump/2` for `==`; `pass2/Stack` in a larger file | a plain constant |
-| a negative real number in an initialiser: `double a[2] = { 1.5, -2.25 };` followed by another initialised variable (drdpj) | `pass2/Stack`, or `pass2/Adump/2` with other code after it | set it in the program. Negative integers are right |
+| a negative real number in an initialiser: `double a[2] = { 1.5, -2.25 };` followed by another initialised variable (drdpj), or with only a string constant elsewhere in the program (panos-pcc) | `pass2/Stack`, or `pass2/Adump/2` with other code after it | set it in the program, and not as `0.0 - 0.5`, which fails too. Negative integers are right. Inside a function, a `static` one can instead [lose its minus](#a-negative-real-number-in-a-static-initialiser-inside-a-function-loses-its-minus) |
 
 The initialiser fault in detail:
 
@@ -236,6 +236,36 @@ char i = (!0);                    /* compiles, if it is the last initialised */
 So the 1980s favourite `#define TRUE (!FALSE)` breaks initialisers: define
 `TRUE` as `1`. A negative real number is probably the same fault, as its minus is an
 operation too.
+
+## A negative real number in a static initialiser inside a function loses its minus
+
+```c
+#include <stdio.h>
+main() { static double w = -0.5; double x; x = 1.0; printf("%f %f\n", w, x + w); }
+```
+
+prints `0.500000 1.500000`, not `-0.500000 0.500000`, and the compiler gives no
+message. Each line below was a program of its own, linked with `c,pas`:
+
+| Initialiser | Result |
+|---|---|
+| in a function: `static double w = -0.5;` | compiles, **w is 0.5** |
+| in a function: `static double w = -0.5, y = 3.0;` | compiles, **w is 0.5**, y is right |
+| in a function: `static double w[2] = { 1.5, -2.25 };` | compiles, **w[1] is 2.25** |
+| in a function: `static float w = -2.25; static int i = -7;` | `pass2/Adump/2` |
+| outside: `double w = -0.5;`, with only a string in `printf` or `puts` | `pass2/Stack` |
+| outside: `float w = -0.5;` | the same |
+| outside: `double w = 0.0 - 0.5;` | the same |
+| outside: `int w[] = { 1, -5 };` | right |
+| in a function, not static: `double d = -0.5;` | right |
+
+So the crash [above](#constructs-that-make-pass-2-fail) doesn't need another
+initialised variable: a string constant was enough. A program with neither wasn't
+tried. Measured with cc 1.6 on Panos 1.40 in Beebium, 6 MHz, 1 MB. (panos-pcc.)
+
+**Way round:** set the number in the program, as for the crash. Not as `0.0 - 0.5`,
+which crashes too.
+([issue 45](https://github.com/rob-smallshire/acorn-32016-notes/issues/45))
 
 ## "program failure in module pass 1 ... please submit a CSR"
 

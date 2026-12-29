@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-29, a negative real number loses its minus
+
+From the panos-pcc-ns32k project, issue 45:
+
+- [languages/c/compiler-faults.md](languages/c/compiler-faults.md): in a function,
+  `static double w = -0.5;` compiles without a message and gives 0.5; the crash for
+  a negative real initialiser needs only a string constant elsewhere (panos-pcc).
+
 ## 2026-12-29, an apostrophe in a command's arguments
 
 From drdpj, issue 43:
