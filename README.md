@@ -70,8 +70,8 @@ in 13, and is getting its own maths functions for 12.
 11. **A global array of records can get too little room**, and storing in its last
     elements changes the next variable, when the record's size isn't a multiple of 4.
     [languages/c/compiler-faults.md](languages/c/compiler-faults.md#a-global-array-of-records-can-get-too-little-room)
-12. **`floor` and `ceil` always give a wrong result**, usually 0, and
-    `(int) sqrt(4.0)` is 1.
+12. **`floor` and `ceil` return `int`**, and give 0 if declared `double` without
+    Acorn's `math.h`; and `(int) sqrt(4.0)` is 1.
     [languages/c/language-and-library.md](languages/c/language-and-library.md#the-maths-functions)
 13. **`free(NULL)` damages the heap**, and the next `malloc` hangs; so does
     `realloc(NULL, n)`. [languages/c/language-and-library.md](languages/c/language-and-library.md#malloc-free-and-realloc)

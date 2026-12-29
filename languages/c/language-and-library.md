@@ -118,18 +118,31 @@ Built with cc 1.6 and `link NAME c,pas`, with each argument set by its bits, and
 result printed as the bits of the `double`. Measured on Panos 1.40 in Beebium 0.30.0.
 (panos-pcc.)
 
-### `floor` and `ceil` never return their result
+### `floor` and `ceil` return `int`
 
-| Call | Result | Right |
+Acorn's `math.h` on the Panos 1.40 disc ("Specs for C-callable mathematical
+functions", 1.1.0, 28-Sep-84) declares them as `int`, unlike ANSI C:
+
+```c
+extern int    ceil();
+extern int    floor();
+```
+
+Included, or declared like that, they are right:
+
+| x | `floor(x)` | `ceil(x)` |
 |---|---|---|
-| `floor(2.5)` | 0 | 2 |
-| `floor(7.0)` | 0 | 7 |
-| `floor(-0.5)` | 0 | -1 |
-| `ceil(2.5)` | 0 | 3 |
-| `ceil(7.0)` | 0 | 7 |
+| 2.5 | 2 | 3 |
+| 0.75 | 0 | 1 |
+| -1.0 | -1 | -1 |
+| -2.75 | -3 | -2 |
+| -4.5 | -5 | -4 |
+| -8.0 | -8 | -8 |
 
-Every argument tried gave 0; in a program built with PCC, the result was that of an
-earlier function. Read from a disassembly of `C_FLOOR`:
+`d = floor(x)` with a `double d` is right too, as the compiler converts the `int`.
+**Declared `double`, as in later C, they give 0**, or whatever was left in F0: the
+code of `C_FLOOR` leaves an integer in R0, and a caller expecting a `double` reads F0
+and F1, which `floor` hasn't touched.
 
 ```
 floor   ENTER   [], 0
@@ -138,10 +151,10 @@ floor   ENTER   [], 0
         RXP     0
 ```
 
-It leaves an integer in R0, but a caller in C takes a `double` from F0 and F1, which
-`floor` hasn't touched. `ceil`, in `C_MATH`, calls `floor` with the number negated,
-and negates R0, so it is wrong in the same way. As the result is made as an `int`,
-`floor(3e9)` and `ceil(3e9)` stop the program with "Real overflow".
+`ceil`, in `C_MATH`, calls `floor` with the number negated, and negates R0. As the
+result is an `int`, `floor(3e9)` and `ceil(3e9)` stop the program with "Real
+overflow". ([issue 44](https://github.com/rob-smallshire/acorn-32016-notes/issues/44),
+correcting issue 36, which declared them `double`.)
 
 ### `sqrt` and `pow` are wrong for simple whole numbers
 

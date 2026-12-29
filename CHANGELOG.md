@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-29, `floor` and `ceil` return `int`
+
+Issue 44, correcting issue 36:
+
+- [languages/c/language-and-library.md](languages/c/language-and-library.md):
+  `floor` and `ceil` are right when declared `int`, as Acorn's `math.h` has them;
+  only declared `double` do they give 0.
+- [README.md](README.md): number 12 of the faults most likely to bite says so.
+
 ## 2026-12-28, code in the host
 
 From the panos-micropython project, issue 40:
