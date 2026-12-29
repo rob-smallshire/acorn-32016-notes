@@ -25,6 +25,7 @@ Issue 44, correcting issue 36:
   `floor` and `ceil` are right when declared `int`, as Acorn's `math.h` has them;
   only declared `double` do they give 0.
   `floor(x) / 2` then divides integers (from the declaration, not tried).
+  Credit to fesh0r for the correction, and Rob Smallshire's reading of Acorn's choice.
 - [README.md](README.md): number 12 of the faults most likely to bite says so.
 
 ## 2026-12-28, code in the host

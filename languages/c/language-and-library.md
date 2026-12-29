@@ -156,8 +156,15 @@ result is an `int`, `floor(3e9)` and `ceil(3e9)` stop the program with "Real
 overflow", though a `double` could hold the result. And a program written for a
 `double` result can change its meaning without a message even with `math.h`:
 `floor(x) / 2` becomes a division of integers, so `floor(7.5) / 2` is 3, not 3.5.
-That follows from the declaration and hasn't been tried. ([issue 44](https://github.com/rob-smallshire/acorn-32016-notes/issues/44),
-correcting issue 36, which declared them `double`.)
+That follows from the declaration and hasn't been tried.
+([issue 44](https://github.com/rob-smallshire/acorn-32016-notes/issues/44),
+correcting issue 36, which declared them `double`; [fesh0r](https://github.com/fesh0r)
+pointed out the mistake.)
+
+**Rob Smallshire's reading:** returning `int` was a poor choice on Acorn's part. It
+limits the numbers that can be floored, it stops the program for a result a `double`
+could hold, and it changes the meaning of ported code without a sign: a Unix program
+that declares `floor` as `double` silently gets rubbish.
 
 ### `sqrt` and `pow` are wrong for simple whole numbers
 
