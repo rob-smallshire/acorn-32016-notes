@@ -47,6 +47,9 @@ load, which `LoadFile` could make about 13.
 - Compiling and linking its 117 KB program takes under 10 minutes from a hard disc
   at real speed, and 17 minutes from an Econet file server.
 - Calling `BinaryTime` takes about 1.7 ms.
+- Acorn's `calloc` clears memory at about 12 µs a byte, and its `strlen`, `strcpy`
+  and `strcmp` are two to four times slower than the 32016's string instructions
+  ([../languages/c/language-and-library.md](../languages/c/language-and-library.md#calloc-and-the-string-functions-are-slow)).
 
 A program's defaults may need changing for the machine: Cambridge Chess needed a
 response time of 30 seconds, where the original's default was 400.

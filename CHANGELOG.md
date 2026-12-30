@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-30, slow `calloc`
+
+From the panos-pcc-ns32k project, issue 46:
+
+- [languages/c/language-and-library.md](languages/c/language-and-library.md): `c-lib`'s
+  `calloc` clears memory at 12 µs a byte, and its `strlen`, `strcpy` and `strcmp` are
+  two to four times slower than loops of string instructions (panos-pcc).
+- [panos/speed.md](panos/speed.md): a pointer to it.
+
 ## 2026-12-29, a negative real number loses its minus
 
 From the panos-pcc-ns32k project, issue 45:

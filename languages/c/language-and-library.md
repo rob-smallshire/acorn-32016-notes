@@ -277,3 +277,31 @@ with `Deallocate`, and otherwise return 0, so that `malloc` returns `NULL`. This
 worked, at the cost of the reserve. (panos-pcc.)
 ([issue 32](https://github.com/rob-smallshire/acorn-32016-notes/issues/32))
 ([issue 30](https://github.com/rob-smallshire/acorn-32016-notes/issues/30))
+
+## `calloc` and the string functions are slow
+
+**`calloc` clears memory at about 12 µs a byte**, some 74 cycles: 98 ms for 8,000
+bytes, so 1.2 s for 100 KB. `malloc` followed by an unrolled loop of double-word
+stores took 12 ms for the same 8,000 bytes, quicker than any of the 32016's string
+instructions.
+
+`strlen`, `strcpy` and `strcmp` aren't as bad, but a loop around the 32016's string
+instructions was two to four times as fast for all but the shortest strings. Times in
+µs for one call, with the loop around it:
+
+| Length | `strlen` | `SKPSB` until zero | `strcpy` | `MOVSB` until zero | `strcmp`, equal | `CMPSB` until zero |
+|---|---|---|---|---|---|---|
+| 0 | 60 | 80 | 80 | 100 | 60 | 100 |
+| 7 | 160 | 120 | 220 | 120 | 280 | 140 |
+| 16 | 260 | 160 | 460 | 180 | 560 | 220 |
+| 64 | 900 | 420 | 1560 | 420 | 2000 | 540 |
+
+Measured on Panos 1.40 in Beebium 0.30.0, a B+ with the 6 MHz 32016 and 1 MB, calling
+`c-lib` from C compiled by PCC. The clock counts hundredths of a second, so each figure
+is the mean of 500 calls, or 1,000 for `calloc`. Not timed on a real machine, and the
+code of `c-lib` hasn't been read. (panos-pcc.)
+
+**Way round:** use `malloc` and clear the memory with a loop of double words, as
+timed above. PCC's library is to have its own `calloc`, `strlen`, `strcpy` and
+`strcmp` from version 0.9.2.
+([issue 46](https://github.com/rob-smallshire/acorn-32016-notes/issues/46))
