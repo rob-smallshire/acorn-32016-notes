@@ -244,7 +244,7 @@ alone.
 - **Why 1.40 has no floppy driver.** Harston's list says that the timing code took its place, but the delays take only
   a few bytes. A real machine might show that whole floppy sectors fail now and then.
 - **ANFS 4.18 has a copy loop at 25 µs a byte** (transfer 1), also faster than Pandora's 29 µs on paper. The real board
-  has loaded every one of ns32k-probe's programs from an Econet file server, and saved their results, with no fault
+  has loaded every one of ns32k-probe's programs from an Econet file server running on RISC OS, and saved their results, with no fault
   found. That was through a Master's ANFS, whose version isn't known. **Since answered in part:** by the disassembly,
   the loop returns only the results of OSGBPB 5 and 6, and files come through a handler paced by the network
   ([econet.md](econet.md#anfss-copy-loop), econet-boot).

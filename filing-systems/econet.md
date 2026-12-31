@@ -68,6 +68,11 @@ the same ways, in 16 tries:
 No cause has been found. These don't look like the stall with Pandora 1.00 in
 emulation, and nothing says they are the same fault.
 
+The other real board, ns32k-probe's, loads its programs over Econet without fault,
+but it differs in two ways: it has Pandora 2.00, and its file server runs on RISC
+OS, not PiEconetBridge. So comparing the two doesn't single out either Pandora or
+the server.
+
 ## ANFS's copy loop
 
 [adfs-findings.md](adfs-findings.md#what-is-still-open) asked when ANFS's copy loop is
@@ -79,8 +84,8 @@ disassemblies.
 
 By the disassembly, it returns the results of OSGBPB 5 and 6: the disc's title and
 boot option, and the current directory. Files themselves come through an NMI handler,
-paced by the network. So the loop moves only a few bytes, which fits the real board
-having loaded many programs from Econet without a fault.
+paced by the network. So the loop moves only a few bytes, which fits ns32k-probe's
+real board having loaded many programs from Econet without a fault.
 
 With Pandora 0.61, emulated Panos still reached `->` with the loop changed to 17 µs
 and to 12 µs a byte, once each, and to 34.5 µs. Whether any bytes were lost wasn't
