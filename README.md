@@ -35,6 +35,8 @@ Each finding says where it came from:
   decompiling Panos 1.40 and calling its code in Beebium's emulated 32016, not yet
   tried from C; in the compilers, by running programs on Panos 1.40 in Beebium, or
   by reading the compilers' code. None yet on a real machine;
+- **(econet-boot)**: found while Rob Smallshire was trying to start Panos from an Econet
+  file server, on a real Master 128 and in Beebium;
 - ***Manual***: taken from Acorn's manuals and not tested.
 
 ## The faults most likely to bite
@@ -92,8 +94,8 @@ in 13, and is getting its own maths functions for 12.
 
 ### Pandora
 
-- [pandora/pandora.md](pandora/pandora.md): the 32016's own ROM, version 2.00: its
-  banner, where it is, its Tube transfers, and its faults.
+- [pandora/pandora.md](pandora/pandora.md): the 32016's own ROM, versions 2.00, 1.00
+  and 0.61: its banner, where it is, its Tube transfers, and its faults.
 
 ### Panos
 
@@ -159,6 +161,9 @@ Modula-2 and Pascal:
   versions lose, and how to run 1.40 on a Master.
 - [filing-systems/adfs-findings.md](filing-systems/adfs-findings.md): the
   experiments behind it, in full.
+- [filing-systems/econet.md](filing-systems/econet.md): starting Panos from an Econet
+  file server, with Pandora 0.61, 1.00 and 2.00, and what is unresolved on a real
+  machine (econet-boot).
 
 ### Guides
 

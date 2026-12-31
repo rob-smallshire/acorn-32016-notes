@@ -2,11 +2,13 @@
 
 Pandora is the 32016's own ROM. It starts the 32016, finds its memory, gives a
 prompt at which `*` commands can be typed, and moves bytes across the Tube for
-whatever runs on the 32016, Panos included. The version on both the 1 MB Second
-Processor and the Cambridge Workstation's 4 MB board is **2.00**, and it is 32 KB
-long.
+whatever runs on the 32016, Panos included. The version known on the Cambridge
+Workstation's 4 MB board is **2.00**, and it is 32 KB long; it is also the one in
+Beebium, and on the real 1 MB Second Processor that ns32k-probe measured. Earlier
+versions exist: a real Second Processor has **0.61**, and Beebium has run 0.61 and
+**1.00** as well (econet-boot).
 
-Pandora is known to have faults, and they will be recorded here. None has been yet.
+Pandora is known to have faults, and they will be recorded here.
 
 ## What the notes know of it
 
@@ -43,4 +45,11 @@ Pandora is known to have faults, and they will be recorded here. None has been y
 
 ## Faults
 
-None recorded yet.
+### Panos from Econet stalls with 1.00, in emulation
+
+With Pandora 1.00, Panos stalled in all 6 tries to start it from an Econet file
+server in Beebium, where 0.61 and 2.00 reached the prompt. The 32016 had taken an
+exception, NMI or ABT, and was stuck reporting it. **Not known** whether the fault is
+Pandora's or Beebium's, and 1.00 hasn't been tried on a real machine.
+([../filing-systems/econet.md](../filing-systems/econet.md#the-stall-with-pandora-100),
+econet-boot.)

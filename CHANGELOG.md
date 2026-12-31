@@ -1,5 +1,20 @@
 # Changes
 
+## 2026-12-31, Panos from an Econet file server
+
+From Rob Smallshire's attempts to start Panos from an Econet file server:
+
+- [filing-systems/econet.md](filing-systems/econet.md): a new page. In Beebium,
+  Panos started with Pandora 0.61 and 2.00, and stalled every time with 1.00, the
+  32016 stuck reporting an exception. On a real Master with Pandora 0.61 it stalls,
+  for reasons not found. ANFS's copy loop is used only for OSGBPB 5 and 6
+  (econet-boot).
+- [pandora/pandora.md](pandora/pandora.md): versions 0.61 and 1.00, and the stall
+  with 1.00 as its first fault, cause not known.
+- [filing-systems/adfs-findings.md](filing-systems/adfs-findings.md),
+  [guides/discs-and-archives.md](guides/discs-and-archives.md): pointers to it.
+- [README.md](README.md): a new marker, (econet-boot).
+
 ## 2026-12-30, slow `calloc`
 
 From the panos-pcc-ns32k project, issue 46:

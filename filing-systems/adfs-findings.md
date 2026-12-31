@@ -245,7 +245,9 @@ alone.
   a few bytes. A real machine might show that whole floppy sectors fail now and then.
 - **ANFS 4.18 has a copy loop at 25 µs a byte** (transfer 1), also faster than Pandora's 29 µs on paper. The real board
   has loaded every one of ns32k-probe's programs from an Econet file server, and saved their results, with no fault
-  found. That was through a Master's ANFS, whose version isn't known, and when the loop is used was not traced.
+  found. That was through a Master's ANFS, whose version isn't known. **Since answered in part:** by the disassembly,
+  the loop returns only the results of OSGBPB 5 and 6, and files come through a handler paced by the network
+  ([econet.md](econet.md#anfss-copy-loop), econet-boot).
 - **Other boards.** The limits are those of a 6 MHz board. A faster 32016 would need less time between bytes: at
   10 MHz, by arithmetic, all of ADFS 1.30's loops would be slow enough.
 
