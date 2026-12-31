@@ -1,5 +1,16 @@
 # Changes
 
+## 2026-12-31, the stall on a real machine
+
+From Rob Smallshire's attempts to start Panos from an Econet file server:
+
+- [filing-systems/econet.md](filing-systems/econet.md): the real board is probably
+  10 MHz, not 6. The stall after the banner happens with Acorn's Level 3 server too,
+  and with ANFS 4.25 and a slowed 4.26, and the Master stops answering the network;
+  emulation at 10 MHz still starts Panos. No cause found (econet-boot).
+- [hardware/second-processor.md](hardware/second-processor.md): a section on its
+  clock, with that board's parts.
+
 ## 2026-12-31, Panos from an Econet file server
 
 From Rob Smallshire's attempts to start Panos from an Econet file server:

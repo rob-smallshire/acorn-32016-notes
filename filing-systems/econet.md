@@ -55,23 +55,43 @@ tried on a real machine.
 
 ## On a real machine: unresolved
 
-A Master 128 with ANFS 4.26, an external 32016 Second Processor at 6 MHz with
-**Pandora 0.61**, and PiEconetBridge on a real Econet. Panos 1.40 and 1.4f1 failed in
-the same ways, in 16 tries:
+A Master 128 with ANFS 4.26 and an external 32016 Second Processor with **Pandora
+0.61**, on a real Econet. The board is probably **10 MHz**, not 6: it has an
+NS32016D-10, an NS32081D-10, an NS32201D-10 and a 20 MHz crystal, though its clock
+hasn't been measured ([../hardware/second-processor.md](../hardware/second-processor.md#its-clock)).
+Panos 1.40 and 1.4f1 failed in the same ways. In 16 tries with PiEconetBridge:
 
 - **12 stalled while loading, each time on the last data packet of a block.** The
   file server reported the station as not listening. That the server missed the
   final acknowledgement is suspected, not shown.
-- **4 printed Panos's banner and then stalled**, each time after the request for
-  OSGBPB 6 (the current directory). Emulation with Pandora 0.61 doesn't do this.
+- **4 printed Panos's banner and then stalled**, each time after the reply to
+  OSGBPB 6 (the current directory).
+
+Tried since, on 2026-12-31:
+
+- **The stall after the banner isn't the file server's.** It happened every time
+  with Acorn's Level 3 File Server 1.26 too, run in Beebium and reaching the real
+  Econet through a Piconet, after the same OSGBPB 6 reply, which the Master
+  acknowledged.
+- **Nor is it ANFS's copy loop.** It was the same with ANFS 4.26 in a OneROM, with
+  4.26 changed so that its copy loop takes 34.5 µs a byte, and with 4.25 in an
+  ordinary ROM.
+- **While stalled, the Master didn't answer Econet's requests for its machine
+  type**: none of 21, in one stall. At BASIC's prompt it answered all 21.
+- **With the Level 3 server, every load into the 32016 worked**, with the sends
+  paced. So the stall while loading looks like PiEconetBridge's, though that is an
+  inference.
+- **Emulation still doesn't do it.** With the 32016 at 10 MHz, ANFS 4.25 and Panos
+  1.40, Beebium reached `->` with Pandora 0.61 (2 of 2), 2.00 (1 of 1), and drdpj's
+  [pandora-adfs-fix](https://github.com/drdpj/pandora-adfs-fix) (1 of 1).
 
 No cause has been found. These don't look like the stall with Pandora 1.00 in
 emulation, and nothing says they are the same fault.
 
 The other real board, ns32k-probe's, loads its programs over Econet without fault,
-but it differs in two ways: it has Pandora 2.00, and its file server runs on RISC
-OS, not PiEconetBridge. So comparing the two doesn't single out either Pandora or
-the server.
+but it differs in more than one way: it is a 6 MHz board, it has Pandora 2.00, and
+its file server runs on RISC OS, not PiEconetBridge. So comparing the two doesn't
+single out the clock, Pandora or the server.
 
 ## ANFS's copy loop
 

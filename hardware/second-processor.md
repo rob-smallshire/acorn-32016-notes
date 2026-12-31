@@ -4,6 +4,14 @@ Acorn's 32016 Second Processor for the BBC Micro, the small "cheese wedge" box
 that everything else in these notes was run on, in Beebium's emulation. The
 Cambridge Workstation's larger board is in [workstation-board.md](workstation-board.md).
 
+## Its clock
+
+The board was sold at 6 MHz, and Beebium's `--tube-32016` runs it at that. One real
+board, Rob Smallshire's, is probably 10 MHz: it has an NS32016D-10, an NS32081D-10,
+an NS32201D-10 (its timing controller) and a 20 MHz crystal. Its clock hasn't been
+measured, and it has Pandora 0.61. Whether Acorn sold such boards, or this one was
+changed, isn't known. (econet-boot.)
+
 ## How much memory
 
 The board was sold with 1 MB, and has been described with 256 KB. Beebium offers
