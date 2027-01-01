@@ -16,21 +16,25 @@ sold such boards, or this one was changed, isn't known. (econet-boot.)
 ### How hot its chips run
 
 Rob Smallshire measured that board's chips with an infrared thermometer, on the
-package near the gold cap for the ceramic ones. Each figure is ±1 °C over five
-readings:
+package near the gold cap for the ceramic ones, with the board idle at Panos's `->`
+prompt in a room at 20.5 °C. First with the case's lid off, after an hour, each
+figure ±1 °C over five readings; then after 30 minutes with the lid on, one reading
+each, the lid being put back for a minute between chips:
 
-| Chip | Package | Temperature |
-|---|---|---|
-| NS32201D-10, the timing controller | ceramic | **59 °C** |
-| NS32081D-10, the floating-point unit | ceramic | 46 °C |
-| Ferranti Tube ULA | plastic DIP | 46 °C |
-| NS32016D-10, the CPU | ceramic | 41 °C |
-| TMS4256-15NL, the RAM | plastic | 39 °C |
+| Chip | Package | Lid off | Lid on | Rise |
+|---|---|---|---|---|
+| NS32201D-10, the timing controller | ceramic | **59 °C** | **61 °C** | 2 °C |
+| NS32081D-10, the floating-point unit | ceramic | 46 °C | 54 °C | 8 °C |
+| Ferranti Tube ULA | plastic DIP | 46 °C | 54 °C | 8 °C |
+| NS32016D-10, the CPU | ceramic | 41 °C | 50 °C | 9 °C |
+| TMS4256-15NL, the RAM | plastic | 39 °C | 44 °C | 5 °C |
+| the inside of the lid | plastic | | 33 °C | |
 
-The room was at 20.5 °C, and the board had been running for an hour, idle at
-Panos's `->` prompt, **with the case's lid off** the whole time. With the lid on they
-will be higher. The timing controller is the hottest, by 13 °C. No board at
-6 MHz has been measured to compare.
+The air inside the case is at least 33 °C, the lid's temperature, and probably
+more, as the lid is cooled by the room. The timing controller is the hottest both
+ways, though it rose least; whether it had settled, in 30 minutes, isn't known.
+Whether these are within the chips' limits hasn't been checked against their
+datasheets, and no board at 6 MHz has been measured to compare.
 
 ## How much memory
 

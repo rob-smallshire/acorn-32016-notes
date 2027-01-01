@@ -1,5 +1,11 @@
 # Changes
 
+## 2027-01-01, the chips with the lid on
+
+- [hardware/second-processor.md](hardware/second-processor.md): after 30 minutes with
+  the lid on, the chips were 2 to 9 °C hotter, the timing controller at 61 °C, and the
+  inside of the lid at 33 °C.
+
 ## 2027-01-01, the ADFS hang is most likely to bite
 
 - [README.md](README.md): a Master's ADFS hanging Panos as it starts from Econet is
