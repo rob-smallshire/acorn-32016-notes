@@ -63,8 +63,8 @@ an Econet file server and reached `->`. DFS was left plugged in and didn't matte
 **Way round:** `*UNPLUG 13` and then CTRL-BREAK, ADFS being in slot 13 (D). The
 number is decimal: `*UNPLUG D` gives "Bad command". `*INSERT 13` and CTRL-BREAK undo
 it. `*CONFIGURE NODIR` doesn't help: the Master that stalled had `NoDir`, `Hard` and
-`FDrive 0`. Tried once, on 2026-12-31: one start, shown in the log of the network's
-packets.
+`FDrive 0`. First done on 2026-12-31; 3 of 3 more tries worked on 2027-01-01 ([from the
+Level 3 server](#pieconetbridge-can-stall-a-load)).
 
 **Why it is ADFS.** Panos selects ADFS as it starts, even when it was loaded from
 Econet. Traced in Beebium (Pandora 0.61, ANFS 4.25): about 12 ms after its OSGBPB 6,
@@ -130,8 +130,12 @@ Econet through a Piconet, with two changes:
 - A small relay sent each packet only after the Piconet had reported on the one
   before. Without it, 5 of 5 loads into the 32016 failed; with it, 5 of 5 worked.
 
-Panos has started from it once. With the start from the Level 3 server, that makes 5
-starts with ADFS unplugged, and none hung in ADFS.
+**With ADFS unplugged, Panos has started from it in 4 of 4 tries:** once on
+2026-12-31, and 3 of 3 on 2027-01-01 with pandora-adfs-fix's `2.00f1` banner. With the
+4 from PiEconetBridge, that makes 8 starts with ADFS unplugged, and no try hung in ADFS.
+
+Restart the Level 3 server after new year: Beebium's clock module makes it hang then
+([Beebium issue 395](https://github.com/rob-smallshire/beebium/issues/395)).
 
 Emulated at 10 MHz (ANFS 4.25, Panos 1.40), Beebium reached `->` with Pandora 0.61
 (2 of 2), 2.00 (1 of 1) and pandora-adfs-fix (1 of 1). ns32k-probe's real 6 MHz board,

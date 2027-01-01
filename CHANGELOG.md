@@ -1,5 +1,15 @@
 # Changes
 
+## 2027-01-01, Panos starts reliably from the Level 3 server
+
+From Rob Smallshire's real Master 128 and 32016 board:
+
+- [filing-systems/econet.md](filing-systems/econet.md): with ADFS unplugged, Panos
+  started from Acorn's Level 3 File Server in 3 of 3 more tries (econet-boot). That
+  server needs restarting after new year, because of a fault in Beebium's clock.
+- [pandora/pandora.md](pandora/pandora.md): those tries used drdpj's fixed Pandora with
+  a `2.00f1` banner.
+
 ## 2027-01-01, PiEconetBridge and the Level 3 server
 
 From Rob Smallshire's attempts to start Panos from an Econet file server:

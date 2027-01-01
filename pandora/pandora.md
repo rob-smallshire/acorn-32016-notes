@@ -45,9 +45,10 @@ Pandora is known to have faults, and they will be recorded here.
 
 - **A fixed 2.00 exists.** drdpj's
   [pandora-adfs-fix](https://github.com/drdpj/pandora-adfs-fix) is Pandora 2.00 with a
-  change for ADFS. Its banner says 2.00, like Acorn's; a distinct version has been
-  asked for ([its issue 1](https://github.com/drdpj/pandora-adfs-fix/issues/1)). On a
-  real board, probably 10 MHz, it starts and Panos runs with it. That doesn't test its
+  change for ADFS. Its banner says 2.00, like Acorn's; a change to make it `2.00f1` has
+  been offered ([its pull request 2](https://github.com/drdpj/pandora-adfs-fix/pull/2)).
+  On a real board, probably 10 MHz, the ROM with that banner started, and Panos ran with
+  it from an Econet file server in 3 of 3 tries. That doesn't test its
   fix for ADFS, as ADFS was unplugged (econet-boot).
 
 ## Faults
