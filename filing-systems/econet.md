@@ -122,20 +122,35 @@ inference; it is reported as
 possible fix has been compiled but not run.
 
 **Way round:** Acorn's Level 3 File Server 1.26, run in Beebium and reaching the real
-Econet through a Piconet, with two changes:
+Econet through a Piconet. With ADFS unplugged, no start from it is known to have failed:
 
-- Beebium 0.29.0 cut long writes to the Piconet short
-  ([Beebium issue 394](https://github.com/rob-smallshire/beebium/issues/394)); this
-  was worked round outside Beebium.
-- A small relay sent each packet only after the Piconet had reported on the one
-  before. Without it, 5 of 5 loads into the 32016 failed; with it, 5 of 5 worked.
+| Date | Panos | Pandora | Beebium | Reached `->` |
+|---|---|---|---|---|
+| 2026-12-31 | 1.40 | pandora-adfs-fix | 0.29.0, worked round | 1 of 1 |
+| 2027-01-01 | 1.40 | pandora-adfs-fix, `2.00f1` | 0.29.0, worked round | 3 of 3 |
+| 2027-01-01 | 1.40 | pandora-adfs-fix, `2.00f1` | with the first three fixes below | 3 of 3 |
+| 2027-01-01 | 1.4f1 | Acorn's 2.00 | with the first four | at least 1; tries weren't counted |
 
-**With ADFS unplugged, Panos has started from it in 4 of 4 tries:** once on
-2026-12-31, and 3 of 3 on 2027-01-01 with pandora-adfs-fix's `2.00f1` banner. With the
-4 from PiEconetBridge, that makes 8 starts with ADFS unplugged, and no try hung in ADFS.
+The last of these went on to run a game, Class Warfare, loaded from the same server.
 
-Restart the Level 3 server after new year: Beebium's clock module makes it hang then
-([Beebium issue 395](https://github.com/rob-smallshire/beebium/issues/395)).
+**Beebium 0.30.0 and earlier aren't good enough as they are.** These faults are fixed
+in its source as of 2027-01-01, but not yet in a release:
+
+- It cut long writes to the Piconet short
+  ([issue 394](https://github.com/rob-smallshire/beebium/issues/394)).
+- It told the file server that a packet had arrived before the Piconet had reported
+  on it, so the next overlapped it
+  ([issue 398](https://github.com/rob-smallshire/beebium/issues/398)). Until this was
+  fixed, loads into the 32016 failed 5 of 5 without a relay to space the packets out.
+- Its clock module made the Level 3 server hang at new year
+  ([issue 395](https://github.com/rob-smallshire/beebium/issues/395)). That fix has
+  been tried only in emulation.
+- A request that reached it while the file server wasn't ready was lost, and the
+  Master showed "No reply"
+  ([issue 400](https://github.com/rob-smallshire/beebium/issues/400)). This didn't
+  stop Panos starting, but lost 4 saves in an 80-minute run of ns32k-probe. The last
+  row's build had a first version of the fix; with the final one, 776 saves from the
+  real Master all worked, 95 of them after a delay of up to 0.58 s.
 
 Emulated at 10 MHz (ANFS 4.25, Panos 1.40), Beebium reached `->` with Pandora 0.61
 (2 of 2), 2.00 (1 of 1) and pandora-adfs-fix (1 of 1). ns32k-probe's real 6 MHz board,

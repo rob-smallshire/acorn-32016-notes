@@ -1,5 +1,14 @@
 # Changes
 
+## 2027-01-01, the Level 3 server without workarounds
+
+From Rob Smallshire's real Master 128 and 32016 board:
+
+- [filing-systems/econet.md](filing-systems/econet.md): with Beebium's faults fixed,
+  Panos starts from Acorn's Level 3 File Server with no relay or other workaround, and
+  in emulation the server no longer hangs at new year. The fixes aren't in a Beebium release yet.
+  Panos 1.4f1 started too, with Acorn's original Pandora 2.00 (econet-boot).
+
 ## 2027-01-01, the chips with the lid on
 
 - [hardware/second-processor.md](hardware/second-processor.md): after 30 minutes with
