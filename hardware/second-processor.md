@@ -27,9 +27,9 @@ readings:
 | NS32016D-10, the CPU | ceramic | 41 °C |
 | TMS4256-15NL, the RAM | plastic | 39 °C |
 
-The timing controller is the hottest, by 13 °C. The room's temperature, how long the
-board had been running, and what it was doing weren't recorded. No board at 6 MHz
-has been measured to compare.
+The room was at 20.5 °C, and the board had been running for an hour, idle at
+Panos's `->` prompt. The timing controller is the hottest, by 13 °C. No board at
+6 MHz has been measured to compare.
 
 ## How much memory
 

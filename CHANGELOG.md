@@ -4,7 +4,7 @@
 
 - [hardware/second-processor.md](hardware/second-processor.md): temperatures of the
   chips on Rob Smallshire's 10 MHz board; the NS32201 timing controller is the
-  hottest, at 59 °C.
+  hottest, at 59 °C, in a room at 20.5 °C after an hour idle at Panos's prompt.
 
 ## 2027-01-01, Panos starts reliably from the Level 3 server
 
