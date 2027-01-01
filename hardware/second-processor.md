@@ -28,7 +28,8 @@ readings:
 | TMS4256-15NL, the RAM | plastic | 39 °C |
 
 The room was at 20.5 °C, and the board had been running for an hour, idle at
-Panos's `->` prompt. The timing controller is the hottest, by 13 °C. No board at
+Panos's `->` prompt, **with the case's lid off** the whole time. With the lid on they
+will be higher. The timing controller is the hottest, by 13 °C. No board at
 6 MHz has been measured to compare.
 
 ## How much memory
