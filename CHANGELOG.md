@@ -1,5 +1,13 @@
 # Changes
 
+## 2027-01-01, the ADFS hang is most likely to bite
+
+- [README.md](README.md): a Master's ADFS hanging Panos as it starts from Econet is
+  now number 1 of the faults most likely to bite, as it is met first; the others
+  move down one.
+- [README.md](README.md): no longer says that nothing has been tried on a real
+  machine.
+
 ## 2027-01-01, how hot the chips run
 
 - [hardware/second-processor.md](hardware/second-processor.md): temperatures of the

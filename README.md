@@ -12,8 +12,10 @@ need not find them again.
 Unless an entry says otherwise, it was measured on **Panos 1.40** and Acorn's C
 compiler, which calls itself **"cc version 1.6"**, running on the emulation of the
 32016 Second Processor in [Beebium](https://pypi.org/project/beebium/) 0.27
-(preset `model-b-plus-32016-copro`). Nothing has yet been tried on a real machine,
-though one timing was compared with a real Master and a 32016 and agreed within 2%.
+(preset `model-b-plus-32016-copro`). A few entries come from real machines, and say
+so: ns32k-probe's measurements of a real board's Tube transfers, the starts from
+Econet on a real Master (econet-boot), and one timing of Cambridge Chess, which
+agreed with Beebium within 2%.
 
 Each finding says where it came from:
 
@@ -41,41 +43,45 @@ Each finding says where it came from:
 
 ## The faults most likely to bite
 
-In the order a port is likely to meet them. Numbers 1, 2, 3, 5 and 11 are faults of
+In the order a port is likely to meet them. Numbers 2, 3, 4, 6 and 12 are faults of
 Acorn's C compiler, cc 1.6, not of [PCC for Panos](languages/pcc/pcc.md). PCC's own
-library replaces the parts of Acorn's that have the `.key` fault in 6 and the faults
-in 13, and is getting its own maths functions for 12.
+library replaces the parts of Acorn's that have the `.key` fault in 7 and the faults
+in 14, and is getting its own maths functions for 13.
 
-1. **An `unsigned short` of `0x8000` or more is taken as negative** when passed as an
+1. **A Master with ADFS can hang as Panos starts from Econet**, just after the banner,
+   as Panos selects ADFS. `*UNPLUG 13` and CTRL-BREAK cured it on a Master with no
+   disc drives.
+   [filing-systems/econet.md](filing-systems/econet.md#a-master-with-adfs-can-hang-as-panos-starts)
+2. **An `unsigned short` of `0x8000` or more is taken as negative** when passed as an
    argument, switched on, compared in a condition or returned as an `int`. Wrong
    answers, no warning. [languages/c/compiler-faults.md](languages/c/compiler-faults.md)
-2. **A narrowing cast does nothing**: `(unsigned char)256` is 256.
+3. **A narrowing cast does nothing**: `(unsigned char)256` is 256.
    [languages/c/compiler-faults.md](languages/c/compiler-faults.md)
-3. **The compiler hangs on a cast in an array dimension or a case label**, and its
+4. **The compiler hangs on a cast in an array dimension or a case label**, and its
    second pass fails on a handful of ordinary constructs.
    [languages/c/compiler-faults.md](languages/c/compiler-faults.md)
-4. **The linker ignores case**, and Panos's library has many names: `expand`, `stop`
+5. **The linker ignores case**, and Panos's library has many names: `expand`, `stop`
    and `name` clash with Panos's own. [languages/c/compiling-and-linking.md](languages/c/compiling-and-linking.md)
-5. **Large source files exhaust the compiler's memory**: keep modules to about 20 KB.
+6. **Large source files exhaust the compiler's memory**: keep modules to about 20 KB.
    [languages/c/compiler-faults.md](languages/c/compiler-faults.md)
-6. **Run from a command file, `fopen` of a disc file fails** or Panos panics. With
+7. **Run from a command file, `fopen` of a disc file fails** or Panos panics. With
    a `.key` line, the C library writes a zero into Panos's code before `main`.
    [panos/commands.md](panos/commands.md)
-7. **Floppies are DFS**: seven-character names, one letter for each file type, 31
+8. **Floppies are DFS**: seven-character names, one letter for each file type, 31
    files. [filing-systems/dfs.md](filing-systems/dfs.md)
-8. **Every byte of file and screen I/O crosses the Tube**, and Acorn's stdio reads a
+9. **Every byte of file and screen I/O crosses the Tube**, and Acorn's stdio reads a
    file a byte at a time. [panos/speed.md](panos/speed.md)
-9. **An ordinary ADFS loses the end of a file** loaded into the 6 MHz 32016, and can hang saving
-   to a hard disc: use ADFS 1.40. [filing-systems/adfs.md](filing-systems/adfs.md)
-10. **Panos 1.40 accepts no year after 1999**, and a Master starts it in 1926: set
+10. **An ordinary ADFS loses the end of a file** loaded into the 6 MHz 32016, and can
+    hang saving to a hard disc: use ADFS 1.40. [filing-systems/adfs.md](filing-systems/adfs.md)
+11. **Panos 1.40 accepts no year after 1999**, and a Master starts it in 1926: set
     the date to the 1980s or 1990s before making files. [panos/dates.md](panos/dates.md)
-11. **A global array of records can get too little room**, and storing in its last
+12. **A global array of records can get too little room**, and storing in its last
     elements changes the next variable, when the record's size isn't a multiple of 4.
     [languages/c/compiler-faults.md](languages/c/compiler-faults.md#a-global-array-of-records-can-get-too-little-room)
-12. **`floor` and `ceil` return `int`**, and give 0 if declared `double` without
+13. **`floor` and `ceil` return `int`**, and give 0 if declared `double` without
     Acorn's `math.h`; and `(int) sqrt(4.0)` is 1.
     [languages/c/language-and-library.md](languages/c/language-and-library.md#the-maths-functions)
-13. **`free(NULL)` damages the heap**, and the next `malloc` hangs; so does
+14. **`free(NULL)` damages the heap**, and the next `malloc` hangs; so does
     `realloc(NULL, n)`. [languages/c/language-and-library.md](languages/c/language-and-library.md#malloc-free-and-realloc)
 
 ## Contents
