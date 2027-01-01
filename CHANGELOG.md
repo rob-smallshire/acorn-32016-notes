@@ -1,5 +1,11 @@
 # Changes
 
+## 2027-01-01, how hot the chips run
+
+- [hardware/second-processor.md](hardware/second-processor.md): temperatures of the
+  chips on Rob Smallshire's 10 MHz board; the NS32201 timing controller is the
+  hottest, at 59 °C.
+
 ## 2027-01-01, Panos starts reliably from the Level 3 server
 
 From Rob Smallshire's real Master 128 and 32016 board:

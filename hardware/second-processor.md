@@ -10,8 +10,26 @@ The board was sold at 6 MHz, and Beebium's `--tube-32016` runs it at that. One r
 board, Rob Smallshire's, is probably 10 MHz: it has an NS32016D-10 (revision R, date
 code 8628), an NS32081D-10, an NS32201D-10 (its timing controller), a 20 MHz crystal
 and RAM of speed -15, with link LK13 open and LK4 closed. Its clock hasn't been
-measured. Its own EPROMs, HN4827128G-25 dated 8434, hold Pandora 0.61. Whether Acorn sold such boards, or this one was
-changed, isn't known. (econet-boot.)
+measured. Its own EPROMs, HN4827128G-25 dated 8434, hold Pandora 0.61. Whether Acorn
+sold such boards, or this one was changed, isn't known. (econet-boot.)
+
+### How hot its chips run
+
+Rob Smallshire measured that board's chips with an infrared thermometer, on the
+package near the gold cap for the ceramic ones. Each figure is ±1 °C over five
+readings:
+
+| Chip | Package | Temperature |
+|---|---|---|
+| NS32201D-10, the timing controller | ceramic | **59 °C** |
+| NS32081D-10, the floating-point unit | ceramic | 46 °C |
+| Ferranti Tube ULA | plastic DIP | 46 °C |
+| NS32016D-10, the CPU | ceramic | 41 °C |
+| TMS4256-15NL, the RAM | plastic | 39 °C |
+
+The timing controller is the hottest, by 13 °C. The room's temperature, how long the
+board had been running, and what it was doing weren't recorded. No board at 6 MHz
+has been measured to compare.
 
 ## How much memory
 
