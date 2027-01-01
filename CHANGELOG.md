@@ -5,6 +5,8 @@
 - [hardware/second-processor.md](hardware/second-processor.md): after 30 minutes with
   the lid on, the chips were 2 to 9 °C hotter, the timing controller at 61 °C, and the
   inside of the lid at 33 °C.
+- The same page: National's limits for the NS32016, NS32081 and NS32201, 0 to 70 °C
+  ambient, which the readings are well within; none for the TMS4256 or the ULA.
 
 ## 2027-01-01, the ADFS hang is most likely to bite
 

@@ -33,8 +33,29 @@ each, the lid being put back for a minute between chips:
 The air inside the case is at least 33 °C, the lid's temperature, and probably
 more, as the lid is cooled by the room. The timing controller is the hottest both
 ways, though it rose least; whether it had settled, in 30 minutes, isn't known.
-Whether these are within the chips' limits hasn't been checked against their
-datasheets, and no board at 6 MHz has been measured to compare.
+No board at 6 MHz has been measured to compare.
+
+**They are well within National's limits**, which are for the air around each chip,
+not for its package. All three National chips are rated for an ambient temperature
+(TA) of 0 to 70 °C, and the air in the case is nearer 33 °C. None of their datasheets
+gives a limit for the package's surface, which is what was measured.
+
+| Chip | Operating range | Power | Source |
+|---|---|---|---|
+| NS32016-10 | TA 0 to 70 °C; "temperature under bias" 0 to 70 °C | 1.5 W at most; supply current 200 mA typical, 300 mA at most | "NS32016-10 High-Performance Microprocessor", preliminary, undated, in National's 1988 Series 32000 databook, section 4.2, page 2-409 |
+| NS32081-10 | the same | 1.5 W at most; 200 mA typical, 300 mA at most | "NS32081-10/NS32081-15 Floating-Point Unit", National, July 1988, sections 4.2 and 4.3 |
+| NS32201-10 | TA 0 to 70 °C | 3,030 mW in free air at 25 °C for the ceramic package, falling by 20.2 mW for each °C, to 2,121 mW at 70 °C; 180 mA typical, 260 mA at most, from the 1984 databook | "NS32201-6/NS32201-8/NS32201-10 Timing Control Unit", National's 1986 Series 32000 databook, section 2.2, page 4-40; the same in the 1984 databook |
+
+The `D` in each part number is the ceramic package. The storage range is -65 to
+150 °C for all three. The datasheets give no thermal resistance, but the NS32201's
+rate of derating implies about 50 °C/W from its chip to the air: that is worked out
+here, not stated. No datasheet has been found for the TMS4256 or the Tube ULA. RAM of
+that kind was usually rated 0 to 70 °C ambient, but that is unchecked. The
+datasheets were read by the ns32k-research project.
+
+For the whole machine, the Cambridge Workstation's service manual gives an operating
+range of 0 to 37 °C (*Manual*). The Second Processor's service manual says only not to
+use it in extreme heat or block its ventilation (*Manual*).
 
 ## How much memory
 
