@@ -7,9 +7,10 @@ Cambridge Workstation's larger board is in [workstation-board.md](workstation-bo
 ## Its clock
 
 The board was sold at 6 MHz, and Beebium's `--tube-32016` runs it at that. One real
-board, Rob Smallshire's, is probably 10 MHz: it has an NS32016D-10, an NS32081D-10,
-an NS32201D-10 (its timing controller) and a 20 MHz crystal. Its clock hasn't been
-measured, and it has Pandora 0.61. Whether Acorn sold such boards, or this one was
+board, Rob Smallshire's, is probably 10 MHz: it has an NS32016D-10 (revision R, date
+code 8628), an NS32081D-10, an NS32201D-10 (its timing controller), a 20 MHz crystal
+and RAM of speed -15, with link LK13 open and LK4 closed. Its clock hasn't been
+measured. Its own EPROMs, HN4827128G-25 dated 8434, hold Pandora 0.61. Whether Acorn sold such boards, or this one was
 changed, isn't known. (econet-boot.)
 
 ## How much memory

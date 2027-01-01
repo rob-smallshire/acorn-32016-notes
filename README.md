@@ -162,8 +162,8 @@ Modula-2 and Pascal:
 - [filing-systems/adfs-findings.md](filing-systems/adfs-findings.md): the
   experiments behind it, in full.
 - [filing-systems/econet.md](filing-systems/econet.md): starting Panos from an Econet
-  file server, with Pandora 0.61, 1.00 and 2.00, and what is unresolved on a real
-  machine (econet-boot).
+  file server: a Master's ADFS can hang it, a stall with Pandora 1.00 in Beebium, and
+  PiEconetBridge (econet-boot).
 
 ### Guides
 

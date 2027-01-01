@@ -38,6 +38,10 @@ it links to.
   sideways RAM ([../filing-systems/adfs.md](../filing-systems/adfs.md#the-way-round-it)).
 - ns32k-probe's measurements of a real board were made with a BBC Master 128
   ([../filing-systems/adfs-findings.md](../filing-systems/adfs-findings.md#what-was-expected)).
+- **A Master with no discs can hang as Panos starts from Econet**, as Panos selects
+  ADFS: `*UNPLUG 13` and CTRL-BREAK cured it
+  ([../filing-systems/econet.md](../filing-systems/econet.md#a-master-with-adfs-can-hang-as-panos-starts),
+  econet-boot).
 
 ## Reaching the host from a program
 

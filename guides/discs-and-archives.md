@@ -102,6 +102,7 @@ been tried.**
 
 Setting up a server disc that starts Panos over the network is a project of its own:
 it needs Panos's library on the server and a boot file pointing Panos at it
-(`A0:$.PanosLib` becomes `nfs:$.PanosLib`). What happened when it was tried, with
-each version of Pandora, is in
-[../filing-systems/econet.md](../filing-systems/econet.md).
+(`A0:$.PanosLib` becomes `nfs:$.PanosLib`). On a real Master with no disc drives,
+Panos hung just after its banner until the Master's ADFS was unplugged with `*UNPLUG
+13` and CTRL-BREAK: see
+[../filing-systems/econet.md](../filing-systems/econet.md#a-master-with-adfs-can-hang-as-panos-starts).

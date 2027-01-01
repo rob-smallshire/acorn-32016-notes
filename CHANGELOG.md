@@ -1,5 +1,18 @@
 # Changes
 
+## 2027-01-01, the Master's ADFS hangs Panos
+
+From Rob Smallshire's attempts to start Panos from an Econet file server:
+
+- [filing-systems/econet.md](filing-systems/econet.md): the stall after the banner on
+  a real Master was its ADFS, which Panos selects as it starts; `*UNPLUG 13` cured
+  it. Why ADFS hangs isn't known. The stall while loading from PiEconetBridge is
+  still open (econet-boot).
+- [guides/discs-and-archives.md](guides/discs-and-archives.md),
+  [hardware/host.md](hardware/host.md): the way round.
+- [hardware/second-processor.md](hardware/second-processor.md): more of that board's
+  parts.
+
 ## 2026-12-31, the stall on a real machine
 
 From Rob Smallshire's attempts to start Panos from an Econet file server:
