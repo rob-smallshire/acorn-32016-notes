@@ -1,5 +1,16 @@
 # Changes
 
+## 2027-01-01, PiEconetBridge and the Level 3 server
+
+From Rob Smallshire's attempts to start Panos from an Econet file server:
+
+- [filing-systems/econet.md](filing-systems/econet.md): with ADFS unplugged, Panos
+  started from PiEconetBridge in 4 of 11 tries, the others stalling on the last
+  packet of a block; Acorn's Level 3 File Server, through a Piconet with a relay that
+  paces the packets, works instead (econet-boot).
+- [pandora/pandora.md](pandora/pandora.md): drdpj's fixed Pandora 2.00 runs Panos on
+  a real board.
+
 ## 2027-01-01, the Master's ADFS hangs Panos
 
 From Rob Smallshire's attempts to start Panos from an Econet file server:

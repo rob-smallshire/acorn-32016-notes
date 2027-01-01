@@ -43,6 +43,13 @@ Pandora is known to have faults, and they will be recorded here.
   ns32k-probe's measurements
   ([../filing-systems/adfs-findings.md](../filing-systems/adfs-findings.md#how-it-was-tested)).
 
+- **A fixed 2.00 exists.** drdpj's
+  [pandora-adfs-fix](https://github.com/drdpj/pandora-adfs-fix) is Pandora 2.00 with a
+  change for ADFS. Its banner says 2.00, like Acorn's; a distinct version has been
+  asked for ([its issue 1](https://github.com/drdpj/pandora-adfs-fix/issues/1)). On a
+  real board, probably 10 MHz, it starts and Panos runs with it. That doesn't test its
+  fix for ADFS, as ADFS was unplugged (econet-boot).
+
 ## Faults
 
 ### Panos from Econet stalls with 1.00, in emulation

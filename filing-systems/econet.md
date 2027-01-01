@@ -98,12 +98,40 @@ hasn't been tried.
 
 ## PiEconetBridge can stall a load
 
-Separately, in 16 tries from PiEconetBridge on that Master, **12 stalled while
-loading, each time on the last data packet of a block.** The file server reported the
-station as not listening; that it missed the final acknowledgement is suspected, not
-shown. With Acorn's Level 3 File Server, with each packet sent only after the last had
-finished, every load worked. So this looks like PiEconetBridge's, though that is an
-inference. Not explained or fixed. (The other 4 tries were the stall above.)
+**From PiEconetBridge, Panos starts on a real Master only some of the time.** In each
+failure the last data packet of a block was refused 6 times as "not listening", and
+the short reply that ends the transfer was never sent.
+
+| Date | ADFS | Starts | Reached `->` | Last packets refused | Earlier packets refused |
+|---|---|---|---|---|---|
+| 2026-12-31 | plugged in | 16 | 0: 12 stalled like this, 4 [hung in ADFS](#a-master-with-adfs-can-hang-as-panos-starts) | 12 of 149 | 0 of about 850 |
+| 2027-01-01 | unplugged | 11 | 4 | 7 of 198 | 0 of about 975 |
+
+On 2027-01-01 the 7 failures were 1 in `Library.Panos`, 5 in `PanosData` before the
+banner, and 1 after the banner, which gave a "no reply" error. None hung in ADFS.
+The set-up was a Master 128 with ANFS 4.25 and ADFS unplugged, the probably-10 MHz
+board with drdpj's fixed Pandora 2.00 in OneROMs, Panos 1.40, and PiEconetBridge
+2.1 (`57243a1`) with `FS_MAX_BULK_SIZE` changed from `&1000` to `&500`. The counts
+are from the server's log.
+
+**Not known for certain:** the cause. The likely one is that the bridge misses the
+Master's final acknowledgement, sends the packet again to a port the Master has
+already closed, and then drops it without sending the rest of its queue. That is an
+inference; it is reported as
+[PiEconetBridge issue 51](https://github.com/cr12925/PiEconetBridge/issues/51). A
+possible fix has been compiled but not run.
+
+**Way round:** Acorn's Level 3 File Server 1.26, run in Beebium and reaching the real
+Econet through a Piconet, with two changes:
+
+- Beebium 0.29.0 cut long writes to the Piconet short
+  ([Beebium issue 394](https://github.com/rob-smallshire/beebium/issues/394)); this
+  was worked round outside Beebium.
+- A small relay sent each packet only after the Piconet had reported on the one
+  before. Without it, 5 of 5 loads into the 32016 failed; with it, 5 of 5 worked.
+
+Panos has started from it once. With the start from the Level 3 server, that makes 5
+starts with ADFS unplugged, and none hung in ADFS.
 
 Emulated at 10 MHz (ANFS 4.25, Panos 1.40), Beebium reached `->` with Pandora 0.61
 (2 of 2), 2.00 (1 of 1) and pandora-adfs-fix (1 of 1). ns32k-probe's real 6 MHz board,
