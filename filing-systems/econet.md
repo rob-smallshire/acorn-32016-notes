@@ -122,8 +122,10 @@ disc on a B+ still worked from Panos after `*FADFS`: `cat`, `copy` and `.swd`
 current filing system, which may look for a file of that name (inferred from the
 fix below).
 
-**A fix in Panos works in emulation**, but hasn't been published or tried on a real
-machine, nor with Panos started from Econet. Its `IsPresent` no longer selects ADFS
+**A fix in Panos works in emulation**
+([described in issue 140](https://github.com/drdpj/panos-modula2-fixed/issues/140#issuecomment-8301214494);
+the fix first suggested in the issue is the one given up below), but hasn't been
+published or tried on a real machine, nor with Panos started from Econet. Its `IsPresent` no longer selects ADFS
 with OSBYTE 143, X=18: it puts the text `fadfs` in the host's memory with OSWORD 6,
 and offers it to the ROMs as an unknown command (OSBYTE 143, X=4). A first version
 that gave `*FADFS` as a command took 57 s to start instead of 39 on a B+ with ANFS,
