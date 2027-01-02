@@ -57,10 +57,30 @@ tried on a real machine.
 ## A Master with ADFS can hang as Panos starts
 
 **On a real Master 128 with no disc drives, Panos stalled just after its banner
-until the Master's ADFS was unplugged.** With ADFS unplugged, Panos 1.40 started from
-an Econet file server and reached `->`. DFS was left plugged in and didn't matter.
+unless the Master's ADFS was first selected with `*FADFS`, or unplugged.** Either way,
+Panos 1.40 started from an Econet file server and reached `->`. DFS was left plugged in and didn't matter.
 
-**Way round:** `*UNPLUG 13` and then CTRL-BREAK, ADFS being in slot 13 (D). The
+**Way round, leaving ADFS in:** select ADFS with `*FADFS` before starting Panos,
+which stops it reading the disc when Panos selects it
+([below](#why-selecting-adfs-reads-the-disc)):
+
+```
+*FADFS
+*NET
+*I AM user
+*LIB $.Library
+*Panos
+```
+
+`*I AM` and `*LIB` are as for any start from the server; the library's name is the
+one on that server.
+
+On 2027-01-02, on the real Master (MOS 3.20, ADFS 1.50) with Acorn's Panos 1.40 from
+the Level 3 File Server, Panos hung without `*FADFS` and reached `->` with it: each
+tried once. It is needed again after each CTRL-BREAK, which undoes it (seen in
+emulation). ([Issue 140](https://github.com/drdpj/panos-modula2-fixed/issues/140#issuecomment-8306441818), panos-modula2-fixed.)
+
+**Way round, unplugging ADFS:** `*UNPLUG 13` and then CTRL-BREAK, ADFS being in slot 13 (D). The
 number is decimal: `*UNPLUG D` gives "Bad command". `*INSERT 13` and CTRL-BREAK undo
 it. `*CONFIGURE NODIR` doesn't help, [as explained below](#why-selecting-adfs-reads-the-disc):
 the Master that stalled had `NoDir`, `Hard` and `FDrive 0`. First done on 2026-12-31; 3 of 3 more tries worked on 2027-01-01 ([from the
@@ -115,14 +135,19 @@ pulses, and ADFS's wait for a command to finish has no time limit (`&BCC2` in 1.
 `&BCE5` in 1.50). That is an inference: Beebium ends a command at once on an empty
 drive, so it can't show the hang. The other guess, below, is still open too.
 
-**A way round that hasn't been tried** on the real Master: after CTRL-BREAK, type
-`*FADFS`, then `*NET`, then `*Panos`, each time after a CTRL-BREAK. An ADFS 1.40 hard
-disc on a B+ still worked from Panos after `*FADFS`: `cat`, `copy` and `.swd`
-(measured). On a machine with no ADFS, `*FADFS` typed by hand would go on to the
+**So `*FADFS` is a way round**, and [above](#a-master-with-adfs-can-hang-as-panos-starts)
+it is shown to work on the real Master. The file server's log of the two runs shows
+that the hang comes after Panos has loaded, not in a transfer: both sent about
+129,000 bytes in 23 s, all of `PanosData` (123,608 bytes) included. In the run that
+hung, the Master then sent nothing for 57 s, until what looks like a reset; in the one
+that worked, there was 0.7 s of quiet and then about 66,000 bytes more. Nothing was
+measured inside the Master, so why ADFS never returns is still an inference. An ADFS
+1.40 hard disc on a B+ still worked from Panos after `*FADFS`: `cat`, `copy` and
+`.swd` (measured). On a machine with no ADFS, `*FADFS` typed by hand would go on to the
 current filing system, which may look for a file of that name (inferred from the
 fix below).
 
-**A fix in Panos works in emulation**
+**A fix in Panos works in emulation**, doing the same as `*FADFS`
 ([described in issue 140](https://github.com/drdpj/panos-modula2-fixed/issues/140#issuecomment-8301214494);
 the fix first suggested in the issue is the one given up below), but hasn't been
 published or tried on a real machine, nor with Panos started from Econet. Its `IsPresent` no longer selects ADFS
@@ -150,7 +175,7 @@ ADFS, `adfs:` gave "Bad filing system name" as before. (From
 for example with nothing driving the 1 MHz bus, ADFS would think a disc was there,
 and it waits for the SCSI bus with no time limit. That is a guess from the code:
 `&FC40` hasn't been read on the real machine, what is on its 1 MHz bus isn't known,
-and its ADFS and MOS versions weren't noted. In Beebium, `*CONFIGURE HARD` with no
+though its MOS (3.20) and ADFS (1.50) are now known. In Beebium, `*CONFIGURE HARD` with no
 SCSI disc didn't hang. `*CONFIGURE FLOPPY` hasn't been tried on the real machine.
 
 The board was an external Second Processor, probably 10 MHz

@@ -52,8 +52,8 @@ library replaces the parts of Acorn's that have the `.key` fault in 7 and the fa
 in 14, and is getting its own maths functions for 13.
 
 1. **A Master with ADFS can hang as Panos starts from Econet**, just after the banner,
-   as Panos selects ADFS. `*UNPLUG 13` and CTRL-BREAK cured it on a Master with no
-   disc drives.
+   as Panos selects ADFS and ADFS reads the disc. On a Master with no disc drives,
+   `*FADFS` before `*NET` and `*Panos` cured it, as did `*UNPLUG 13`.
    [filing-systems/econet.md](filing-systems/econet.md#a-master-with-adfs-can-hang-as-panos-starts)
 2. **An `unsigned short` of `0x8000` or more is taken as negative** when passed as an
    argument, switched on, compared in a condition or returned as an `int`. Wrong

@@ -1,5 +1,14 @@
 # Changes
 
+## 2027-01-02, `*FADFS` works on the real Master
+
+- [filing-systems/econet.md](filing-systems/econet.md): `*FADFS` before `*NET` and
+  `*Panos` let Acorn's Panos start on the real Master with ADFS plugged in; the file
+  server's log shows the hang comes after Panos has loaded (panos-modula2-fixed).
+  The fix in Panos itself is still tried only in emulation.
+- [README.md](README.md), [guides/discs-and-archives.md](guides/discs-and-archives.md),
+  [hardware/host.md](hardware/host.md): `*FADFS` as the way round.
+
 ## 2027-01-02, a fix for the ADFS reads, in emulation
 
 - [filing-systems/econet.md](filing-systems/econet.md): a change to Panos's

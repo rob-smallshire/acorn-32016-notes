@@ -39,7 +39,8 @@ it links to.
 - ns32k-probe's measurements of a real board were made with a BBC Master 128
   ([../filing-systems/adfs-findings.md](../filing-systems/adfs-findings.md#what-was-expected)).
 - **A Master with no discs can hang as Panos starts from Econet**, as Panos selects
-  ADFS: `*UNPLUG 13` and CTRL-BREAK cured it
+  ADFS: `*FADFS` before `*NET` and `*Panos` cured it, as did `*UNPLUG 13` and
+  CTRL-BREAK
   ([../filing-systems/econet.md](../filing-systems/econet.md#a-master-with-adfs-can-hang-as-panos-starts),
   econet-boot).
 
