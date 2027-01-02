@@ -37,6 +37,9 @@ Each finding says where it came from:
   decompiling Panos 1.40 and calling its code in Beebium's emulated 32016, not yet
   tried from C; in the compilers, by running programs on Panos 1.40 in Beebium, or
   by reading the compilers' code. None yet on a real machine;
+- **(panos-modula2-fixed)**: found by a project fixing Panos 1.40's faults in its
+  Modula-2 source, drdpj's [panos-modula2-fixed](https://github.com/drdpj/panos-modula2-fixed),
+  by reading that source and in Beebium;
 - **(econet-boot)**: found while Rob Smallshire was trying to start Panos from an Econet
   file server, on a real Master 128 and in Beebium;
 - ***Manual***: taken from Acorn's manuals and not tested.

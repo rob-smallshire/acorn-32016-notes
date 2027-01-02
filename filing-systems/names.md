@@ -61,6 +61,34 @@ value `adfs:$.fred.` makes `fred:report` mean `adfs:$.fred.report`. An alias can
 lead to another, up to ten deep, and a circle gives an error
 ([../panos/library-faults.md](../panos/library-faults.md), drdpj).
 
+## The filing systems Panos knows
+
+Only four, by their numbers in the MOS: DFS (4), NFS (5), ADFS (8) and WDFS (11). If
+any other is active when Panos starts, it stops with "unknown filing system is
+active" (read, `SetUp` in `HostFiles`). A program can add a device of its own with
+`AddDevice`, but must supply the whole driver. (panos-modula2-fixed.)
+
+- **WDFS** is taken to be Acorn's Winchester Disc Filing System, the forerunner of
+  ADFS: [BeebWiki's list](https://beebwiki.mdfs.net/Filing_system_numbers) gives 11 as
+  "Acorn WDFS", saying it "appears to be"; Acorn's *Winchester Disc Filing System User
+  Guide* is dated July 1984; and Panos treats it as ADFS nearly everywhere. No Acorn
+  document giving the number has been found. `ReadADFS` has ADFS's number, 8, written into it, so a catalogue of
+  `wdfs:` would read ADFS for its contents (read, not run).
+- **MMFS** should appear as `dfs:`, as it uses number 4 unless built otherwise, and
+  copies the OSWORD `&7F` reads and writes that Panos uses for DFS catalogues. Built
+  without `_DFS_EMUL` it is `&74`, which Panos would refuse. Read from MMFS's source;
+  never run with Panos.
+
+## Where a path is taken apart
+
+All in Panos, not in Pandora, whose strings name no filing system (Pandora wasn't
+disassembled). `SplitName` in `IOSupport` splits `device:path` and follows
+`Context$` aliases. `HostFiles` does the rest: `ReplaceExtension` turns `name-ext`
+into `_ext.name`, or uses `File$dfs:-ext` on DFS; `MakePath` handles `$`, `&`, `@`,
+`^` and `:drive`; and `GoToDirectory` and `SelectDirectory` issue `*DIR`, `*BACK`,
+`*SDISC` and `*CDIR` (read). In `dfs::0.x` the device is `dfs` and the path `:0.x`,
+which is why an Econet name has one colon: `nfs:$.x`. (panos-modula2-fixed.)
+
 ## How Panos reaches a filing system
 
 The 32016 has no disc of its own. Every file operation is an ordinary MOS call made
@@ -69,7 +97,9 @@ from the 32016 and run by the Tube host code at `&0400` on the BBC Micro
 
 - Panos selects the host's filing system with OSBYTE 143 (service call 18: 4 for
   DFS, 8 for ADFS) only when an operation names another one, and does not switch
-  back.
+  back. As it starts, though, it selects each of the four in turn, to see which are
+  there: with ADFS that can read the disc, and hang a Master with no drives
+  ([econet.md](econet.md#why-selecting-adfs-reads-the-disc), panos-modula2-fixed).
 - It sets the DFS directory with `*DIR`, reads a DFS catalogue raw (OSWORD `&7F`),
   and loads a whole file with one OSFILE.
 

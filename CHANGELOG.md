@@ -1,5 +1,19 @@
 # Changes
 
+## 2027-01-02, how Panos uses the host's filing systems
+
+From the panos-modula2-fixed project, reading Panos 1.40's source and in Beebium:
+
+- [filing-systems/econet.md](filing-systems/econet.md): why selecting ADFS as Panos
+  starts reads the disc, why `*CONFIGURE NODIR` doesn't help, and `*FADFS` as a way
+  round not yet tried on the real Master.
+- [filing-systems/names.md](filing-systems/names.md): the four filing systems Panos
+  knows, WDFS and MMFS, and where a path is taken apart.
+- [filing-systems/dfs.md](filing-systems/dfs.md): why Panos from a DFS floppy seems
+  to want both drives.
+- [pandora/pandora.md](pandora/pandora.md): Pandora names no filing system.
+- [README.md](README.md): a new marker, (panos-modula2-fixed).
+
 ## 2027-01-01, the Level 3 server without workarounds
 
 From Rob Smallshire's real Master 128 and 32016 board:

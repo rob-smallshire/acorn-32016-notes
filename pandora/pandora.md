@@ -51,6 +51,11 @@ Pandora is known to have faults, and they will be recorded here.
   it from an Econet file server in 3 of 3 tries. That doesn't test its
   fix for ADFS, as ADFS was unplugged (econet-boot).
 
+- **It knows nothing of file names.** Its strings name no filing system, and Panos
+  takes paths apart itself
+  ([../filing-systems/names.md](../filing-systems/names.md#where-a-path-is-taken-apart),
+  panos-modula2-fixed). Pandora hasn't been disassembled to be sure.
+
 ## Faults
 
 ### Panos from Econet stalls with 1.00, in emulation

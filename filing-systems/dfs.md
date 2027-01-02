@@ -20,3 +20,13 @@ Panos reads Acorn DFS floppies, as `dfs::0` for drive 0. Make them single-sided,
   program that loaded `d.dejavu`, every later command file failed with "Channel"
   ([../panos/commands.md](../panos/commands.md)).
 
+## Why Panos seems to want a disc in both drives
+
+The `!Panos` for DFS, `e.!PaDFS` on disc 1, has `.path store:, D0:, D2:, D1:, D3:`
+and ends with `.swd D1:$` (read). So Panos looks for commands on drive 1 as well as
+0, and its working directory is on drive 1. With it, one mistyped command selected
+drive 1 24 times; with the `!Panos` of the installation disc, not at all (measured in
+Beebium 0.31.0). That is probably why Panos seems to want both discs when the second
+drive is empty, though that is an inference. The installation disc's and the
+Cambridge Workstation's `!Panos` use `.singlefloppy` instead, which maps drives 1, 3
+and 5 to 0, 2 and 4, on DFS and ADFS. (panos-modula2-fixed.)

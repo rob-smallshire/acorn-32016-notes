@@ -62,8 +62,8 @@ an Econet file server and reached `->`. DFS was left plugged in and didn't matte
 
 **Way round:** `*UNPLUG 13` and then CTRL-BREAK, ADFS being in slot 13 (D). The
 number is decimal: `*UNPLUG D` gives "Bad command". `*INSERT 13` and CTRL-BREAK undo
-it. `*CONFIGURE NODIR` doesn't help: the Master that stalled had `NoDir`, `Hard` and
-`FDrive 0`. First done on 2026-12-31; 3 of 3 more tries worked on 2027-01-01 ([from the
+it. `*CONFIGURE NODIR` doesn't help, [as explained below](#why-selecting-adfs-reads-the-disc):
+the Master that stalled had `NoDir`, `Hard` and `FDrive 0`. First done on 2026-12-31; 3 of 3 more tries worked on 2027-01-01 ([from the
 Level 3 server](#pieconetbridge-can-stall-a-load)).
 
 **Why it is ADFS.** Panos selects ADFS as it starts, even when it was loaded from
@@ -82,7 +82,46 @@ and Acorn's Level 3 File Server 1.26; ANFS 4.26, 4.26 with a slower copy loop, a
 [pandora-adfs-fix](https://github.com/drdpj/pandora-adfs-fix). So this says nothing
 for or against that fix.
 
-**Not known:** why ADFS hangs. ADFS 1.30 and 1.50 look for a hard disc by writing
+### Why selecting ADFS reads the disc
+
+"Read" means from the Modula-2 source of Panos 1.40 in drdpj's
+[panos-modula2-fixed](https://github.com/drdpj/panos-modula2-fixed), whose procedures
+give Acorn's addresses, or from ADFS's ROMs; "measured" means in Beebium 0.31.0.
+(panos-modula2-fixed.)
+
+- **Panos tries each filing system as it starts.** `AddAllDevices` (in `IOSupport`,
+  Acorn's `07414`) adds `wdfs:`, `dfs:`, `nfs:` and `adfs:` in that order, and for
+  each, `IsPresent` (in `HostFiles`, `08C8B`) selects it with OSBYTE 143, X=18, then
+  asks OSARGS which filing system is active (read).
+- **ADFS reads the disc when selected like that.** On service call 18, with its
+  workspace as a CTRL-BREAK leaves it (drive 0, the library at the root), ADFS 1.30,
+  1.50 and 2.03 look for a directory matching `:0.LIB*`, which reads the disc. They
+  don't if the current drive is `&FF` (read, from the ROMs).
+- **`*CONFIGURE NODIR` doesn't stop it,** as 1.50 and 2.03 look at that only on a
+  reset (service call 3), not on 18 (read). `*FX143,18,8` wrote 68 commands to the
+  1770 disc controller with every mix of `HARD` or `FLOPPY` and `DIR` or `NODIR`, on
+  MOS 3.20 and 3.50, with the drives empty (measured).
+- **After `*FADFS`, it doesn't.** `*FADFS` writes no commands to the 1770, and
+  selecting ADFS by OSBYTE 143 afterwards writes none either. Panos 1.40 started from
+  a DFS floppy on a Master with MOS 3.20 caused 68 commands from ADFS, and none if
+  `*FADFS` and then `*DISC` was typed first (measured).
+- **On a B+ it depends on the slots.** With ADFS 1.30 in a higher slot than DFS and no
+  hard disc, Panos caused no commands; with the two swapped, 68 (measured). In the
+  higher slot ADFS probably starts at the reset and is left with no drive selected;
+  that is an inference.
+
+**Why that hangs, not known for certain.** A real 1770 with no drive gets no index
+pulses, and ADFS's wait for a command to finish has no time limit (`&BCC2` in 1.30,
+`&BCE5` in 1.50). That is an inference: Beebium ends a command at once on an empty
+drive, so it can't show the hang. The other guess, below, is still open too.
+
+**A way round that hasn't been tried** on the real Master: after CTRL-BREAK, type
+`*FADFS`, then `*NET`, then `*Panos`, each time after a CTRL-BREAK. An ADFS 1.40 hard
+disc on a B+ still worked from Panos after `*FADFS`: `cat`, `copy` and `.swd`
+(measured). A change to Panos's `IsPresent` to do the same is being written. (From
+[issue 140 of panos-modula2-fixed](https://github.com/drdpj/panos-modula2-fixed/issues/140).)
+
+**The other guess:** ADFS 1.30 and 1.50 look for a hard disc by writing
 `&5A` and then `&A5` to `&FC40`, reading each back. If that passes when it shouldn't,
 for example with nothing driving the 1 MHz bus, ADFS would think a disc was there,
 and it waits for the SCSI bus with no time limit. That is a guess from the code:
