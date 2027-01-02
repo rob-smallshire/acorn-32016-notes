@@ -1,5 +1,12 @@
 # Changes
 
+## 2027-01-02, a fix for the ADFS reads, in emulation
+
+- [filing-systems/econet.md](filing-systems/econet.md): a change to Panos's
+  `IsPresent` that offers `fadfs` to the ROMs stops ADFS reading the disc, and starts
+  Panos on a Master about half a minute sooner, in Beebium; not yet published or
+  tried on a real machine (panos-modula2-fixed).
+
 ## 2027-01-02, how Panos uses the host's filing systems
 
 From the panos-modula2-fixed project, reading Panos 1.40's source and in Beebium:

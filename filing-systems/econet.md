@@ -118,7 +118,29 @@ drive, so it can't show the hang. The other guess, below, is still open too.
 **A way round that hasn't been tried** on the real Master: after CTRL-BREAK, type
 `*FADFS`, then `*NET`, then `*Panos`, each time after a CTRL-BREAK. An ADFS 1.40 hard
 disc on a B+ still worked from Panos after `*FADFS`: `cat`, `copy` and `.swd`
-(measured). A change to Panos's `IsPresent` to do the same is being written. (From
+(measured). On a machine with no ADFS, `*FADFS` typed by hand would go on to the
+current filing system, which may look for a file of that name (inferred from the
+fix below).
+
+**A fix in Panos works in emulation**, but hasn't been published or tried on a real
+machine, nor with Panos started from Econet. Its `IsPresent` no longer selects ADFS
+with OSBYTE 143, X=18: it puts the text `fadfs` in the host's memory with OSWORD 6,
+and offers it to the ROMs as an unknown command (OSBYTE 143, X=4). A first version
+that gave `*FADFS` as a command took 57 s to start instead of 39 on a B+ with ANFS,
+no file server and no ADFS, as the command went on to NFS. Measured in Beebium
+0.31.0, starting from a DFS floppy with a 10 MHz 32016:
+
+| Machine | Commands to the 1770, 1.40 → fixed | Seconds to `->`, 1.40 → fixed |
+|---|---|---|
+| Master, MOS 3.20, drives empty | 68 → 0 | 77 → 43 |
+| Master, MOS 3.50, drives empty | not counted | 78 → 43 |
+| B+, ADFS 1.30, DFS in the higher slot | 68 → 0 | 74 → 40 |
+| B+, DFS only | | 39 → 39 |
+| B+, DFS and ANFS 4.18, no ADFS | | 39 → 40 |
+
+So on a Master it also starts Panos about half a minute sooner, in emulation. With
+the fix, an ADFS 1.40 hard disc on a 6 MHz B+ still worked as `adfs:`, and with no
+ADFS, `adfs:` gave "Bad filing system name" as before. (From
 [issue 140 of panos-modula2-fixed](https://github.com/drdpj/panos-modula2-fixed/issues/140).)
 
 **The other guess:** ADFS 1.30 and 1.50 look for a hard disc by writing
