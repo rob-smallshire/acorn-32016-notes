@@ -1,5 +1,14 @@
 # Changes
 
+## 2027-01-02, the ADFS fix works on the real Master
+
+- [filing-systems/econet.md](filing-systems/econet.md): the fixed Panos started from
+  Econet on the real Master with ADFS plugged in, 3 of 3; in Beebium it behaves as
+  Acorn's with drives, but for two differences with ADFS floppies on a Master
+  (panos-modula2-fixed).
+- [filing-systems/adfs.md](filing-systems/adfs.md): on a Master, a DFS disc in drive 0
+  as Panos 1.40 starts leaves it with no `adfs:`.
+
 ## 2027-01-02, `*FADFS` works on the real Master
 
 - [filing-systems/econet.md](filing-systems/econet.md): `*FADFS` before `*NET` and

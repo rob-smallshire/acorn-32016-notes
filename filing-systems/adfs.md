@@ -123,3 +123,11 @@ gives the limits of the emulation at those clocks. (*Beebium*.)
 32016 at its design clock of 10 MHz, and that 1.40's slower transfers were a patch
 for the 6 MHz boards that were actually sold. It is an interpretation, resting on
 emulation.
+
+## On a Master, a DFS disc in drive 0 can leave Panos with no `adfs:`
+
+On a Master with ADFS 1.50 floppies, if drive 0 holds a DFS disc as Panos 1.40
+starts, `adfs:` gives "Bad filing system name: adfs" for the whole session, even
+after an ADFS disc is put in. A B+ with ADFS 1.30 didn't do this. Measured in Beebium
+0.31.0; a Panos fixed to select ADFS differently doesn't do it
+([econet.md](econet.md#why-selecting-adfs-reads-the-disc), panos-modula2-fixed).

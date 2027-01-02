@@ -147,10 +147,10 @@ measured inside the Master, so why ADFS never returns is still an inference. An 
 current filing system, which may look for a file of that name (inferred from the
 fix below).
 
-**A fix in Panos works in emulation**, doing the same as `*FADFS`
+**A fix in Panos works, on the real Master too**, doing the same as `*FADFS`
 ([described in issue 140](https://github.com/drdpj/panos-modula2-fixed/issues/140#issuecomment-8301214494);
-the fix first suggested in the issue is the one given up below), but hasn't been
-published or tried on a real machine, nor with Panos started from Econet. Its `IsPresent` no longer selects ADFS
+the fix first suggested in the issue is the one given up below). It hasn't been
+published yet. Its `IsPresent` no longer selects ADFS
 with OSBYTE 143, X=18: it puts the text `fadfs` in the host's memory with OSWORD 6,
 and offers it to the ROMs as an unknown command (OSBYTE 143, X=4). A first version
 that gave `*FADFS` as a command took 57 s to start instead of 39 on a B+ with ANFS,
@@ -169,6 +169,28 @@ So on a Master it also starts Panos about half a minute sooner, in emulation. Wi
 the fix, an ADFS 1.40 hard disc on a 6 MHz B+ still worked as `adfs:`, and with no
 ADFS, `adfs:` gave "Bad filing system name" as before. (From
 [issue 140 of panos-modula2-fixed](https://github.com/drdpj/panos-modula2-fixed/issues/140).)
+
+On 2027-01-02 the fixed Panos (its banner says 1.4f1) started from the Level 3 File
+Server on the real Master, with ADFS plugged in and no `*FADFS`, in 3 of 3 tries,
+each after a CTRL-BREAK. The Master had MOS 3.20 and ADFS 1.50 and no drives of any
+kind. Acorn's 1.40 had hung the same way that day, in one try. The server's log shows
+the same 197,124 bytes for each start and no failed transfer
+([issue 140](https://github.com/drdpj/panos-modula2-fixed/issues/140#issuecomment-8306917116), panos-modula2-fixed).
+
+In Beebium, with drives connected, the fixed Panos behaved as Acorn's on a B+ with an
+ADFS 1.40 hard disc (started from DFS and from the hard disc), a B+ with ADFS 1.30
+floppies, and a Master with an ADFS 1.50 hard disc. Two differences, on a Master
+with ADFS 1.50 floppies (measured):
+
+- With a DFS disc in drive 0 as Panos starts, Acorn's 1.40 has no `adfs:` for the
+  whole session, "Bad filing system name: adfs", even after an ADFS disc is put in.
+  The fixed Panos has `adfs:` once there is an ADFS disc in drive 0. The B+ with ADFS
+  1.30 didn't do this.
+- With the fixed Panos and drive 0 empty or holding a DFS disc, `adfs::1.$` is "not
+  found", though `*CAT :1` works in ADFS itself after `*FADFS`. Not looked into.
+
+Not tried: `adfs:` on the Master with no drives, which may still hang (inferred);
+real drives; and a Master with an ADFS floppy already in drive 0 as Panos starts.
 
 **The other guess:** ADFS 1.30 and 1.50 look for a hard disc by writing
 `&5A` and then `&A5` to `&FC40`, reading each back. If that passes when it shouldn't,
